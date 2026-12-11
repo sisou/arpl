@@ -20,8 +20,8 @@ Straight-forward remote management for Nimiq Albatross nodes
 $ npm install -g @sisou/albatross-remote
 $ arpl COMMAND
 running command...
-$ arpl (-v|--version|version)
-@sisou/albatross-remote/0.24.0 linux-x64 node-v20.17.0
+$ arpl (--version|-v)
+@sisou/albatross-remote/0.25.0 linux-x64 node-v26.15.0
 $ arpl --help [COMMAND]
 USAGE
   $ arpl COMMAND
@@ -86,14 +86,17 @@ Create a new account in the node
 
 ```
 USAGE
-  $ arpl account:create
+  $ arpl account:create [--password <value>] [--unlock]
 
-OPTIONS
-  --password=password  Password to encrypt the key
-  --unlock             Unlock the account after creation
+FLAGS
+  --password=<value>  Password to encrypt the key
+  --unlock            Unlock the account after creation
+
+DESCRIPTION
+  Create a new account in the node
 ```
 
-_See code: [src/commands/account/create.ts](https://github.com/sisou/arpl/blob/v0.24.0/src/commands/account/create.ts)_
+_See code: [src/commands/account/create.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/account/create.ts)_
 
 ## `arpl account:follow ADDRESS`
 
@@ -105,9 +108,12 @@ USAGE
 
 ARGUMENTS
   ADDRESS  Address of the account to follow
+
+DESCRIPTION
+  Stream account events live
 ```
 
-_See code: [src/commands/account/follow.ts](https://github.com/sisou/arpl/blob/v0.24.0/src/commands/account/follow.ts)_
+_See code: [src/commands/account/follow.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/account/follow.ts)_
 
 ## `arpl account:get ADDRESS`
 
@@ -119,9 +125,12 @@ USAGE
 
 ARGUMENTS
   ADDRESS  Address of the account to display
+
+DESCRIPTION
+  Show account information
 ```
 
-_See code: [src/commands/account/get.ts](https://github.com/sisou/arpl/blob/v0.24.0/src/commands/account/get.ts)_
+_See code: [src/commands/account/get.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/account/get.ts)_
 
 ## `arpl account:import PRIVATEKEY`
 
@@ -129,17 +138,20 @@ Import an account by its private key
 
 ```
 USAGE
-  $ arpl account:import PRIVATEKEY
+  $ arpl account:import PRIVATEKEY [--password <value>] [--unlock]
 
 ARGUMENTS
   PRIVATEKEY  Private key in HEX or Base64 format
 
-OPTIONS
-  --password=password  Password to encrypt the key
-  --unlock             Unlock the account after import
+FLAGS
+  --password=<value>  Password to encrypt the key
+  --unlock            Unlock the account after import
+
+DESCRIPTION
+  Import an account by its private key
 ```
 
-_See code: [src/commands/account/import.ts](https://github.com/sisou/arpl/blob/v0.24.0/src/commands/account/import.ts)_
+_See code: [src/commands/account/import.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/account/import.ts)_
 
 ## `arpl account:list`
 
@@ -148,9 +160,12 @@ List accounts available in node
 ```
 USAGE
   $ arpl account:list
+
+DESCRIPTION
+  List accounts available in node
 ```
 
-_See code: [src/commands/account/list.ts](https://github.com/sisou/arpl/blob/v0.24.0/src/commands/account/list.ts)_
+_See code: [src/commands/account/list.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/account/list.ts)_
 
 ## `arpl account:lock ADDRESS`
 
@@ -162,9 +177,12 @@ USAGE
 
 ARGUMENTS
   ADDRESS  Address of the account to lock
+
+DESCRIPTION
+  Lock an account
 ```
 
-_See code: [src/commands/account/lock.ts](https://github.com/sisou/arpl/blob/v0.24.0/src/commands/account/lock.ts)_
+_See code: [src/commands/account/lock.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/account/lock.ts)_
 
 ## `arpl account:transactions ADDRESS`
 
@@ -172,28 +190,33 @@ List transactions for an address (newest first)
 
 ```
 USAGE
-  $ arpl account:transactions ADDRESS
+  $ arpl account:transactions ADDRESS [--max <value>] [--startAt <value>] [--columns <value> | -x] [--filter <value>]
+    [--no-header | [--csv | --no-truncate]] [--output csv|json] [--sort <value>]
 
 ARGUMENTS
   ADDRESS  Address to display transactions for
 
-OPTIONS
-  -x, --extended          show extra columns
-  --columns=columns       only show provided columns (comma-separated)
-  --csv                   output is csv format [alias: --output=csv]
-  --filter=filter         filter property by partial string matching, ex: name=foo
-  --max=max               Max number of transactions to return
-  --no-header             hide table header from output
-  --no-truncate           do not truncate output to fit screen
-  --output=csv|json|yaml  output in a more machine friendly format
-  --sort=sort             property to sort by (prepend '-' for descending)
-  --startAt=startAt       Transaction hash to start at, used for paging
+FLAGS
+  -x, --extended         show extra columns
+      --columns=<value>  only show provided columns (comma-separated)
+      --csv              output is csv format [alias: --output=csv]
+      --filter=<value>   filter property by partial string matching, ex: name=foo
+      --max=<value>      Max number of transactions to return
+      --no-header        hide table header from output
+      --no-truncate      do not truncate output to fit screen
+      --output=<option>  output in a more machine friendly format
+                         <options: csv|json>
+      --sort=<value>     property to sort by (prepend '-' for descending)
+      --startAt=<value>  Transaction hash to start at, used for paging
+
+DESCRIPTION
+  List transactions for an address (newest first)
 
 ALIASES
   $ arpl account:txs
 ```
 
-_See code: [src/commands/account/transactions.ts](https://github.com/sisou/arpl/blob/v0.24.0/src/commands/account/transactions.ts)_
+_See code: [src/commands/account/transactions.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/account/transactions.ts)_
 
 ## `arpl account:unlock ADDRESS`
 
@@ -201,16 +224,19 @@ Unlock an account
 
 ```
 USAGE
-  $ arpl account:unlock ADDRESS
+  $ arpl account:unlock ADDRESS [--password <value>]
 
 ARGUMENTS
   ADDRESS  Address of the account to unlock
 
-OPTIONS
-  --password=password  Password to decrypt the key
+FLAGS
+  --password=<value>  Password to decrypt the key
+
+DESCRIPTION
+  Unlock an account
 ```
 
-_See code: [src/commands/account/unlock.ts](https://github.com/sisou/arpl/blob/v0.24.0/src/commands/account/unlock.ts)_
+_See code: [src/commands/account/unlock.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/account/unlock.ts)_
 
 ## `arpl block:follow`
 
@@ -219,9 +245,12 @@ Stream blocks live
 ```
 USAGE
   $ arpl block:follow
+
+DESCRIPTION
+  Stream blocks live
 ```
 
-_See code: [src/commands/block/follow.ts](https://github.com/sisou/arpl/blob/v0.24.0/src/commands/block/follow.ts)_
+_See code: [src/commands/block/follow.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/block/follow.ts)_
 
 ## `arpl block:get [NUMBER_OR_HASH]`
 
@@ -229,33 +258,39 @@ Show block information
 
 ```
 USAGE
-  $ arpl block:get [NUMBER_OR_HASH]
+  $ arpl block:get [NUMBER_OR_HASH] [--full]
 
 ARGUMENTS
-  NUMBER_OR_HASH  [default: latest] Block number or hash of the block to get
+  [NUMBER_OR_HASH]  [default: latest] Block number or hash of the block to get
 
-OPTIONS
+FLAGS
   --full  Include block body (transactions, etc.)
+
+DESCRIPTION
+  Show block information
 ```
 
-_See code: [src/commands/block/get.ts](https://github.com/sisou/arpl/blob/v0.24.0/src/commands/block/get.ts)_
+_See code: [src/commands/block/get.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/block/get.ts)_
 
 ## `arpl help [COMMAND]`
 
-display help for arpl
+Display help for arpl.
 
 ```
 USAGE
-  $ arpl help [COMMAND]
+  $ arpl help [COMMAND...] [-n]
 
 ARGUMENTS
-  COMMAND  command to show help for
+  [COMMAND...]  Command to show help for.
 
-OPTIONS
-  --all  see all commands in CLI
+FLAGS
+  -n, --nested-commands  Include all nested commands in the output.
+
+DESCRIPTION
+  Display help for arpl.
 ```
 
-_See code: [@oclif/plugin-help](https://github.com/oclif/plugin-help/blob/v3.2.2/src/commands/help.ts)_
+_See code: [@oclif/plugin-help](https://github.com/oclif/plugin-help/blob/7.0.12/src/commands/help.ts)_
 
 ## `arpl peer:id`
 
@@ -264,9 +299,12 @@ Get the local peer ID of the node
 ```
 USAGE
   $ arpl peer:id
+
+DESCRIPTION
+  Get the local peer ID of the node
 ```
 
-_See code: [src/commands/peer/id.ts](https://github.com/sisou/arpl/blob/v0.24.0/src/commands/peer/id.ts)_
+_See code: [src/commands/peer/id.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/peer/id.ts)_
 
 ## `arpl raw COMMAND [OPTIONS]`
 
@@ -274,10 +312,13 @@ Run a raw Nimiq JSON-RPC command
 
 ```
 USAGE
-  $ arpl raw COMMAND [OPTIONS]
+  $ arpl raw COMMAND... [OPTIONS...]
+
+DESCRIPTION
+  Run a raw Nimiq JSON-RPC command
 ```
 
-_See code: [src/commands/raw.ts](https://github.com/sisou/arpl/blob/v0.24.0/src/commands/raw.ts)_
+_See code: [src/commands/raw.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/raw.ts)_
 
 ## `arpl repl`
 
@@ -287,11 +328,14 @@ Open an interactive REPL session to run commands
 USAGE
   $ arpl repl
 
-EXAMPLE
+DESCRIPTION
+  Open an interactive REPL session to run commands
+
+EXAMPLES
   $ repl
 ```
 
-_See code: [@sisou/oclif-plugin-repl](https://github.com/sisou/oclif-plugin-repl/blob/v0.3.1/src/commands/repl.ts)_
+_See code: [@sisou/oclif-plugin-repl](https://github.com/sisou/oclif-plugin-repl/blob/v0.5.0/src/commands/repl.ts)_
 
 ## `arpl stake:add WALLET VALUE`
 
@@ -299,23 +343,26 @@ Add stake to a staker
 
 ```
 USAGE
-  $ arpl stake:add WALLET VALUE
+  $ arpl stake:add WALLET VALUE [--address <value>] [--dry] [--fee <value>] [--validity-start <value>]
 
 ARGUMENTS
   WALLET  Address of unlocked account to add stake from
   VALUE   NIM amount to add
 
-OPTIONS
-  --address=address                Staker address to add stake to (default: sender address)
-  --dry                            Return serialized transaction without sending it
-  --fee=fee                        Fee in Luna (default: 0)
-  --validity-start=validity-start  [default: +0] Validity start height of the transaction
+FLAGS
+  --address=<value>         Staker address to add stake to (default: sender address)
+  --dry                     Return serialized transaction without sending it
+  --fee=<value>             Fee in Luna (default: 0)
+  --validity-start=<value>  [default: +0] Validity start height of the transaction
+
+DESCRIPTION
+  Add stake to a staker
 
 ALIASES
   $ arpl staker:stake
 ```
 
-_See code: [src/commands/stake/add.ts](https://github.com/sisou/arpl/blob/v0.24.0/src/commands/stake/add.ts)_
+_See code: [src/commands/stake/add.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/stake/add.ts)_
 
 ## `arpl stake:deactivate WALLET [AMOUNT]`
 
@@ -323,26 +370,29 @@ Deactivate stake, for moving to another validator or retiring
 
 ```
 USAGE
-  $ arpl stake:deactivate WALLET [AMOUNT]
+  $ arpl stake:deactivate WALLET [AMOUNT] [--all] [--fee-wallet <value> --fee <value>] [--dry] [--validity-start
+    <value>]
 
 ARGUMENTS
-  WALLET  Address of unlocked account that owns the stake
+  WALLET    Address of unlocked account that owns the stake
+  [AMOUNT]  Amount of NIM that should be deactivated. Omit this argument and pass --all instead to deactivate all active
+            stake.
 
-  AMOUNT  Amount of NIM that should be deactivated. Omit this argument and pass --all instead to deactivate all active
-          stake.
+FLAGS
+  --all                     Deactivate all active stake
+  --dry                     Return serialized transaction without sending it
+  --fee=<value>             Fee in Luna (default: 0)
+  --fee-wallet=<value>      Address of unlocked account to pay the fee from (default: fee is paid from stake)
+  --validity-start=<value>  [default: +0] Validity start height of the transaction
 
-OPTIONS
-  --all                            Deactivate all active stake
-  --dry                            Return serialized transaction without sending it
-  --fee=fee                        Fee in Luna (default: 0)
-  --fee-wallet=fee-wallet          Address of unlocked account to pay the fee from (default: fee is paid from stake)
-  --validity-start=validity-start  [default: +0] Validity start height of the transaction
+DESCRIPTION
+  Deactivate stake, for moving to another validator or retiring
 
 ALIASES
   $ arpl staker:deactivate
 ```
 
-_See code: [src/commands/stake/deactivate.ts](https://github.com/sisou/arpl/blob/v0.24.0/src/commands/stake/deactivate.ts)_
+_See code: [src/commands/stake/deactivate.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/stake/deactivate.ts)_
 
 ## `arpl stake:get STAKER_ADDRESS`
 
@@ -350,19 +400,22 @@ Show information for a staker
 
 ```
 USAGE
-  $ arpl stake:get STAKER_ADDRESS
+  $ arpl stake:get STAKER_ADDRESS [--plain]
 
 ARGUMENTS
   STAKER_ADDRESS  Address of staker to show information for
 
-OPTIONS
+FLAGS
   --plain  Display plain command output
+
+DESCRIPTION
+  Show information for a staker
 
 ALIASES
   $ arpl staker:get
 ```
 
-_See code: [src/commands/stake/get.ts](https://github.com/sisou/arpl/blob/v0.24.0/src/commands/stake/get.ts)_
+_See code: [src/commands/stake/get.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/stake/get.ts)_
 
 ## `arpl stake:list`
 
@@ -370,13 +423,16 @@ List validators and their stakes
 
 ```
 USAGE
-  $ arpl stake:list
+  $ arpl stake:list [--plain]
 
-OPTIONS
+FLAGS
   --plain  Display plain command output
+
+DESCRIPTION
+  List validators and their stakes
 ```
 
-_See code: [src/commands/stake/list.ts](https://github.com/sisou/arpl/blob/v0.24.0/src/commands/stake/list.ts)_
+_See code: [src/commands/stake/list.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/stake/list.ts)_
 
 ## `arpl stake:move WALLET NEW_VALIDATOR_ADDRESS`
 
@@ -384,24 +440,28 @@ Move stake to another validator (update)
 
 ```
 USAGE
-  $ arpl stake:move WALLET NEW_VALIDATOR_ADDRESS
+  $ arpl stake:move WALLET NEW_VALIDATOR_ADDRESS [--no-reactivate] [--fee-wallet <value> --fee <value>] [--dry]
+    [--validity-start <value>]
 
 ARGUMENTS
   WALLET                 Address of unlocked account that owns the stake
   NEW_VALIDATOR_ADDRESS  Address of the validator to move stake to
 
-OPTIONS
-  --dry                            Return serialized transaction without sending it
-  --fee=fee                        Fee in Luna (default: 0)
-  --fee-wallet=fee-wallet          Address of unlocked account to pay the fee from (default: fee is paid from stake)
-  --no-reactivate                  Do not reactivate all stake after changing delegation
-  --validity-start=validity-start  [default: +0] Validity start height of the transaction
+FLAGS
+  --dry                     Return serialized transaction without sending it
+  --fee=<value>             Fee in Luna (default: 0)
+  --fee-wallet=<value>      Address of unlocked account to pay the fee from (default: fee is paid from stake)
+  --no-reactivate           Do not reactivate all stake after changing delegation
+  --validity-start=<value>  [default: +0] Validity start height of the transaction
+
+DESCRIPTION
+  Move stake to another validator (update)
 
 ALIASES
   $ arpl staker:update
 ```
 
-_See code: [src/commands/stake/move.ts](https://github.com/sisou/arpl/blob/v0.24.0/src/commands/stake/move.ts)_
+_See code: [src/commands/stake/move.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/stake/move.ts)_
 
 ## `arpl stake:remove WALLET [AMOUNT]`
 
@@ -409,20 +469,23 @@ Remove stake (unstake) back to your account
 
 ```
 USAGE
-  $ arpl stake:remove WALLET [AMOUNT]
+  $ arpl stake:remove WALLET [AMOUNT] [--all] [--recipient <value>] [--dry] [--fee <value>] [--validity-start
+    <value>]
 
 ARGUMENTS
-  WALLET  Address of unlocked account that owns the stake
+  WALLET    Address of unlocked account that owns the stake
+  [AMOUNT]  Amount of NIM that should be removed/unstaked. Omit this argument and pass --all instead to remove/unstake
+            all retired stake.
 
-  AMOUNT  Amount of NIM that should be removed/unstaked. Omit this argument and pass --all instead to remove/unstake all
-          retired stake.
+FLAGS
+  --all                     Remove/unstake all retired stake
+  --dry                     Return serialized transaction without sending it
+  --fee=<value>             Fee in Luna (default: 0)
+  --recipient=<value>       Address to receive stake (default: WALLET)
+  --validity-start=<value>  [default: +0] Validity start height of the transaction
 
-OPTIONS
-  --all                            Remove/unstake all retired stake
-  --dry                            Return serialized transaction without sending it
-  --fee=fee                        Fee in Luna (default: 0)
-  --recipient=recipient            Address to receive stake (default: WALLET)
-  --validity-start=validity-start  [default: +0] Validity start height of the transaction
+DESCRIPTION
+  Remove stake (unstake) back to your account
 
 ALIASES
   $ arpl staker:remove
@@ -430,7 +493,7 @@ ALIASES
   $ arpl staker:unstake
 ```
 
-_See code: [src/commands/stake/remove.ts](https://github.com/sisou/arpl/blob/v0.24.0/src/commands/stake/remove.ts)_
+_See code: [src/commands/stake/remove.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/stake/remove.ts)_
 
 ## `arpl stake:retire WALLET [AMOUNT]`
 
@@ -438,24 +501,29 @@ Retire stake, for removing/unstaking
 
 ```
 USAGE
-  $ arpl stake:retire WALLET [AMOUNT]
+  $ arpl stake:retire WALLET [AMOUNT] [--all] [--fee-wallet <value> --fee <value>] [--dry] [--validity-start
+    <value>]
 
 ARGUMENTS
-  WALLET  Address of unlocked account that owns the stake
-  AMOUNT  Amount of NIM that should be retired. Omit this argument and pass --all instead to retire all inactive stake.
+  WALLET    Address of unlocked account that owns the stake
+  [AMOUNT]  Amount of NIM that should be retired. Omit this argument and pass --all instead to retire all inactive
+            stake.
 
-OPTIONS
-  --all                            Retire all inactive stake
-  --dry                            Return serialized transaction without sending it
-  --fee=fee                        Fee in Luna (default: 0)
-  --fee-wallet=fee-wallet          Address of unlocked account to pay the fee from (default: fee is paid from stake)
-  --validity-start=validity-start  [default: +0] Validity start height of the transaction
+FLAGS
+  --all                     Retire all inactive stake
+  --dry                     Return serialized transaction without sending it
+  --fee=<value>             Fee in Luna (default: 0)
+  --fee-wallet=<value>      Address of unlocked account to pay the fee from (default: fee is paid from stake)
+  --validity-start=<value>  [default: +0] Validity start height of the transaction
+
+DESCRIPTION
+  Retire stake, for removing/unstaking
 
 ALIASES
   $ arpl staker:retire
 ```
 
-_See code: [src/commands/stake/retire.ts](https://github.com/sisou/arpl/blob/v0.24.0/src/commands/stake/retire.ts)_
+_See code: [src/commands/stake/retire.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/stake/retire.ts)_
 
 ## `arpl stake:start WALLET VALIDATOR_ADDRESS VALUE`
 
@@ -463,24 +531,28 @@ Start staking with a validator (new staker)
 
 ```
 USAGE
-  $ arpl stake:start WALLET VALIDATOR_ADDRESS VALUE
+  $ arpl stake:start WALLET VALIDATOR_ADDRESS VALUE [--dry] [--fee <value>] [--validity-start <value>]
+    [--staker-wallet <value>]
 
 ARGUMENTS
   WALLET             Address of unlocked account to start staking from
   VALIDATOR_ADDRESS  Address of the validator to stake with
   VALUE              NIM amount to stake
 
-OPTIONS
-  --dry                            Return serialized transaction without sending it
-  --fee=fee                        Fee in Luna (default: 0)
-  --staker-wallet=staker-wallet    Address of unlocked staker account (default: WALLET)
-  --validity-start=validity-start  [default: +0] Validity start height of the transaction
+FLAGS
+  --dry                     Return serialized transaction without sending it
+  --fee=<value>             Fee in Luna (default: 0)
+  --staker-wallet=<value>   Address of unlocked staker account (default: WALLET)
+  --validity-start=<value>  [default: +0] Validity start height of the transaction
+
+DESCRIPTION
+  Start staking with a validator (new staker)
 
 ALIASES
   $ arpl staker:new
 ```
 
-_See code: [src/commands/stake/start.ts](https://github.com/sisou/arpl/blob/v0.24.0/src/commands/stake/start.ts)_
+_See code: [src/commands/stake/start.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/stake/start.ts)_
 
 ## `arpl status`
 
@@ -489,9 +561,12 @@ Show the current status of the node
 ```
 USAGE
   $ arpl status
+
+DESCRIPTION
+  Show the current status of the node
 ```
 
-_See code: [src/commands/status.ts](https://github.com/sisou/arpl/blob/v0.24.0/src/commands/status.ts)_
+_See code: [src/commands/status.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/status.ts)_
 
 ## `arpl transaction:get HASH`
 
@@ -504,11 +579,14 @@ USAGE
 ARGUMENTS
   HASH  Transaction hash of the transaction to get
 
+DESCRIPTION
+  Show transaction information
+
 ALIASES
   $ arpl tx:get
 ```
 
-_See code: [src/commands/transaction/get.ts](https://github.com/sisou/arpl/blob/v0.24.0/src/commands/transaction/get.ts)_
+_See code: [src/commands/transaction/get.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/transaction/get.ts)_
 
 ## `arpl transaction:send WALLET RECIPIENT VALUE`
 
@@ -516,24 +594,27 @@ Send a transaction
 
 ```
 USAGE
-  $ arpl transaction:send WALLET RECIPIENT VALUE
+  $ arpl transaction:send WALLET RECIPIENT VALUE [--data <value>] [--dry] [--fee <value>] [--validity-start <value>]
 
 ARGUMENTS
   WALLET     Address of unlocked account to send transaction from
   RECIPIENT  Address of recipient
   VALUE      NIM amount to send
 
-OPTIONS
-  --data=data                      HEX-encoded data
-  --dry                            Return serialized transaction without sending it
-  --fee=fee                        Fee in Luna (default: 0)
-  --validity-start=validity-start  [default: +0] Validity start height of the transaction
+FLAGS
+  --data=<value>            HEX-encoded data
+  --dry                     Return serialized transaction without sending it
+  --fee=<value>             Fee in Luna (default: 0)
+  --validity-start=<value>  [default: +0] Validity start height of the transaction
+
+DESCRIPTION
+  Send a transaction
 
 ALIASES
   $ arpl tx:send
 ```
 
-_See code: [src/commands/transaction/send.ts](https://github.com/sisou/arpl/blob/v0.24.0/src/commands/transaction/send.ts)_
+_See code: [src/commands/transaction/send.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/transaction/send.ts)_
 
 ## `arpl validator:deactivate WALLET VALIDATOR_ADDRESS SIGNING_SECRET_KEY`
 
@@ -541,20 +622,24 @@ Deactivate an active validator
 
 ```
 USAGE
-  $ arpl validator:deactivate WALLET VALIDATOR_ADDRESS SIGNING_SECRET_KEY
+  $ arpl validator:deactivate WALLET VALIDATOR_ADDRESS SIGNING_SECRET_KEY [--dry] [--fee <value>] [--validity-start
+    <value>]
 
 ARGUMENTS
   WALLET              Address of unlocked account to send transaction from (fees are taken from this account)
   VALIDATOR_ADDRESS   Address of the validator
   SIGNING_SECRET_KEY  Secret key used to sign the deactivate transaction
 
-OPTIONS
-  --dry                            Return serialized transaction without sending it
-  --fee=fee                        Fee in Luna (default: 0)
-  --validity-start=validity-start  [default: +0] Validity start height of the transaction
+FLAGS
+  --dry                     Return serialized transaction without sending it
+  --fee=<value>             Fee in Luna (default: 0)
+  --validity-start=<value>  [default: +0] Validity start height of the transaction
+
+DESCRIPTION
+  Deactivate an active validator
 ```
 
-_See code: [src/commands/validator/deactivate.ts](https://github.com/sisou/arpl/blob/v0.24.0/src/commands/validator/deactivate.ts)_
+_See code: [src/commands/validator/deactivate.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/validator/deactivate.ts)_
 
 ## `arpl validator:delete WALLET`
 
@@ -562,19 +647,22 @@ Delete a retired validator
 
 ```
 USAGE
-  $ arpl validator:delete WALLET
+  $ arpl validator:delete WALLET [--recipient <value>] [--dry] [--fee <value>] [--validity-start <value>]
 
 ARGUMENTS
   WALLET  Address of unlocked account that owns the validator
 
-OPTIONS
-  --dry                            Return serialized transaction without sending it
-  --fee=fee                        Fee in Luna (default: 0)
-  --recipient=recipient            Address to receive validator deposit (default: sender address)
-  --validity-start=validity-start  [default: +0] Validity start height of the transaction
+FLAGS
+  --dry                     Return serialized transaction without sending it
+  --fee=<value>             Fee in Luna (default: 0)
+  --recipient=<value>       Address to receive validator deposit (default: sender address)
+  --validity-start=<value>  [default: +0] Validity start height of the transaction
+
+DESCRIPTION
+  Delete a retired validator
 ```
 
-_See code: [src/commands/validator/delete.ts](https://github.com/sisou/arpl/blob/v0.24.0/src/commands/validator/delete.ts)_
+_See code: [src/commands/validator/delete.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/validator/delete.ts)_
 
 ## `arpl validator:get VALIDATOR_ADDRESS`
 
@@ -582,16 +670,19 @@ Show information for a validator
 
 ```
 USAGE
-  $ arpl validator:get VALIDATOR_ADDRESS
+  $ arpl validator:get VALIDATOR_ADDRESS [--plain]
 
 ARGUMENTS
   VALIDATOR_ADDRESS  Address of validator to show information for
 
-OPTIONS
+FLAGS
   --plain  Display plain command output
+
+DESCRIPTION
+  Show information for a validator
 ```
 
-_See code: [src/commands/validator/get.ts](https://github.com/sisou/arpl/blob/v0.24.0/src/commands/validator/get.ts)_
+_See code: [src/commands/validator/get.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/validator/get.ts)_
 
 ## `arpl validator:new WALLET SIGNING_SECRET_KEY VOTING_SECRET_KEY`
 
@@ -599,30 +690,29 @@ Register a new validator (requires 10k NIM deposit)
 
 ```
 USAGE
-  $ arpl validator:new WALLET SIGNING_SECRET_KEY VOTING_SECRET_KEY
+  $ arpl validator:new WALLET SIGNING_SECRET_KEY VOTING_SECRET_KEY [--reward-address <value>] [--signal-data
+    <value>] [--validator-address <value>] [--dry] [--fee <value>] [--validity-start <value>]
 
 ARGUMENTS
   WALLET              Address of unlocked account to send transaction from (deposit and fees are taken from this
                       account)
-
   SIGNING_SECRET_KEY  Secret key used to sign Micro blocks and retire, reactivate & unpark transactions (default:
                       sending address)
-
   VOTING_SECRET_KEY   BLS secret key used when signing votes (for Macro blocks and view changes)
 
-OPTIONS
-  --dry                                  Return serialized transaction without sending it
-  --fee=fee                              Fee in Luna (default: 0)
-  --reward-address=reward-address        Reward address for the validator (default: sending address)
-  --signal-data=signal-data              32-byte signal data (default: none)
+FLAGS
+  --dry                        Return serialized transaction without sending it
+  --fee=<value>                Fee in Luna (default: 0)
+  --reward-address=<value>     Reward address for the validator (default: sending address)
+  --signal-data=<value>        32-byte signal data (default: none)
+  --validator-address=<value>  Address of unlocked account that will own the validator (default: sending address)
+  --validity-start=<value>     [default: +0] Validity start height of the transaction
 
-  --validator-address=validator-address  Address of unlocked account that will own the validator (default: sending
-                                         address)
-
-  --validity-start=validity-start        [default: +0] Validity start height of the transaction
+DESCRIPTION
+  Register a new validator (requires 10k NIM deposit)
 ```
 
-_See code: [src/commands/validator/new.ts](https://github.com/sisou/arpl/blob/v0.24.0/src/commands/validator/new.ts)_
+_See code: [src/commands/validator/new.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/validator/new.ts)_
 
 ## `arpl validator:reactivate WALLET VALIDATOR_ADDRESS SIGNING_SECRET_KEY`
 
@@ -630,20 +720,24 @@ Reactivate an inactive validator
 
 ```
 USAGE
-  $ arpl validator:reactivate WALLET VALIDATOR_ADDRESS SIGNING_SECRET_KEY
+  $ arpl validator:reactivate WALLET VALIDATOR_ADDRESS SIGNING_SECRET_KEY [--dry] [--fee <value>] [--validity-start
+    <value>]
 
 ARGUMENTS
   WALLET              Address of unlocked account to send transaction from (fees are taken from this account)
   VALIDATOR_ADDRESS   Address of the validator
   SIGNING_SECRET_KEY  Secret key used to sign the reactivate transaction
 
-OPTIONS
-  --dry                            Return serialized transaction without sending it
-  --fee=fee                        Fee in Luna (default: 0)
-  --validity-start=validity-start  [default: +0] Validity start height of the transaction
+FLAGS
+  --dry                     Return serialized transaction without sending it
+  --fee=<value>             Fee in Luna (default: 0)
+  --validity-start=<value>  [default: +0] Validity start height of the transaction
+
+DESCRIPTION
+  Reactivate an inactive validator
 ```
 
-_See code: [src/commands/validator/reactivate.ts](https://github.com/sisou/arpl/blob/v0.24.0/src/commands/validator/reactivate.ts)_
+_See code: [src/commands/validator/reactivate.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/validator/reactivate.ts)_
 
 ## `arpl validator:retire WALLET VALIDATOR_ADDRESS`
 
@@ -651,19 +745,22 @@ Retire an active or deactivated validator
 
 ```
 USAGE
-  $ arpl validator:retire WALLET VALIDATOR_ADDRESS
+  $ arpl validator:retire WALLET VALIDATOR_ADDRESS [--dry] [--fee <value>] [--validity-start <value>]
 
 ARGUMENTS
   WALLET             Address of unlocked account to send transaction from (fees are taken from this account)
   VALIDATOR_ADDRESS  Address of unlocked account that owns the validator
 
-OPTIONS
-  --dry                            Return serialized transaction without sending it
-  --fee=fee                        Fee in Luna (default: 0)
-  --validity-start=validity-start  [default: +0] Validity start height of the transaction
+FLAGS
+  --dry                     Return serialized transaction without sending it
+  --fee=<value>             Fee in Luna (default: 0)
+  --validity-start=<value>  [default: +0] Validity start height of the transaction
+
+DESCRIPTION
+  Retire an active or deactivated validator
 ```
 
-_See code: [src/commands/validator/retire.ts](https://github.com/sisou/arpl/blob/v0.24.0/src/commands/validator/retire.ts)_
+_See code: [src/commands/validator/retire.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/validator/retire.ts)_
 
 ## `arpl validator:update WALLET VALIDATOR_ADDRESS`
 
@@ -671,25 +768,46 @@ Update reward address or secret key of a validator
 
 ```
 USAGE
-  $ arpl validator:update WALLET VALIDATOR_ADDRESS
+  $ arpl validator:update WALLET VALIDATOR_ADDRESS [--reward-address <value>] [--signal-data <value>]
+    [--signing-secret-key <value>] [--voting-secret-key <value>] [--dry] [--fee <value>] [--validity-start <value>]
 
 ARGUMENTS
   WALLET             Address of unlocked account to send transaction from (fees are taken from this account)
   VALIDATOR_ADDRESS  Address of unlocked account that owns the validator
 
-OPTIONS
-  --dry                                    Return serialized transaction without sending it
-  --fee=fee                                Fee in Luna (default: 0)
-  --reward-address=reward-address          New reward address for the validator (default: no change)
-  --signal-data=signal-data                New 32-byte signal data (default: no change)
+FLAGS
+  --dry                         Return serialized transaction without sending it
+  --fee=<value>                 Fee in Luna (default: 0)
+  --reward-address=<value>      New reward address for the validator (default: no change)
+  --signal-data=<value>         New 32-byte signal data (default: no change)
+  --signing-secret-key=<value>  New secret key used to sign Micro blocks and retire, reactivate & unpark transactions
+                                (default: no change)
+  --validity-start=<value>      [default: +0] Validity start height of the transaction
+  --voting-secret-key=<value>   New BLS secret key used when signing votes (default: no change)
 
-  --signing-secret-key=signing-secret-key  New secret key used to sign Micro blocks and retire, reactivate & unpark
-                                           transactions (default: no change)
-
-  --validity-start=validity-start          [default: +0] Validity start height of the transaction
-
-  --voting-secret-key=voting-secret-key    New BLS secret key used when signing votes (default: no change)
+DESCRIPTION
+  Update reward address or secret key of a validator
 ```
 
-_See code: [src/commands/validator/update.ts](https://github.com/sisou/arpl/blob/v0.24.0/src/commands/validator/update.ts)_
+_See code: [src/commands/validator/update.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/validator/update.ts)_
+
+## `arpl version`
+
+```
+USAGE
+  $ arpl version [--json] [--verbose]
+
+FLAGS
+  --verbose  Show additional information about the CLI.
+
+GLOBAL FLAGS
+  --json  Format output as json.
+
+FLAG DESCRIPTIONS
+  --verbose  Show additional information about the CLI.
+
+    Additionally shows the architecture, node version, operating system, and versions of plugins that the CLI is using.
+```
+
+_See code: [@oclif/plugin-version](https://github.com/oclif/plugin-version/blob/3.0.13/src/commands/version.ts)_
 <!-- commandsstop -->
