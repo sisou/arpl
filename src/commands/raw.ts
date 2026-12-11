@@ -14,13 +14,8 @@ export default class Raw extends RpcCommand {
   static strict = false
 
   async run() {
-    const {flags} = await this.parse(Raw)
-
-    const [id, ...argv] = this.argv.filter((arg, i, arr) => {
-      const isFlag = arg.startsWith('-')
-      const isFlagArgument = i > 0 ? arr[i - 1].startsWith('-') && !arr[i - 1].includes('=') : false
-      return !isFlag && !isFlagArgument
-    })
+    const {argv: args, flags} = await this.parse(Raw)
+    const [id, ...argv] = args as string[]
 
     const params = argv.map((arg, index) => {
       let parseNumber = true

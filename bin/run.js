@@ -2,23 +2,22 @@
 
 import {execute} from '@oclif/core'
 
-// Reorder args if flags are passed before command
+// Global flags that take a value; all others (-m/--metadata) are boolean
+const VALUE_FLAGS = new Set(['--auth', '--host', '--port', '--timeout', '--url', '-a', '-h', '-p', '-t', '-u'])
+
+/** Moves the command name first, so global flags can also be given before it (`arpl -p 8648 status`) */
 function reorderArgv() {
-  if (process.argv.length < 3) return
-  if (!process.argv[2].startsWith('-')) return
   let i = 2
   for (; i < process.argv.length; i++) {
     const arg = process.argv[i]
     if (!arg.startsWith('-')) break // Found the command!
-    if (!arg.includes('=')) i++ // Skip value of the flag
-    // TODO: Handle single-char flags (-f) that pass the value without space or equal-sign
+    // Skip the value, unless it is attached (--port=8648, -p8648)
+    if (VALUE_FLAGS.has(arg)) i++
   }
 
-  if (i >= process.argv.length) return
+  if (i === 2 || i >= process.argv.length) return
 
-  // Extract command name
   const [command] = process.argv.splice(i, 1)
-  // Insert command name as first argument
   process.argv.splice(2, 0, command)
 }
 
