@@ -10,7 +10,7 @@
   "dependencies": {
     "@oclif/core": "^5.1.17",
     "@oclif/plugin-help": "^7.0.12",
-    "@sisou/oclif-plugin-repl": "link:../oclif-plugin-repl",
+    "@sisou/oclif-plugin-repl": "^0.5.0",
     "ansis": "^4.5.0",
     "minimist": "^1.2.8",
     "rpc-websockets": "^10.0.4",
