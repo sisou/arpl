@@ -38,7 +38,6 @@ export const tableFlags = {
   }),
   output: Flags.string({
     description: 'output in a more machine friendly format',
-    exclusive: ['no-truncate', 'csv'],
     options: ['csv', 'json'],
   }),
   sort: Flags.string({

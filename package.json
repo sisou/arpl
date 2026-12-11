@@ -84,9 +84,9 @@
     "lint": "eslint .",
     "postpack": "rm -f oclif.manifest.json",
     "posttest": "yarn lint",
-    "prepack": "rm -rf lib && tsc -b && oclif manifest && oclif readme",
+    "prepack": "rm -rf lib && tsc -b && oclif manifest && oclif readme --no-aliases",
     "test": "echo NO TESTS",
-    "version": "oclif readme && git add README.md"
+    "version": "oclif readme --no-aliases && git add README.md"
   },
   "types": "lib/index.d.ts"
 }
