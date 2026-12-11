@@ -63,7 +63,7 @@ export abstract class RpcCommand extends Command {
 
   static txFlags = {
     dry: Flags.boolean({
-      description: 'Return serialized transaction without sending it',
+      description: 'Return serialized transaction without sending it (send later with transaction:push)',
     }),
     fee: Flags.integer({
       default: 0,
