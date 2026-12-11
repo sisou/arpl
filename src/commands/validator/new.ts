@@ -1,6 +1,6 @@
 import {Flags} from '@oclif/core'
 
-import {RpcCommand, stringArg} from '../../lib/rpc-command'
+import {parseHex, RpcCommand, stringArg} from '../../lib/rpc-command'
 
 export default class ValidatorNew extends RpcCommand {
   static args = {
@@ -26,6 +26,7 @@ export default class ValidatorNew extends RpcCommand {
     }),
     'signal-data': Flags.string({
       default: '',
+      parse: parseHex,
       description: '32-byte signal data (default: none)',
     }),
     'validator-address': Flags.string({

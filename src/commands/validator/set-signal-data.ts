@@ -1,6 +1,6 @@
-import {Flags} from '@oclif/core'
+import {Args, Flags} from '@oclif/core'
 
-import {RpcCommand, stringArg} from '../../lib/rpc-command'
+import {parseHex, RpcCommand, stringArg} from '../../lib/rpc-command'
 
 export default class ValidatorSetSignalData extends RpcCommand {
   static args = {
@@ -16,8 +16,10 @@ export default class ValidatorSetSignalData extends RpcCommand {
       description: 'Secret key used to sign the transaction',
       required: true,
     }),
-    signal_data: stringArg({
+    signal_data: Args.string({
       description: 'New 32-byte signal data, hex-encoded',
+      ignoreStdin: true,
+      parse: parseHex,
     }),
   }
 
