@@ -10,21 +10,26 @@ export type RpcResponse<R> = {
 
 export type PolicyConstants = {
   batchesPerEpoch: number;
+  blockSeparationTime: number;
   blocksPerBatch: number;
   blocksPerEpoch: number;
   coinbaseAddress: string;
+  genesisBlockNumber: number;
+  jailEpochs: number;
   maxSizeMicroBody: number;
+  maxSupportedVersion: number;
+  minimumStake: number;
   slots: number;
   stakingContractAddress: string;
   totalSupply: number;
   transactionValidityWindow: number;
   validatorDeposit: number;
-  version: number;
 }
 
 export enum AccountType {
   BASIC = 'basic',
   HTLC = 'htlc',
+  STAKING = 'staking',
   VESTING = 'vesting',
 }
 
@@ -39,9 +44,9 @@ export type VestingAccount = {
   balance: Coin;
   owner: Address;
   type: AccountType.VESTING;
-  vestingStart: number;
+  vestingStartTime: number;
   vestingStepAmount: Coin;
-  vestingStepBlocks: number;
+  vestingTimeStep: number;
   vestingTotalAmount: Coin;
 }
 
@@ -49,7 +54,7 @@ export type HtlcAccount = {
   address: Address;
   balance: Coin;
   hashCount: number;
-  hashRoot: string;
+  hashRoot: Record<string, unknown>;
   recipient: Address;
   sender: Address;
   timeout: number;
@@ -57,7 +62,13 @@ export type HtlcAccount = {
   type: AccountType.HTLC;
 }
 
-export type Account = BasicAccount | HtlcAccount | VestingAccount
+export type StakingAccount = {
+  address: Address;
+  balance: Coin;
+  type: AccountType.STAKING;
+}
+
+export type Account = BasicAccount | HtlcAccount | StakingAccount | VestingAccount
 
 export type Transaction = {
   blockNumber: number;
@@ -168,7 +179,9 @@ export type Validator = {
   address: Address;
   balance: Coin;
   inactivityFlag?: number;
+  jailedFrom?: number;
   numStakers: number;
+  retired: boolean;
   rewardAddress: Address;
   signalData?: string;
   signingKey: string;
