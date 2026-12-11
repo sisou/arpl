@@ -16,6 +16,13 @@ export type ConsensusSyncStatus = {
   syncedValidityWindow: boolean;
 }
 
+/** Number of transactions per fee range, keyed by the range's lower bound in Luna/byte (e.g. `_10`) */
+export type MempoolInfo = {
+  [bucket: `_${number}`]: number | undefined;
+  buckets: number[];
+  total: number;
+}
+
 export type PolicyConstants = {
   batchesPerEpoch: number;
   blockSeparationTime: number;

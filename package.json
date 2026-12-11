@@ -51,6 +51,9 @@
       "block": {
         "description": "Fetch blocks and follow the chain live"
       },
+      "mempool": {
+        "description": "Inspect the node's mempool"
+      },
       "peer": {
         "description": "Fetch information about your peers"
       },
