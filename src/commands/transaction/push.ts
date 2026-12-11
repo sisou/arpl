@@ -1,5 +1,7 @@
 import {Flags} from '@oclif/core'
 
+import type {RpcResponse} from '../../lib/server-types'
+
 import {RpcCommand, stringArg} from '../../lib/rpc-command'
 
 export default class TransactionPush extends RpcCommand {
@@ -12,7 +14,10 @@ export default class TransactionPush extends RpcCommand {
     }),
   }
 
-  static description = 'Send a serialized transaction to the network'
+  static description = `Send a serialized transaction to the network
+
+The node's mempool checks the transaction first, so invalid transactions are rejected right away.
+Nodes without a mempool only broadcast it.`
 
   static flags = {
     'high-priority': Flags.boolean({
@@ -23,10 +28,20 @@ export default class TransactionPush extends RpcCommand {
   async run() {
     const {args, flags} = await this.parse(TransactionPush)
 
-    const method = flags['high-priority'] ? 'pushHighPriorityTransaction' : 'sendRawTransaction'
-    const {data: hash, metadata} = await this.call<string>(method, [args.transaction])
+    let response: RpcResponse<string>
+    if (flags['high-priority']) {
+      response = await this.call<string>('pushHighPriorityTransaction', [args.transaction])
+    } else {
+      try {
+        response = await this.call<string>('pushTransaction', [args.transaction])
+      } catch (error) {
+        // Nodes without a mempool can only broadcast the transaction, without checking it
+        if (!/Method not found|Method does not exist/v.test((error as Error).message)) throw error
+        response = await this.call<string>('sendRawTransaction', [args.transaction])
+      }
+    }
 
-    this.log(`Transaction sent: ${hash}`)
-    this.showMetadataIfRequested(metadata, flags)
+    this.log(`Transaction sent: ${response.data}`)
+    this.showMetadataIfRequested(response.metadata, flags)
   }
 }
