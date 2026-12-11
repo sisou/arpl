@@ -4,6 +4,8 @@ import {EventEmitter} from 'node:events'
 
 import type {RpcResponse} from './server-types'
 
+const AUTH_REQUIRED = 'Server requires authorization. Use the --auth argument to set username and password.'
+
 export type RpcParams = Record<string, unknown> | unknown[]
 
 type RpcError = {code?: number; data?: unknown; message: string}
@@ -48,8 +50,39 @@ function errorDataToString(data: unknown): string {
   return typeof data === 'string' ? data : JSON.stringify(data)
 }
 
-function rpcError({data, message}: RpcError): Error {
+function rpcError({code, data, message}: RpcError, method: string): Error {
+  // -32601: Method not found
+  if (code === -32_601) {
+    return new Error(`${message}: ${method}. The node may run an older version, or not allow this method in its RPC server settings.`)
+  }
+
   return new Error(data === undefined || data === null ? message : `${message}: ${errorDataToString(data)}`)
+}
+
+/** Explains HTTP status codes that the RPC server responds with */
+function httpStatusError(response: Response, url: string): Error {
+  switch (response.status) {
+  case 401: {
+    return new Error(AUTH_REQUIRED)
+  }
+
+  case 403: {
+    return new Error(`The node refused the request to ${url} (403 Forbidden), check its RPC server settings`)
+  }
+
+  case 404: {
+    return new Error(`No RPC server at ${url} (404 Not Found)`)
+  }
+
+  case 405: {
+    return new Error(`${url} does not accept HTTP requests. If it is a websocket URL, use it with the repl command, `
+      + 'or the address without /ws for single commands.')
+  }
+
+  default: {
+    return new Error(`Request to ${url} failed: ${response.status} ${response.statusText}`)
+  }
+  }
 }
 
 function timeoutError(timeout: number): Error {
@@ -67,7 +100,11 @@ export class Socket extends EventEmitter {
 
   private count = 0
 
-  private readonly pending = new Map<number, {reject: (error: Error) => void; resolve: (result: unknown) => void}>()
+  private readonly pending = new Map<number, {
+    method: string;
+    reject: (error: Error) => void;
+    resolve: (result: unknown) => void;
+  }>()
 
   private ws?: WebSocket
 
@@ -90,7 +127,7 @@ export class Socket extends EventEmitter {
     const id = this.count++
     let timer: NodeJS.Timeout | undefined
     return new Promise<unknown>((resolve, reject) => {
-      this.pending.set(id, {reject, resolve})
+      this.pending.set(id, {method, reject, resolve})
       if (timeout) {
         timer = setTimeout(() => {
           this.pending.delete(id)
@@ -180,7 +217,7 @@ export class Socket extends EventEmitter {
     const pending = this.pending.get(message.id)
     if (!pending) return
     this.pending.delete(message.id)
-    if (message.error) pending.reject(rpcError(message.error))
+    if (message.error) pending.reject(rpcError(message.error, pending.method))
     else pending.resolve(message.result)
   }
 
@@ -226,23 +263,17 @@ export class Request {
       throw Object.assign(new Error(`request to ${this.url} failed, reason: ${networkErrorReason(error)}`), {code: cause?.code})
     })
     .then(async response => {
-      if (!response.ok) {
-        if (response.status === 401) throw new Error(AUTH_REQUIRED)
+      if (!response.ok) throw httpStatusError(response, this.url)
 
-        throw new Error(`Response status code not OK: ${response.status} ${response.statusText}`)
-      }
-
-      return response.json() as Promise<{error?: {data?: unknown; message: string}; result?: RpcResponse<unknown>}>
+      return response.json() as Promise<{error?: RpcError; result?: RpcResponse<unknown>}>
     })
     .then(data => {
       if (data.result) return data.result
-      if (data.error) throw rpcError(data.error)
+      if (data.error) throw rpcError(data.error, method)
       throw new Error(`Unexpected format of data ${JSON.stringify(data)}`)
     })
   }
 }
-
-const AUTH_REQUIRED = 'Server requires authorization. Use the --auth argument to set username and password.'
 
 /**
  * The built-in WebSocket does not say why a connection failed,
