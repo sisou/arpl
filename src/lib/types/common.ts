@@ -43,6 +43,12 @@ export type MempoolInfo = {
   total: number;
 }
 
+export type PenalizedSlots = {
+  blockNumber: number;
+  /** Slot numbers */
+  disabled: number[];
+}
+
 export type PolicyConstants = {
   batchesPerEpoch: number;
   blockSeparationTime: number;
