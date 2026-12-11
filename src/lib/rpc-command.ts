@@ -27,6 +27,13 @@ export async function parseHex(input: string): Promise<string> {
   return input.replace(/^0x/iv, '')
 }
 
+/** Parses a Unix timestamp in milliseconds or a date (e.g. 2025-01-31T12:00Z) into a timestamp in milliseconds */
+export async function parseTime(input: string): Promise<number> {
+  const time = /^\d+$/v.test(input) ? Number(input) : Date.parse(input)
+  if (Number.isNaN(time)) throw new Error(`Not a timestamp in milliseconds or a date: ${input}`)
+  return time
+}
+
 export abstract class RpcCommand extends Command {
   static baseFlags = {
     auth: Flags.string({
