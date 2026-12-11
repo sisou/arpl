@@ -1,5 +1,5 @@
-import {RpcCommand, stringArg} from '../../lib/rpc-command'
-import {type Transaction} from '../../lib/server-types'
+import {RpcCommand, stringArg} from '../../lib/rpc-command.js'
+import {type Transaction} from '../../lib/server-types.js'
 
 export default class TransactionDecode extends RpcCommand {
   static aliases = ['tx:decode']

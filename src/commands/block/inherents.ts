@@ -1,8 +1,8 @@
 import {Args, Flags} from '@oclif/core'
 
-import {RpcCommand} from '../../lib/rpc-command'
-import {type Inherent} from '../../lib/server-types'
-import {printTable, tableFlags} from '../../lib/table'
+import {RpcCommand} from '../../lib/rpc-command.js'
+import {type Inherent} from '../../lib/server-types.js'
+import {printTable, tableFlags} from '../../lib/table.js'
 
 export default class BlockInherents extends RpcCommand {
   static args = {

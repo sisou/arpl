@@ -1,9 +1,9 @@
 import {Flags} from '@oclif/core'
 
-import type {Block, PolicyConstants} from '../../lib/server-types'
+import type {Block, PolicyConstants} from '../../lib/server-types.js'
 
-import {formatBalance} from '../../lib/formatting'
-import {parseTime, RpcCommand} from '../../lib/rpc-command'
+import {formatBalance} from '../../lib/formatting.js'
+import {parseTime, RpcCommand} from '../../lib/rpc-command.js'
 
 /** From the mainnet genesis config of core-rs-albatross (genesis/src/genesis/main-albatross.toml) */
 const MAINNET_GENESIS = {

@@ -1,6 +1,6 @@
-import {RpcCommand} from '../../lib/rpc-command'
-import {type Validator} from '../../lib/server-types'
-import {printTable, tableFlags} from '../../lib/table'
+import {RpcCommand} from '../../lib/rpc-command.js'
+import {type Validator} from '../../lib/server-types.js'
+import {printTable, tableFlags} from '../../lib/table.js'
 
 export default class StakeList extends RpcCommand {
   static description = 'List the active validators and their stake (largest stake first)'

@@ -1,7 +1,7 @@
 import {Flags} from '@oclif/core'
 import ansis from 'ansis'
 
-import {RpcCommand, stringArg} from '../../lib/rpc-command'
+import {RpcCommand, stringArg} from '../../lib/rpc-command.js'
 
 export default class AccountVerify extends RpcCommand {
   static args = {

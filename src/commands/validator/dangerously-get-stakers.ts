@@ -1,7 +1,7 @@
-import type {RpcResponse, Staker} from '../../lib/server-types'
+import type {RpcResponse, Staker} from '../../lib/server-types.js'
 
-import {RpcCommand, stringArg} from '../../lib/rpc-command'
-import {printTable, tableFlags} from '../../lib/table'
+import {RpcCommand, stringArg} from '../../lib/rpc-command.js'
+import {printTable, tableFlags} from '../../lib/table.js'
 
 export default class ValidatorDangerouslyGetStakers extends RpcCommand {
   static args = {

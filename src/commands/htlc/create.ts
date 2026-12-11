@@ -1,6 +1,6 @@
 import {Args, Flags} from '@oclif/core'
 
-import type {HashAlgorithm, HashRoot} from '../../lib/server-types'
+import type {HashAlgorithm, HashRoot} from '../../lib/server-types.js'
 
 import {
   nimArg,
@@ -8,7 +8,7 @@ import {
   parseTime,
   RpcCommand,
   stringArg,
-} from '../../lib/rpc-command'
+} from '../../lib/rpc-command.js'
 
 export default class HtlcCreate extends RpcCommand {
   static args = {

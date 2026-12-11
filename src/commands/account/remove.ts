@@ -1,6 +1,6 @@
 import {Flags} from '@oclif/core'
 
-import {RpcCommand, stringArg} from '../../lib/rpc-command'
+import {RpcCommand, stringArg} from '../../lib/rpc-command.js'
 
 export default class AccountRemove extends RpcCommand {
   static args = {

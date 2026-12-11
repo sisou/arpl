@@ -1,5 +1,5 @@
-import {RpcCommand} from '../../lib/rpc-command'
-import {printTable, tableFlags} from '../../lib/table'
+import {RpcCommand} from '../../lib/rpc-command.js'
+import {printTable, tableFlags} from '../../lib/table.js'
 
 type AddressBookEntry = [peerId: string, type: 'Full' | 'History' | 'Light']
 

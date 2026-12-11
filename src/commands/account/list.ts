@@ -1,4 +1,4 @@
-import {RpcCommand} from '../../lib/rpc-command'
+import {RpcCommand} from '../../lib/rpc-command.js'
 
 export default class AccountList extends RpcCommand {
   static description = 'List accounts available in node'

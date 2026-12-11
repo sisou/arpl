@@ -1,4 +1,4 @@
-import {type Address, type Coin} from './common'
+import {type Address, type Coin} from './common.js'
 
 export type PayoutInherentLog = {
   to: Address;

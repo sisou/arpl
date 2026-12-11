@@ -1,13 +1,13 @@
 import {Args} from '@oclif/core'
 
-import {formatBalance} from '../../lib/formatting'
+import {formatBalance} from '../../lib/formatting.js'
 import {
   nimArg,
   parseDuration,
   parseTime,
   RpcCommand,
   stringArg,
-} from '../../lib/rpc-command'
+} from '../../lib/rpc-command.js'
 
 export default class VestingCreate extends RpcCommand {
   static args = {

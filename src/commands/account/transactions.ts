@@ -1,8 +1,8 @@
 import {Flags} from '@oclif/core'
 
-import {RpcCommand, stringArg} from '../../lib/rpc-command'
-import {type ExecutedTransaction} from '../../lib/server-types'
-import {printTable, tableFlags} from '../../lib/table'
+import {RpcCommand, stringArg} from '../../lib/rpc-command.js'
+import {type ExecutedTransaction} from '../../lib/server-types.js'
+import {printTable, tableFlags} from '../../lib/table.js'
 
 export default class AccountTransactions extends RpcCommand {
   static aliases = ['account:txs']

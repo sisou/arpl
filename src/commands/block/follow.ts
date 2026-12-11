@@ -1,5 +1,5 @@
-import {RpcCommand} from '../../lib/rpc-command'
-import {type Block, BlockType, type PolicyConstants} from '../../lib/server-types'
+import {RpcCommand} from '../../lib/rpc-command.js'
+import {type Block, BlockType, type PolicyConstants} from '../../lib/server-types.js'
 
 export default class BlockFollow extends RpcCommand {
   static description = 'Stream blocks live'

@@ -1,4 +1,4 @@
-import {RpcCommand} from '../../lib/rpc-command'
+import {RpcCommand} from '../../lib/rpc-command.js'
 
 export default class PeerId extends RpcCommand {
   static description = 'Get the local peer ID of the node'

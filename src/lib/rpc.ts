@@ -2,7 +2,7 @@ import {ux} from '@oclif/core'
 import {Buffer} from 'node:buffer'
 import {EventEmitter} from 'node:events'
 
-import type {RpcResponse} from './server-types'
+import type {RpcResponse} from './server-types.js'
 
 const AUTH_REQUIRED = 'Server requires authorization. Use the --auth argument to set username and password.'
 

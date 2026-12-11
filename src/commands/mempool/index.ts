@@ -1,6 +1,6 @@
-import type {MempoolInfo} from '../../lib/server-types'
+import type {MempoolInfo} from '../../lib/server-types.js'
 
-import {RpcCommand} from '../../lib/rpc-command'
+import {RpcCommand} from '../../lib/rpc-command.js'
 
 export default class Mempool extends RpcCommand {
   static description = 'Show mempool size and transactions per fee range'

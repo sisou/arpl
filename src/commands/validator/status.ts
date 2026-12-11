@@ -1,9 +1,9 @@
 import ansis from 'ansis'
 
-import type {Validator} from '../../lib/server-types'
+import type {Validator} from '../../lib/server-types.js'
 
-import {formatBalance, formatValidatorState} from '../../lib/formatting'
-import {RpcCommand} from '../../lib/rpc-command'
+import {formatBalance, formatValidatorState} from '../../lib/formatting.js'
+import {RpcCommand} from '../../lib/rpc-command.js'
 
 export default class ValidatorStatus extends RpcCommand {
   static description = 'Show the status of the validator run by the node'

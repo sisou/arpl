@@ -1,8 +1,8 @@
 import {Flags} from '@oclif/core'
 
-import type {ReturnSignature} from '../../lib/server-types'
+import type {ReturnSignature} from '../../lib/server-types.js'
 
-import {RpcCommand, stringArg} from '../../lib/rpc-command'
+import {RpcCommand, stringArg} from '../../lib/rpc-command.js'
 
 export default class AccountSign extends RpcCommand {
   static args = {

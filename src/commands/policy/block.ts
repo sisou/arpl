@@ -1,6 +1,6 @@
 import {Args} from '@oclif/core'
 
-import {RpcCommand} from '../../lib/rpc-command'
+import {RpcCommand} from '../../lib/rpc-command.js'
 
 export default class PolicyBlock extends RpcCommand {
   static args = {

@@ -1,6 +1,6 @@
 import {Flags} from '@oclif/core'
 
-import {nimArg, RpcCommand, stringArg} from '../../lib/rpc-command'
+import {nimArg, RpcCommand, stringArg} from '../../lib/rpc-command.js'
 
 export default class StakeStart extends RpcCommand {
   static args = {

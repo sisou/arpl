@@ -1,8 +1,8 @@
 import ansis from 'ansis'
 
-import type {ConsensusSyncStatus, RpcResponse} from '../lib/server-types'
+import type {ConsensusSyncStatus, RpcResponse} from '../lib/server-types.js'
 
-import {RpcCommand} from '../lib/rpc-command'
+import {RpcCommand} from '../lib/rpc-command.js'
 
 export default class Status extends RpcCommand {
   static description = 'Show the current status of the node'

@@ -1,8 +1,8 @@
-import type {RpcResponse, Validator} from '../../lib/server-types'
+import type {RpcResponse, Validator} from '../../lib/server-types.js'
 
-import {validatorState} from '../../lib/formatting'
-import {RpcCommand} from '../../lib/rpc-command'
-import {printTable, tableFlags} from '../../lib/table'
+import {validatorState} from '../../lib/formatting.js'
+import {RpcCommand} from '../../lib/rpc-command.js'
+import {printTable, tableFlags} from '../../lib/table.js'
 
 export default class ValidatorDangerouslyGetAll extends RpcCommand {
   static description = `List all validators in the staking contract (largest stake first)

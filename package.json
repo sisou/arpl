@@ -4,7 +4,7 @@
   "version": "0.25.0",
   "author": "Sören @sisou",
   "bin": {
-    "arpl": "./bin/run"
+    "arpl": "./bin/run.js"
   },
   "bugs": "https://github.com/sisou/arpl/issues",
   "dependencies": {
@@ -39,7 +39,7 @@
   "main": "lib/index.js",
   "oclif": {
     "commands": "./lib/commands",
-    "helpClass": "./lib/help",
+    "helpClass": "./lib/help.js",
     "bin": "arpl",
     "topics": {
       "account": {
@@ -83,13 +83,13 @@
     ],
     "hooks": {
       "init": [
-        "./lib/hooks/init/connect-rpc"
+        "./lib/hooks/init/connect-rpc.js"
       ],
       "postrun": [
-        "./lib/hooks/postrun/disconnect-rpc"
+        "./lib/hooks/postrun/disconnect-rpc.js"
       ],
       "prerun": [
-        "./lib/hooks/prerun/update-prompt"
+        "./lib/hooks/prerun/update-prompt.js"
       ]
     },
     "additionalVersionFlags": [
@@ -105,5 +105,6 @@
     "test": "echo NO TESTS",
     "version": "oclif readme --no-aliases && git add README.md"
   },
+  "type": "module",
   "types": "lib/index.d.ts"
 }

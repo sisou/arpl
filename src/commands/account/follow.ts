@@ -1,6 +1,6 @@
-import type {AppliedBlockLog, RevertedBlockLog} from '../../lib/server-types'
+import type {AppliedBlockLog, RevertedBlockLog} from '../../lib/server-types.js'
 
-import {RpcCommand, stringArg} from '../../lib/rpc-command'
+import {RpcCommand, stringArg} from '../../lib/rpc-command.js'
 
 export default class AccountFollow extends RpcCommand {
   static args = {

@@ -1,7 +1,7 @@
-import type {BlockchainState, Validator} from '../../lib/server-types'
+import type {BlockchainState, Validator} from '../../lib/server-types.js'
 
-import {formatBalance, formatValidatorState} from '../../lib/formatting'
-import {RpcCommand, stringArg} from '../../lib/rpc-command'
+import {formatBalance, formatValidatorState} from '../../lib/formatting.js'
+import {RpcCommand, stringArg} from '../../lib/rpc-command.js'
 
 export default class ValidatorFollow extends RpcCommand {
   static args = {

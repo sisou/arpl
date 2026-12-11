@@ -1,6 +1,6 @@
-import {formatBalance} from '../../lib/formatting'
-import {RpcCommand, stringArg} from '../../lib/rpc-command'
-import {type Account, AccountType} from '../../lib/server-types'
+import {formatBalance} from '../../lib/formatting.js'
+import {RpcCommand, stringArg} from '../../lib/rpc-command.js'
+import {type Account, AccountType} from '../../lib/server-types.js'
 
 export default class AccountGet extends RpcCommand {
   static args = {

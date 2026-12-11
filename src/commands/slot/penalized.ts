@@ -1,8 +1,8 @@
 import {Flags} from '@oclif/core'
 
-import type {PenalizedSlots} from '../../lib/server-types'
+import type {PenalizedSlots} from '../../lib/server-types.js'
 
-import {RpcCommand} from '../../lib/rpc-command'
+import {RpcCommand} from '../../lib/rpc-command.js'
 
 export default class SlotPenalized extends RpcCommand {
   static description = 'Show the slots that are disabled due to penalties in the current batch'

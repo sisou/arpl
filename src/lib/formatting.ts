@@ -1,6 +1,6 @@
 import ansis from 'ansis'
 
-import type {Validator} from './server-types'
+import type {Validator} from './server-types.js'
 
 export function formatBalance(luna: number) {
   return `${luna / 1e5} NIM`

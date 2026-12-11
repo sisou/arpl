@@ -1,2 +1,2 @@
-export * from './types/common'
-export type * from './types/logs'
+export * from './types/common.js'
+export type * from './types/logs.js'

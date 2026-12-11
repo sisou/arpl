@@ -1,7 +1,7 @@
 import {Flags} from '@oclif/core'
 
-import {HtlcCommand} from '../../lib/htlc-command'
-import {nimFlag, RpcCommand, stringArg} from '../../lib/rpc-command'
+import {HtlcCommand} from '../../lib/htlc-command.js'
+import {nimFlag, RpcCommand, stringArg} from '../../lib/rpc-command.js'
 
 export default class HtlcRefund extends HtlcCommand {
   static args = {

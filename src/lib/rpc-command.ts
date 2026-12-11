@@ -2,7 +2,7 @@
 import {Args, Command, Flags} from '@oclif/core'
 import ansis from 'ansis'
 
-import type {RpcResponse, Staker} from './server-types'
+import type {RpcResponse, Staker} from './server-types.js'
 
 import Rpc, {
   authHeader,
@@ -10,7 +10,7 @@ import Rpc, {
   type Request,
   type RpcParams,
   Socket,
-} from './rpc'
+} from './rpc.js'
 
 /**
  * String argument. Unlike oclif's default, it is never read from piped stdin,

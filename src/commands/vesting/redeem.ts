@@ -1,8 +1,8 @@
 import {Flags} from '@oclif/core'
 
-import {formatBalance} from '../../lib/formatting'
-import {nimFlag, RpcCommand, stringArg} from '../../lib/rpc-command'
-import {type Account, AccountType, type VestingAccount} from '../../lib/server-types'
+import {formatBalance} from '../../lib/formatting.js'
+import {nimFlag, RpcCommand, stringArg} from '../../lib/rpc-command.js'
+import {type Account, AccountType, type VestingAccount} from '../../lib/server-types.js'
 
 /** Funds of a vesting contract that are released at the given time and not withdrawn yet */
 function releasedBalance(vesting: VestingAccount, time: number): number {

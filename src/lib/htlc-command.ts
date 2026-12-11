@@ -1,5 +1,5 @@
-import {RpcCommand} from './rpc-command'
-import {type Account, AccountType, type HtlcAccount} from './server-types'
+import {RpcCommand} from './rpc-command.js'
+import {type Account, AccountType, type HtlcAccount} from './server-types.js'
 
 /** Base for commands that withdraw from an HTLC, which can read missing details from the contract */
 export abstract class HtlcCommand extends RpcCommand {

@@ -1,12 +1,12 @@
 import {Args, Flags} from '@oclif/core'
 
-import {HtlcCommand} from '../../lib/htlc-command'
+import {HtlcCommand} from '../../lib/htlc-command.js'
 import {
   nimFlag,
   parseHex,
   RpcCommand,
   stringArg,
-} from '../../lib/rpc-command'
+} from '../../lib/rpc-command.js'
 
 export default class HtlcRedeem extends HtlcCommand {
   static args = {

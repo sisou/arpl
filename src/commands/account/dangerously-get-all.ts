@@ -1,7 +1,7 @@
-import type {Account, RpcResponse} from '../../lib/server-types'
+import type {Account, RpcResponse} from '../../lib/server-types.js'
 
-import {RpcCommand} from '../../lib/rpc-command'
-import {printTable, tableFlags} from '../../lib/table'
+import {RpcCommand} from '../../lib/rpc-command.js'
+import {printTable, tableFlags} from '../../lib/table.js'
 
 export default class AccountDangerouslyGetAll extends RpcCommand {
   static description = `List all accounts on the chain (largest balance first)

@@ -1,7 +1,7 @@
 import {Flags} from '@oclif/core'
 
-import {nimArg, RpcCommand, stringArg} from '../../lib/rpc-command'
-import {type Staker} from '../../lib/server-types'
+import {nimArg, RpcCommand, stringArg} from '../../lib/rpc-command.js'
+import {type Staker} from '../../lib/server-types.js'
 
 export default class StakeRetire extends RpcCommand {
   static args = {

@@ -1,4 +1,4 @@
-import {RpcCommand, stringArg} from '../lib/rpc-command'
+import {RpcCommand, stringArg} from '../lib/rpc-command.js'
 
 export default class Raw extends RpcCommand {
   static args = {

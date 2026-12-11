@@ -1,6 +1,6 @@
 import {Flags} from '@oclif/core'
 
-import {RpcCommand} from '../../lib/rpc-command'
+import {RpcCommand} from '../../lib/rpc-command.js'
 
 export default class AccountCreate extends RpcCommand {
   static description = 'Create a new account in the node'

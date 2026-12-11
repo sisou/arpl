@@ -1,6 +1,6 @@
-import type {PolicyConstants} from '../../lib/server-types'
+import type {PolicyConstants} from '../../lib/server-types.js'
 
-import {RpcCommand} from '../../lib/rpc-command'
+import {RpcCommand} from '../../lib/rpc-command.js'
 
 export default class PolicyConstantsCommand extends RpcCommand {
   static description = 'Show the policy constants of the network'

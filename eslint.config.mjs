@@ -9,8 +9,6 @@ const config = [
       '@typescript-eslint/no-restricted-types': 'off',
       // `||` and `??` behave differently for empty strings and 0, keep the existing semantics
       '@typescript-eslint/prefer-nullish-coalescing': 'off',
-      // Compiled to CommonJS, where imports are resolved without file extensions
-      'n/file-extension-in-import': 'off',
       // TODO comments are used to track planned work
       'no-warning-comments': 'off',
       // Boolean variables don't need an is/has/... prefix

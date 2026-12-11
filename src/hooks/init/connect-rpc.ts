@@ -1,7 +1,7 @@
 import {type Hook} from '@oclif/core'
 import {parseArgs} from 'node:util'
 
-import Rpc, {authHeader, connectionUrl} from '../../lib/rpc'
+import Rpc, {authHeader, connectionUrl} from '../../lib/rpc.js'
 
 /**
  * Connects the REPL's websocket. One-shot commands connect in RpcCommand.init instead,
