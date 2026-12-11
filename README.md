@@ -47,6 +47,7 @@ USAGE
 # Commands
 <!-- commands -->
 * [`arpl account:create`](#arpl-accountcreate)
+* [`arpl account:dangerously-get-all`](#arpl-accountdangerously-get-all)
 * [`arpl account:follow ADDRESS`](#arpl-accountfollow-address)
 * [`arpl account:get ADDRESS`](#arpl-accountget-address)
 * [`arpl account:import PRIVATEKEY`](#arpl-accountimport-privatekey)
@@ -62,11 +63,21 @@ USAGE
 * [`arpl block:inherents NUMBER`](#arpl-blockinherents-number)
 * [`arpl block:transactions NUMBER`](#arpl-blocktransactions-number)
 * [`arpl help [COMMAND]`](#arpl-help-command)
+* [`arpl htlc:create WALLET RECIPIENT HASH_ROOT TIMEOUT VALUE`](#arpl-htlccreate-wallet-recipient-hash_root-timeout-value)
+* [`arpl htlc:redeem WALLET CONTRACT_ADDRESS PRE_IMAGE`](#arpl-htlcredeem-wallet-contract_address-pre_image)
+* [`arpl htlc:redeem-early CONTRACT_ADDRESS RECIPIENT SENDER_SIGNATURE RECIPIENT_SIGNATURE`](#arpl-htlcredeem-early-contract_address-recipient-sender_signature-recipient_signature)
+* [`arpl htlc:refund WALLET CONTRACT_ADDRESS`](#arpl-htlcrefund-wallet-contract_address)
+* [`arpl htlc:sign-early WALLET CONTRACT_ADDRESS RECIPIENT`](#arpl-htlcsign-early-wallet-contract_address-recipient)
 * [`arpl mempool`](#arpl-mempool)
 * [`arpl mempool:list`](#arpl-mempoollist)
 * [`arpl peer:address-book`](#arpl-peeraddress-book)
 * [`arpl peer:id`](#arpl-peerid)
 * [`arpl peer:list`](#arpl-peerlist)
+* [`arpl policy:batch BATCH`](#arpl-policybatch-batch)
+* [`arpl policy:block BLOCK_NUMBER`](#arpl-policyblock-block_number)
+* [`arpl policy:constants`](#arpl-policyconstants)
+* [`arpl policy:epoch EPOCH`](#arpl-policyepoch-epoch)
+* [`arpl policy:supply`](#arpl-policysupply)
 * [`arpl raw COMMAND [OPTIONS]`](#arpl-raw-command-options)
 * [`arpl repl`](#arpl-repl)
 * [`arpl slot:get BLOCK_NUMBER`](#arpl-slotget-block_number)
@@ -85,6 +96,8 @@ USAGE
 * [`arpl transaction:push TRANSACTION`](#arpl-transactionpush-transaction)
 * [`arpl transaction:send WALLET RECIPIENT VALUE`](#arpl-transactionsend-wallet-recipient-value)
 * [`arpl validator:auto-reactivate SETTING`](#arpl-validatorauto-reactivate-setting)
+* [`arpl validator:dangerously-get-all`](#arpl-validatordangerously-get-all)
+* [`arpl validator:dangerously-get-stakers VALIDATOR_ADDRESS`](#arpl-validatordangerously-get-stakers-validator_address)
 * [`arpl validator:deactivate WALLET VALIDATOR_ADDRESS SIGNING_SECRET_KEY`](#arpl-validatordeactivate-wallet-validator_address-signing_secret_key)
 * [`arpl validator:delete WALLET`](#arpl-validatordelete-wallet)
 * [`arpl validator:follow VALIDATOR_ADDRESS`](#arpl-validatorfollow-validator_address)
@@ -94,10 +107,11 @@ USAGE
 * [`arpl validator:retire WALLET VALIDATOR_ADDRESS`](#arpl-validatorretire-wallet-validator_address)
 * [`arpl validator:set-signal-data WALLET VALIDATOR_ADDRESS SIGNING_SECRET_KEY [SIGNAL_DATA]`](#arpl-validatorset-signal-data-wallet-validator_address-signing_secret_key-signal_data)
 * [`arpl validator:signal WALLET VALIDATOR_ADDRESS SIGNING_SECRET_KEY VERSION`](#arpl-validatorsignal-wallet-validator_address-signing_secret_key-version)
-* [`arpl validator:stakers VALIDATOR_ADDRESS`](#arpl-validatorstakers-validator_address)
 * [`arpl validator:status`](#arpl-validatorstatus)
 * [`arpl validator:update WALLET VALIDATOR_ADDRESS`](#arpl-validatorupdate-wallet-validator_address)
 * [`arpl version`](#arpl-version)
+* [`arpl vesting:create WALLET OWNER START TIME_STEP NUM_STEPS VALUE`](#arpl-vestingcreate-wallet-owner-start-time_step-num_steps-value)
+* [`arpl vesting:redeem WALLET CONTRACT_ADDRESS`](#arpl-vestingredeem-wallet-contract_address)
 
 ## `arpl account:create`
 
@@ -116,6 +130,35 @@ DESCRIPTION
 ```
 
 _See code: [src/commands/account/create.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/account/create.ts)_
+
+## `arpl account:dangerously-get-all`
+
+List all accounts on the chain (largest balance first)
+
+```
+USAGE
+  $ arpl account:dangerously-get-all [--columns <value> | -x] [--filter <value>] [--no-header | [--csv | --no-truncate]]
+    [--output csv|json] [--sort <value>]
+
+FLAGS
+  -x, --extended         show extra columns
+      --columns=<value>  only show provided columns (comma-separated)
+      --csv              output is csv format [alias: --output=csv]
+      --filter=<value>   filter property by partial string matching, ex: name=foo
+      --no-header        hide table header from output
+      --no-truncate      do not truncate output to fit screen
+      --output=<option>  output in a more machine friendly format
+                         <options: csv|json>
+      --sort=<value>     property to sort by (prepend '-' for descending)
+
+DESCRIPTION
+  List all accounts on the chain (largest balance first)
+
+  This iterates over all accounts on the node, which is extremely expensive and can take a long time.
+  Use account:list for the accounts stored in the node.
+```
+
+_See code: [src/commands/account/dangerously-get-all.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/account/dangerously-get-all.ts)_
 
 ## `arpl account:follow ADDRESS`
 
@@ -440,6 +483,151 @@ DESCRIPTION
 
 _See code: [@oclif/plugin-help](https://github.com/oclif/plugin-help/blob/7.0.12/src/commands/help.ts)_
 
+## `arpl htlc:create WALLET RECIPIENT HASH_ROOT TIMEOUT VALUE`
+
+Create a hashed time-locked contract (HTLC)
+
+```
+USAGE
+  $ arpl htlc:create WALLET RECIPIENT HASH_ROOT TIMEOUT VALUE [--hash-algorithm blake2b|sha256|sha512]
+    [--hash-count <value>] [--sender <value>] [--dry] [--fee <value>] [--validity-start <value>]
+
+ARGUMENTS
+  WALLET     Address of unlocked account to fund the contract from (fees are also taken from this account)
+  RECIPIENT  Address that can redeem the funds with the pre-image before the timeout
+  HASH_ROOT  Hash root (hash of the secret pre-image), hex-encoded
+  TIMEOUT    Date or timestamp in milliseconds after which the sender can take the funds back
+  VALUE      Amount of NIM to lock in the contract
+
+FLAGS
+  --dry                      Return serialized transaction without sending it (send later with transaction:push)
+  --fee=<value>              Fee in Luna (default: 0)
+  --hash-algorithm=<option>  [default: sha256] Algorithm of the hash root
+                             <options: blake2b|sha256|sha512>
+  --hash-count=<value>       [default: 1] Number of times the pre-image is hashed to get the hash root
+  --sender=<value>           Address that can take the funds back after the timeout (default: sending address)
+  --validity-start=<value>   [default: +0] Validity start height of the transaction
+
+DESCRIPTION
+  Create a hashed time-locked contract (HTLC)
+```
+
+_See code: [src/commands/htlc/create.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/htlc/create.ts)_
+
+## `arpl htlc:redeem WALLET CONTRACT_ADDRESS PRE_IMAGE`
+
+Redeem an HTLC with the secret pre-image before its timeout
+
+```
+USAGE
+  $ arpl htlc:redeem WALLET CONTRACT_ADDRESS PRE_IMAGE [--recipient <value>] [--value <value>] [--dry] [--fee
+    <value>] [--validity-start <value>]
+
+ARGUMENTS
+  WALLET            Address of the unlocked HTLC recipient account
+  CONTRACT_ADDRESS  Address of the HTLC
+  PRE_IMAGE         Secret pre-image of the hash root, hex-encoded (32 or 64 bytes)
+
+FLAGS
+  --dry                     Return serialized transaction without sending it (send later with transaction:push)
+  --fee=<value>             Fee in Luna (default: 0)
+  --recipient=<value>       Address to send the funds to (default: the HTLC recipient account)
+  --validity-start=<value>  [default: +0] Validity start height of the transaction
+  --value=<value>           Amount of NIM to withdraw (default: all funds minus the fee)
+
+DESCRIPTION
+  Redeem an HTLC with the secret pre-image before its timeout
+
+  The hash root and hash count are read from the contract. The fee is paid from the contract.
+```
+
+_See code: [src/commands/htlc/redeem.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/htlc/redeem.ts)_
+
+## `arpl htlc:redeem-early CONTRACT_ADDRESS RECIPIENT SENDER_SIGNATURE RECIPIENT_SIGNATURE`
+
+Resolve an HTLC before its timeout with the signatures of both parties
+
+```
+USAGE
+  $ arpl htlc:redeem-early CONTRACT_ADDRESS RECIPIENT SENDER_SIGNATURE RECIPIENT_SIGNATURE --validity-start <value>
+    [--dry] [--fee <value>] [--value <value>]
+
+ARGUMENTS
+  CONTRACT_ADDRESS     Address of the HTLC
+  RECIPIENT            Address to send the funds to
+  SENDER_SIGNATURE     Signature of the HTLC sender from htlc:sign-early
+  RECIPIENT_SIGNATURE  Signature of the HTLC recipient from htlc:sign-early
+
+FLAGS
+  --dry                     Return serialized transaction without sending it (send later with transaction:push)
+  --fee=<value>             Fee in Luna, paid from the contract (default: 0)
+  --validity-start=<value>  (required) Block number from which the transaction is valid, as used for the signatures
+  --value=<value>           Amount of NIM to withdraw (default: all funds minus the fee)
+
+DESCRIPTION
+  Resolve an HTLC before its timeout with the signatures of both parties
+
+  Recipient, value, fee and validity start must be the same as when signing with htlc:sign-early.
+```
+
+_See code: [src/commands/htlc/redeem-early.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/htlc/redeem-early.ts)_
+
+## `arpl htlc:refund WALLET CONTRACT_ADDRESS`
+
+Take the funds of an HTLC back after its timeout
+
+```
+USAGE
+  $ arpl htlc:refund WALLET CONTRACT_ADDRESS [--recipient <value>] [--value <value>] [--dry] [--fee <value>]
+    [--validity-start <value>]
+
+ARGUMENTS
+  WALLET            Address of the unlocked HTLC sender account
+  CONTRACT_ADDRESS  Address of the HTLC
+
+FLAGS
+  --dry                     Return serialized transaction without sending it (send later with transaction:push)
+  --fee=<value>             Fee in Luna (default: 0)
+  --recipient=<value>       Address to send the funds to (default: the HTLC sender account)
+  --validity-start=<value>  [default: +0] Validity start height of the transaction
+  --value=<value>           Amount of NIM to withdraw (default: all funds minus the fee)
+
+DESCRIPTION
+  Take the funds of an HTLC back after its timeout
+
+  The fee is paid from the contract.
+```
+
+_See code: [src/commands/htlc/refund.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/htlc/refund.ts)_
+
+## `arpl htlc:sign-early WALLET CONTRACT_ADDRESS RECIPIENT`
+
+Sign the early resolution of an HTLC
+
+```
+USAGE
+  $ arpl htlc:sign-early WALLET CONTRACT_ADDRESS RECIPIENT --validity-start <value> [--fee <value>] [--value <value>]
+
+ARGUMENTS
+  WALLET            Address of the unlocked HTLC sender or recipient account
+  CONTRACT_ADDRESS  Address of the HTLC
+  RECIPIENT         Address to send the funds to
+
+FLAGS
+  --fee=<value>             Fee in Luna, paid from the contract (default: 0)
+  --validity-start=<value>  (required) Block number from which the transaction is valid (must be the same for both
+                            signatures)
+  --value=<value>           Amount of NIM to withdraw (default: all funds minus the fee)
+
+DESCRIPTION
+  Sign the early resolution of an HTLC
+
+  Both the HTLC sender and recipient sign the same recipient, value, fee and validity start.
+  With both signatures, anyone can resolve the HTLC before its timeout with htlc:redeem-early.
+```
+
+_See code: [src/commands/htlc/sign-early.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/htlc/sign-early.ts)_
+
 ## `arpl mempool`
 
 Show mempool size and transactions per fee range
@@ -534,6 +722,93 @@ DESCRIPTION
 ```
 
 _See code: [src/commands/peer/list.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/peer/list.ts)_
+
+## `arpl policy:batch BATCH`
+
+Show the first and last (macro) block of a batch
+
+```
+USAGE
+  $ arpl policy:batch BATCH
+
+ARGUMENTS
+  BATCH  Batch number
+
+DESCRIPTION
+  Show the first and last (macro) block of a batch
+```
+
+_See code: [src/commands/policy/batch.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/policy/batch.ts)_
+
+## `arpl policy:block BLOCK_NUMBER`
+
+Show the batch, epoch and surrounding macro blocks of a block number
+
+```
+USAGE
+  $ arpl policy:block BLOCK_NUMBER
+
+ARGUMENTS
+  BLOCK_NUMBER  Block number
+
+DESCRIPTION
+  Show the batch, epoch and surrounding macro blocks of a block number
+```
+
+_See code: [src/commands/policy/block.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/policy/block.ts)_
+
+## `arpl policy:constants`
+
+Show the policy constants of the network
+
+```
+USAGE
+  $ arpl policy:constants
+
+DESCRIPTION
+  Show the policy constants of the network
+```
+
+_See code: [src/commands/policy/constants.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/policy/constants.ts)_
+
+## `arpl policy:epoch EPOCH`
+
+Show the first and last (election) block of an epoch
+
+```
+USAGE
+  $ arpl policy:epoch EPOCH
+
+ARGUMENTS
+  EPOCH  Epoch number
+
+DESCRIPTION
+  Show the first and last (election) block of an epoch
+```
+
+_See code: [src/commands/policy/epoch.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/policy/epoch.ts)_
+
+## `arpl policy:supply`
+
+Show the total supply of NIM at a point in time
+
+```
+USAGE
+  $ arpl policy:supply [--at <value>] [--genesis-supply <value>] [--genesis-time <value>]
+
+FLAGS
+  --at=<value>              Date or timestamp in milliseconds (default: now)
+  --genesis-supply=<value>  Supply in Luna at the genesis of the proof-of-stake chain
+  --genesis-time=<value>    Date or timestamp in milliseconds of the genesis of the proof-of-stake chain
+
+DESCRIPTION
+  Show the total supply of NIM at a point in time
+
+  The genesis supply and time default to the mainnet values on mainnet.
+  On other networks, the genesis supply must be given and the genesis time defaults to the genesis block's timestamp.
+```
+
+_See code: [src/commands/policy/supply.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/policy/supply.ts)_
 
 ## `arpl raw COMMAND [OPTIONS]`
 
@@ -949,6 +1224,66 @@ DESCRIPTION
 
 _See code: [src/commands/validator/auto-reactivate.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/validator/auto-reactivate.ts)_
 
+## `arpl validator:dangerously-get-all`
+
+List all validators in the staking contract (largest stake first)
+
+```
+USAGE
+  $ arpl validator:dangerously-get-all [--columns <value> | -x] [--filter <value>] [--no-header | [--csv | --no-truncate]]
+    [--output csv|json] [--sort <value>]
+
+FLAGS
+  -x, --extended         show extra columns
+      --columns=<value>  only show provided columns (comma-separated)
+      --csv              output is csv format [alias: --output=csv]
+      --filter=<value>   filter property by partial string matching, ex: name=foo
+      --no-header        hide table header from output
+      --no-truncate      do not truncate output to fit screen
+      --output=<option>  output in a more machine friendly format
+                         <options: csv|json>
+      --sort=<value>     property to sort by (prepend '-' for descending)
+
+DESCRIPTION
+  List all validators in the staking contract (largest stake first)
+
+  This iterates over all validators on the node, which is very expensive and can take a while.
+  Use stake:list for only the currently active validators.
+```
+
+_See code: [src/commands/validator/dangerously-get-all.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/validator/dangerously-get-all.ts)_
+
+## `arpl validator:dangerously-get-stakers VALIDATOR_ADDRESS`
+
+List the stakers delegating to a validator (largest stake first)
+
+```
+USAGE
+  $ arpl validator:dangerously-get-stakers VALIDATOR_ADDRESS [--columns <value> | -x] [--filter <value>] [--no-header | [--csv |
+    --no-truncate]] [--output csv|json] [--sort <value>]
+
+ARGUMENTS
+  VALIDATOR_ADDRESS  Address of the validator
+
+FLAGS
+  -x, --extended         show extra columns
+      --columns=<value>  only show provided columns (comma-separated)
+      --csv              output is csv format [alias: --output=csv]
+      --filter=<value>   filter property by partial string matching, ex: name=foo
+      --no-header        hide table header from output
+      --no-truncate      do not truncate output to fit screen
+      --output=<option>  output in a more machine friendly format
+                         <options: csv|json>
+      --sort=<value>     property to sort by (prepend '-' for descending)
+
+DESCRIPTION
+  List the stakers delegating to a validator (largest stake first)
+
+  This iterates over all stakers on the node, which is very expensive and can take a while.
+```
+
+_See code: [src/commands/validator/dangerously-get-stakers.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/validator/dangerously-get-stakers.ts)_
+
 ## `arpl validator:deactivate WALLET VALIDATOR_ADDRESS SIGNING_SECRET_KEY`
 
 Deactivate an active validator
@@ -1178,37 +1513,6 @@ DESCRIPTION
 
 _See code: [src/commands/validator/signal.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/validator/signal.ts)_
 
-## `arpl validator:stakers VALIDATOR_ADDRESS`
-
-List the stakers delegating to a validator (largest stake first)
-
-```
-USAGE
-  $ arpl validator:stakers VALIDATOR_ADDRESS [--columns <value> | -x] [--filter <value>] [--no-header | [--csv |
-    --no-truncate]] [--output csv|json] [--sort <value>]
-
-ARGUMENTS
-  VALIDATOR_ADDRESS  Address of the validator
-
-FLAGS
-  -x, --extended         show extra columns
-      --columns=<value>  only show provided columns (comma-separated)
-      --csv              output is csv format [alias: --output=csv]
-      --filter=<value>   filter property by partial string matching, ex: name=foo
-      --no-header        hide table header from output
-      --no-truncate      do not truncate output to fit screen
-      --output=<option>  output in a more machine friendly format
-                         <options: csv|json>
-      --sort=<value>     property to sort by (prepend '-' for descending)
-
-DESCRIPTION
-  List the stakers delegating to a validator (largest stake first)
-
-  This iterates over all stakers on the node, which is very expensive and can take a while.
-```
-
-_See code: [src/commands/validator/stakers.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/validator/stakers.ts)_
-
 ## `arpl validator:status`
 
 Show the status of the validator run by the node
@@ -1272,4 +1576,62 @@ FLAG DESCRIPTIONS
 ```
 
 _See code: [@oclif/plugin-version](https://github.com/oclif/plugin-version/blob/3.0.13/src/commands/version.ts)_
+
+## `arpl vesting:create WALLET OWNER START TIME_STEP NUM_STEPS VALUE`
+
+Create a vesting contract
+
+```
+USAGE
+  $ arpl vesting:create WALLET OWNER START TIME_STEP NUM_STEPS VALUE [--dry] [--fee <value>] [--validity-start
+    <value>]
+
+ARGUMENTS
+  WALLET     Address of unlocked account to fund the contract from (fees are also taken from this account)
+  OWNER      Address that can withdraw the vested funds
+  START      Date or timestamp in milliseconds at which vesting starts
+  TIME_STEP  Time between releases, e.g. 30d, 12h or milliseconds
+  NUM_STEPS  Number of releases, each releasing an equal part of the funds
+  VALUE      Amount of NIM to lock in the contract
+
+FLAGS
+  --dry                     Return serialized transaction without sending it (send later with transaction:push)
+  --fee=<value>             Fee in Luna (default: 0)
+  --validity-start=<value>  [default: +0] Validity start height of the transaction
+
+DESCRIPTION
+  Create a vesting contract
+
+  The funds are released in equal parts, the first one at start + time step.
+```
+
+_See code: [src/commands/vesting/create.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/vesting/create.ts)_
+
+## `arpl vesting:redeem WALLET CONTRACT_ADDRESS`
+
+Withdraw released funds from a vesting contract
+
+```
+USAGE
+  $ arpl vesting:redeem WALLET CONTRACT_ADDRESS [--recipient <value>] [--value <value>] [--dry] [--fee <value>]
+    [--validity-start <value>]
+
+ARGUMENTS
+  WALLET            Address of the unlocked owner account of the vesting contract
+  CONTRACT_ADDRESS  Address of the vesting contract
+
+FLAGS
+  --dry                     Return serialized transaction without sending it (send later with transaction:push)
+  --fee=<value>             Fee in Luna (default: 0)
+  --recipient=<value>       Address to send the funds to (default: the owner account)
+  --validity-start=<value>  [default: +0] Validity start height of the transaction
+  --value=<value>           Amount of NIM to withdraw (default: all released funds minus the fee)
+
+DESCRIPTION
+  Withdraw released funds from a vesting contract
+
+  The fee is paid from the contract.
+```
+
+_See code: [src/commands/vesting/redeem.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/vesting/redeem.ts)_
 <!-- commandsstop -->
