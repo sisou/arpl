@@ -57,6 +57,9 @@
       "peer": {
         "description": "Fetch information about your peers"
       },
+      "policy": {
+        "description": "Network policy constants and block, batch and epoch calculations"
+      },
       "slot": {
         "description": "Fetch validator slot information"
       },
