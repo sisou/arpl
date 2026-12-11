@@ -69,14 +69,20 @@ USAGE
 * [`arpl stake:retire WALLET [AMOUNT]`](#arpl-stakeretire-wallet-amount)
 * [`arpl stake:start WALLET VALIDATOR_ADDRESS VALUE`](#arpl-stakestart-wallet-validator_address-value)
 * [`arpl status`](#arpl-status)
+* [`arpl transaction:decode TRANSACTION`](#arpl-transactiondecode-transaction)
 * [`arpl transaction:get HASH`](#arpl-transactionget-hash)
+* [`arpl transaction:push TRANSACTION`](#arpl-transactionpush-transaction)
 * [`arpl transaction:send WALLET RECIPIENT VALUE`](#arpl-transactionsend-wallet-recipient-value)
+* [`arpl validator:auto-reactivate SETTING`](#arpl-validatorauto-reactivate-setting)
 * [`arpl validator:deactivate WALLET VALIDATOR_ADDRESS SIGNING_SECRET_KEY`](#arpl-validatordeactivate-wallet-validator_address-signing_secret_key)
 * [`arpl validator:delete WALLET`](#arpl-validatordelete-wallet)
 * [`arpl validator:get VALIDATOR_ADDRESS`](#arpl-validatorget-validator_address)
 * [`arpl validator:new WALLET SIGNING_SECRET_KEY VOTING_SECRET_KEY`](#arpl-validatornew-wallet-signing_secret_key-voting_secret_key)
 * [`arpl validator:reactivate WALLET VALIDATOR_ADDRESS SIGNING_SECRET_KEY`](#arpl-validatorreactivate-wallet-validator_address-signing_secret_key)
 * [`arpl validator:retire WALLET VALIDATOR_ADDRESS`](#arpl-validatorretire-wallet-validator_address)
+* [`arpl validator:set-signal-data WALLET VALIDATOR_ADDRESS SIGNING_SECRET_KEY [SIGNAL_DATA]`](#arpl-validatorset-signal-data-wallet-validator_address-signing_secret_key-signal_data)
+* [`arpl validator:signal WALLET VALIDATOR_ADDRESS SIGNING_SECRET_KEY VERSION`](#arpl-validatorsignal-wallet-validator_address-signing_secret_key-version)
+* [`arpl validator:status`](#arpl-validatorstatus)
 * [`arpl validator:update WALLET VALIDATOR_ADDRESS`](#arpl-validatorupdate-wallet-validator_address)
 * [`arpl version`](#arpl-version)
 
@@ -351,7 +357,7 @@ ARGUMENTS
 
 FLAGS
   --address=<value>         Staker address to add stake to (default: sender address)
-  --dry                     Return serialized transaction without sending it
+  --dry                     Return serialized transaction without sending it (send later with transaction:push)
   --fee=<value>             Fee in Luna (default: 0)
   --validity-start=<value>  [default: +0] Validity start height of the transaction
 
@@ -380,7 +386,7 @@ ARGUMENTS
 
 FLAGS
   --all                     Deactivate all active stake
-  --dry                     Return serialized transaction without sending it
+  --dry                     Return serialized transaction without sending it (send later with transaction:push)
   --fee=<value>             Fee in Luna (default: 0)
   --fee-wallet=<value>      Address of unlocked account to pay the fee from (default: fee is paid from stake)
   --validity-start=<value>  [default: +0] Validity start height of the transaction
@@ -448,7 +454,7 @@ ARGUMENTS
   NEW_VALIDATOR_ADDRESS  Address of the validator to move stake to
 
 FLAGS
-  --dry                     Return serialized transaction without sending it
+  --dry                     Return serialized transaction without sending it (send later with transaction:push)
   --fee=<value>             Fee in Luna (default: 0)
   --fee-wallet=<value>      Address of unlocked account to pay the fee from (default: fee is paid from stake)
   --no-reactivate           Do not reactivate all stake after changing delegation
@@ -479,7 +485,7 @@ ARGUMENTS
 
 FLAGS
   --all                     Remove/unstake all retired stake
-  --dry                     Return serialized transaction without sending it
+  --dry                     Return serialized transaction without sending it (send later with transaction:push)
   --fee=<value>             Fee in Luna (default: 0)
   --recipient=<value>       Address to receive stake (default: WALLET)
   --validity-start=<value>  [default: +0] Validity start height of the transaction
@@ -511,7 +517,7 @@ ARGUMENTS
 
 FLAGS
   --all                     Retire all inactive stake
-  --dry                     Return serialized transaction without sending it
+  --dry                     Return serialized transaction without sending it (send later with transaction:push)
   --fee=<value>             Fee in Luna (default: 0)
   --fee-wallet=<value>      Address of unlocked account to pay the fee from (default: fee is paid from stake)
   --validity-start=<value>  [default: +0] Validity start height of the transaction
@@ -540,7 +546,7 @@ ARGUMENTS
   VALUE              NIM amount to stake
 
 FLAGS
-  --dry                     Return serialized transaction without sending it
+  --dry                     Return serialized transaction without sending it (send later with transaction:push)
   --fee=<value>             Fee in Luna (default: 0)
   --staker-wallet=<value>   Address of unlocked staker account (default: WALLET)
   --validity-start=<value>  [default: +0] Validity start height of the transaction
@@ -568,6 +574,26 @@ DESCRIPTION
 
 _See code: [src/commands/status.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/status.ts)_
 
+## `arpl transaction:decode TRANSACTION`
+
+Show the contents of a serialized transaction
+
+```
+USAGE
+  $ arpl transaction:decode TRANSACTION
+
+ARGUMENTS
+  TRANSACTION  Serialized transaction, hex-encoded (e.g. from a command run with --dry)
+
+DESCRIPTION
+  Show the contents of a serialized transaction
+
+ALIASES
+  $ arpl tx:decode
+```
+
+_See code: [src/commands/transaction/decode.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/transaction/decode.ts)_
+
 ## `arpl transaction:get HASH`
 
 Show transaction information
@@ -588,6 +614,29 @@ ALIASES
 
 _See code: [src/commands/transaction/get.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/transaction/get.ts)_
 
+## `arpl transaction:push TRANSACTION`
+
+Send a serialized transaction to the network
+
+```
+USAGE
+  $ arpl transaction:push TRANSACTION [--high-priority]
+
+ARGUMENTS
+  TRANSACTION  Serialized transaction, hex-encoded (e.g. from a command run with --dry)
+
+FLAGS
+  --high-priority  Push into the mempool with high priority (requires a node with a mempool)
+
+DESCRIPTION
+  Send a serialized transaction to the network
+
+ALIASES
+  $ arpl tx:push
+```
+
+_See code: [src/commands/transaction/push.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/transaction/push.ts)_
+
 ## `arpl transaction:send WALLET RECIPIENT VALUE`
 
 Send a transaction
@@ -603,7 +652,7 @@ ARGUMENTS
 
 FLAGS
   --data=<value>            HEX-encoded data
-  --dry                     Return serialized transaction without sending it
+  --dry                     Return serialized transaction without sending it (send later with transaction:push)
   --fee=<value>             Fee in Luna (default: 0)
   --validity-start=<value>  [default: +0] Validity start height of the transaction
 
@@ -615,6 +664,25 @@ ALIASES
 ```
 
 _See code: [src/commands/transaction/send.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/transaction/send.ts)_
+
+## `arpl validator:auto-reactivate SETTING`
+
+Turn automatic reactivation of the node's validator on or off
+
+```
+USAGE
+  $ arpl validator:auto-reactivate SETTING
+
+ARGUMENTS
+  SETTING  (on|off) Whether the node should automatically reactivate its validator when it gets deactivated
+
+DESCRIPTION
+  Turn automatic reactivation of the node's validator on or off
+
+  The setting is not saved: after a restart, the node's config file applies again.
+```
+
+_See code: [src/commands/validator/auto-reactivate.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/validator/auto-reactivate.ts)_
 
 ## `arpl validator:deactivate WALLET VALIDATOR_ADDRESS SIGNING_SECRET_KEY`
 
@@ -631,7 +699,7 @@ ARGUMENTS
   SIGNING_SECRET_KEY  Secret key used to sign the deactivate transaction
 
 FLAGS
-  --dry                     Return serialized transaction without sending it
+  --dry                     Return serialized transaction without sending it (send later with transaction:push)
   --fee=<value>             Fee in Luna (default: 0)
   --validity-start=<value>  [default: +0] Validity start height of the transaction
 
@@ -647,19 +715,25 @@ Delete a retired validator
 
 ```
 USAGE
-  $ arpl validator:delete WALLET [--recipient <value>] [--dry] [--fee <value>] [--validity-start <value>]
+  $ arpl validator:delete WALLET [--deposit <value>] [--recipient <value>] [--dry] [--fee <value>] [--validity-start
+    <value>]
 
 ARGUMENTS
   WALLET  Address of unlocked account that owns the validator
 
 FLAGS
-  --dry                     Return serialized transaction without sending it
+  --deposit=<value>         Current validator deposit in Luna (default: detected)
+  --dry                     Return serialized transaction without sending it (send later with transaction:push)
   --fee=<value>             Fee in Luna (default: 0)
   --recipient=<value>       Address to receive validator deposit (default: sender address)
   --validity-start=<value>  [default: +0] Validity start height of the transaction
 
 DESCRIPTION
   Delete a retired validator
+
+  The fee is paid from the returned deposit, so fee + returned value must equal the validator's current deposit.
+  The deposit is the validator's balance when no stake is delegated to it, otherwise the policy deposit.
+  Failed staking transactions reduce the deposit: use --deposit if it differs from both.
 ```
 
 _See code: [src/commands/validator/delete.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/validator/delete.ts)_
@@ -701,7 +775,7 @@ ARGUMENTS
   VOTING_SECRET_KEY   BLS secret key used when signing votes (for Macro blocks and view changes)
 
 FLAGS
-  --dry                        Return serialized transaction without sending it
+  --dry                        Return serialized transaction without sending it (send later with transaction:push)
   --fee=<value>                Fee in Luna (default: 0)
   --reward-address=<value>     Reward address for the validator (default: sending address)
   --signal-data=<value>        32-byte signal data (default: none)
@@ -729,7 +803,7 @@ ARGUMENTS
   SIGNING_SECRET_KEY  Secret key used to sign the reactivate transaction
 
 FLAGS
-  --dry                     Return serialized transaction without sending it
+  --dry                     Return serialized transaction without sending it (send later with transaction:push)
   --fee=<value>             Fee in Luna (default: 0)
   --validity-start=<value>  [default: +0] Validity start height of the transaction
 
@@ -752,7 +826,7 @@ ARGUMENTS
   VALIDATOR_ADDRESS  Address of unlocked account that owns the validator
 
 FLAGS
-  --dry                     Return serialized transaction without sending it
+  --dry                     Return serialized transaction without sending it (send later with transaction:push)
   --fee=<value>             Fee in Luna (default: 0)
   --validity-start=<value>  [default: +0] Validity start height of the transaction
 
@@ -761,6 +835,80 @@ DESCRIPTION
 ```
 
 _See code: [src/commands/validator/retire.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/validator/retire.ts)_
+
+## `arpl validator:set-signal-data WALLET VALIDATOR_ADDRESS SIGNING_SECRET_KEY [SIGNAL_DATA]`
+
+Replace the signal data of a validator
+
+```
+USAGE
+  $ arpl validator:set-signal-data WALLET VALIDATOR_ADDRESS SIGNING_SECRET_KEY [SIGNAL_DATA] [--clear] [--dry] [--fee <value>]
+    [--validity-start <value>]
+
+ARGUMENTS
+  WALLET              Address of unlocked account to send transaction from (fees are taken from this account)
+  VALIDATOR_ADDRESS   Address of the validator
+  SIGNING_SECRET_KEY  Secret key used to sign the transaction
+  [SIGNAL_DATA]       New 32-byte signal data, hex-encoded
+
+FLAGS
+  --clear                   Clear the signal data instead of setting it
+  --dry                     Return serialized transaction without sending it (send later with transaction:push)
+  --fee=<value>             Fee in Luna (default: 0)
+  --validity-start=<value>  [default: +0] Validity start height of the transaction
+
+DESCRIPTION
+  Replace the signal data of a validator
+
+  Replaces the whole signal data field, including any signaled protocol version.
+  Use validator:signal to only change the protocol version.
+  Requires a protocol version with warm key signaling (v2).
+```
+
+_See code: [src/commands/validator/set-signal-data.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/validator/set-signal-data.ts)_
+
+## `arpl validator:signal WALLET VALIDATOR_ADDRESS SIGNING_SECRET_KEY VERSION`
+
+Signal support for a protocol version
+
+```
+USAGE
+  $ arpl validator:signal WALLET VALIDATOR_ADDRESS SIGNING_SECRET_KEY VERSION [--dry] [--fee <value>]
+    [--validity-start <value>]
+
+ARGUMENTS
+  WALLET              Address of unlocked account to send transaction from (fees are taken from this account)
+  VALIDATOR_ADDRESS   Address of the validator
+  SIGNING_SECRET_KEY  Secret key used to sign the signal transaction
+  VERSION             Protocol version to signal support for
+
+FLAGS
+  --dry                     Return serialized transaction without sending it (send later with transaction:push)
+  --fee=<value>             Fee in Luna (default: 0)
+  --validity-start=<value>  [default: +0] Validity start height of the transaction
+
+DESCRIPTION
+  Signal support for a protocol version
+
+  Only updates the protocol version in the validator's signal data, the rest of the field is kept.
+  Requires a protocol version with warm key signaling (v2).
+```
+
+_See code: [src/commands/validator/signal.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/validator/signal.ts)_
+
+## `arpl validator:status`
+
+Show the status of the validator run by the node
+
+```
+USAGE
+  $ arpl validator:status
+
+DESCRIPTION
+  Show the status of the validator run by the node
+```
+
+_See code: [src/commands/validator/status.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/validator/status.ts)_
 
 ## `arpl validator:update WALLET VALIDATOR_ADDRESS`
 
@@ -776,10 +924,11 @@ ARGUMENTS
   VALIDATOR_ADDRESS  Address of unlocked account that owns the validator
 
 FLAGS
-  --dry                         Return serialized transaction without sending it
+  --dry                         Return serialized transaction without sending it (send later with transaction:push)
   --fee=<value>                 Fee in Luna (default: 0)
   --reward-address=<value>      New reward address for the validator (default: no change)
-  --signal-data=<value>         New 32-byte signal data (default: no change)
+  --signal-data=<value>         New 32-byte signal data, or "" to clear it (default: no change). Replaces the whole
+                                field, including any signaled protocol version
   --signing-secret-key=<value>  New secret key used to sign Micro blocks and retire, reactivate & unpark transactions
                                 (default: no change)
   --validity-start=<value>      [default: +0] Validity start height of the transaction
