@@ -74,6 +74,9 @@
       },
       "validator": {
         "description": "Manage your validator"
+      },
+      "vesting": {
+        "description": "Create and redeem vesting contracts"
       }
     },
     "plugins": [

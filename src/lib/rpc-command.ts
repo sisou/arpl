@@ -39,6 +39,21 @@ export async function parseTime(input: string): Promise<number> {
   return time
 }
 
+const DURATION_UNITS: Record<string, number> = {
+  d: 86_400_000,
+  h: 3_600_000,
+  m: 60_000,
+  ms: 1,
+  s: 1000,
+}
+
+/** Parses a duration in milliseconds, or with a unit (e.g. 30d, 12h, 15m, 10s), into milliseconds */
+export async function parseDuration(input: string): Promise<number> {
+  const match = /^(\d+(?:\.\d+)?)(ms|s|m|h|d)?$/v.exec(input)
+  if (!match) throw new Error(`Not a duration (e.g. 30d, 12h, 15m, 10s or milliseconds): ${input}`)
+  return Math.round(Number(match[1]) * DURATION_UNITS[match[2] ?? 'ms'])
+}
+
 export abstract class RpcCommand extends Command {
   static baseFlags = {
     auth: Flags.string({
