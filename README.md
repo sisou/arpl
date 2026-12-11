@@ -52,14 +52,25 @@ USAGE
 * [`arpl account:import PRIVATEKEY`](#arpl-accountimport-privatekey)
 * [`arpl account:list`](#arpl-accountlist)
 * [`arpl account:lock ADDRESS`](#arpl-accountlock-address)
+* [`arpl account:remove ADDRESS`](#arpl-accountremove-address)
+* [`arpl account:sign ADDRESS MESSAGE`](#arpl-accountsign-address-message)
 * [`arpl account:transactions ADDRESS`](#arpl-accounttransactions-address)
 * [`arpl account:unlock ADDRESS`](#arpl-accountunlock-address)
+* [`arpl account:verify MESSAGE PUBLIC_KEY SIGNATURE`](#arpl-accountverify-message-public_key-signature)
 * [`arpl block:follow`](#arpl-blockfollow)
 * [`arpl block:get [NUMBER_OR_HASH]`](#arpl-blockget-number_or_hash)
+* [`arpl block:inherents NUMBER`](#arpl-blockinherents-number)
+* [`arpl block:transactions NUMBER`](#arpl-blocktransactions-number)
 * [`arpl help [COMMAND]`](#arpl-help-command)
+* [`arpl mempool`](#arpl-mempool)
+* [`arpl mempool:list`](#arpl-mempoollist)
+* [`arpl peer:address-book`](#arpl-peeraddress-book)
 * [`arpl peer:id`](#arpl-peerid)
+* [`arpl peer:list`](#arpl-peerlist)
 * [`arpl raw COMMAND [OPTIONS]`](#arpl-raw-command-options)
 * [`arpl repl`](#arpl-repl)
+* [`arpl slot:get BLOCK_NUMBER`](#arpl-slotget-block_number)
+* [`arpl slot:penalized`](#arpl-slotpenalized)
 * [`arpl stake:add WALLET VALUE`](#arpl-stakeadd-wallet-value)
 * [`arpl stake:deactivate WALLET [AMOUNT]`](#arpl-stakedeactivate-wallet-amount)
 * [`arpl stake:get STAKER_ADDRESS`](#arpl-stakeget-staker_address)
@@ -76,12 +87,14 @@ USAGE
 * [`arpl validator:auto-reactivate SETTING`](#arpl-validatorauto-reactivate-setting)
 * [`arpl validator:deactivate WALLET VALIDATOR_ADDRESS SIGNING_SECRET_KEY`](#arpl-validatordeactivate-wallet-validator_address-signing_secret_key)
 * [`arpl validator:delete WALLET`](#arpl-validatordelete-wallet)
+* [`arpl validator:follow VALIDATOR_ADDRESS`](#arpl-validatorfollow-validator_address)
 * [`arpl validator:get VALIDATOR_ADDRESS`](#arpl-validatorget-validator_address)
 * [`arpl validator:new WALLET SIGNING_SECRET_KEY VOTING_SECRET_KEY`](#arpl-validatornew-wallet-signing_secret_key-voting_secret_key)
 * [`arpl validator:reactivate WALLET VALIDATOR_ADDRESS SIGNING_SECRET_KEY`](#arpl-validatorreactivate-wallet-validator_address-signing_secret_key)
 * [`arpl validator:retire WALLET VALIDATOR_ADDRESS`](#arpl-validatorretire-wallet-validator_address)
 * [`arpl validator:set-signal-data WALLET VALIDATOR_ADDRESS SIGNING_SECRET_KEY [SIGNAL_DATA]`](#arpl-validatorset-signal-data-wallet-validator_address-signing_secret_key-signal_data)
 * [`arpl validator:signal WALLET VALIDATOR_ADDRESS SIGNING_SECRET_KEY VERSION`](#arpl-validatorsignal-wallet-validator_address-signing_secret_key-version)
+* [`arpl validator:stakers VALIDATOR_ADDRESS`](#arpl-validatorstakers-validator_address)
 * [`arpl validator:status`](#arpl-validatorstatus)
 * [`arpl validator:update WALLET VALIDATOR_ADDRESS`](#arpl-validatorupdate-wallet-validator_address)
 * [`arpl version`](#arpl-version)
@@ -190,6 +203,50 @@ DESCRIPTION
 
 _See code: [src/commands/account/lock.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/account/lock.ts)_
 
+## `arpl account:remove ADDRESS`
+
+Remove an account from the node
+
+```
+USAGE
+  $ arpl account:remove ADDRESS [--yes]
+
+ARGUMENTS
+  ADDRESS  Address of the account to remove
+
+FLAGS
+  --yes  Confirm that the account should be removed
+
+DESCRIPTION
+  Remove an account from the node
+
+  This cannot be undone: the account can then only be recovered with its private key.
+```
+
+_See code: [src/commands/account/remove.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/account/remove.ts)_
+
+## `arpl account:sign ADDRESS MESSAGE`
+
+Sign a message with an account stored in the node
+
+```
+USAGE
+  $ arpl account:sign ADDRESS MESSAGE [--hex] [--password <value>]
+
+ARGUMENTS
+  ADDRESS  Address of the account to sign with
+  MESSAGE  Message to sign
+
+FLAGS
+  --hex               Message is hex-encoded bytes instead of text
+  --password=<value>  Password to decrypt the key (not needed for unlocked accounts)
+
+DESCRIPTION
+  Sign a message with an account stored in the node
+```
+
+_See code: [src/commands/account/sign.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/account/sign.ts)_
+
 ## `arpl account:transactions ADDRESS`
 
 List transactions for an address (newest first)
@@ -244,6 +301,28 @@ DESCRIPTION
 
 _See code: [src/commands/account/unlock.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/account/unlock.ts)_
 
+## `arpl account:verify MESSAGE PUBLIC_KEY SIGNATURE`
+
+Verify a message signature
+
+```
+USAGE
+  $ arpl account:verify MESSAGE PUBLIC_KEY SIGNATURE [--hex]
+
+ARGUMENTS
+  MESSAGE     Message that was signed
+  PUBLIC_KEY  Public key of the signer, hex-encoded
+  SIGNATURE   Signature, hex-encoded
+
+FLAGS
+  --hex  Message is hex-encoded bytes instead of text
+
+DESCRIPTION
+  Verify a message signature
+```
+
+_See code: [src/commands/account/verify.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/account/verify.ts)_
+
 ## `arpl block:follow`
 
 Stream blocks live
@@ -278,6 +357,69 @@ DESCRIPTION
 
 _See code: [src/commands/block/get.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/block/get.ts)_
 
+## `arpl block:inherents NUMBER`
+
+List the inherents (rewards, penalties and jailings) of a block or batch
+
+```
+USAGE
+  $ arpl block:inherents NUMBER [--batch] [--columns <value> | -x] [--filter <value>] [--no-header | [--csv |
+    --no-truncate]] [--output csv|json] [--sort <value>]
+
+ARGUMENTS
+  NUMBER  Block number (or batch number with --batch)
+
+FLAGS
+  -x, --extended         show extra columns
+      --batch            List the inherents of a whole batch
+      --columns=<value>  only show provided columns (comma-separated)
+      --csv              output is csv format [alias: --output=csv]
+      --filter=<value>   filter property by partial string matching, ex: name=foo
+      --no-header        hide table header from output
+      --no-truncate      do not truncate output to fit screen
+      --output=<option>  output in a more machine friendly format
+                         <options: csv|json>
+      --sort=<value>     property to sort by (prepend '-' for descending)
+
+DESCRIPTION
+  List the inherents (rewards, penalties and jailings) of a block or batch
+```
+
+_See code: [src/commands/block/inherents.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/block/inherents.ts)_
+
+## `arpl block:transactions NUMBER`
+
+List the transactions of a block or batch, including reward transactions
+
+```
+USAGE
+  $ arpl block:transactions NUMBER [--batch] [--columns <value> | -x] [--filter <value>] [--no-header | [--csv |
+    --no-truncate]] [--output csv|json] [--sort <value>]
+
+ARGUMENTS
+  NUMBER  Block number (or batch number with --batch)
+
+FLAGS
+  -x, --extended         show extra columns
+      --batch            List the transactions of a whole batch
+      --columns=<value>  only show provided columns (comma-separated)
+      --csv              output is csv format [alias: --output=csv]
+      --filter=<value>   filter property by partial string matching, ex: name=foo
+      --no-header        hide table header from output
+      --no-truncate      do not truncate output to fit screen
+      --output=<option>  output in a more machine friendly format
+                         <options: csv|json>
+      --sort=<value>     property to sort by (prepend '-' for descending)
+
+DESCRIPTION
+  List the transactions of a block or batch, including reward transactions
+
+ALIASES
+  $ arpl block:txs
+```
+
+_See code: [src/commands/block/transactions.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/block/transactions.ts)_
+
 ## `arpl help [COMMAND]`
 
 Display help for arpl.
@@ -298,6 +440,73 @@ DESCRIPTION
 
 _See code: [@oclif/plugin-help](https://github.com/oclif/plugin-help/blob/7.0.12/src/commands/help.ts)_
 
+## `arpl mempool`
+
+Show mempool size and transactions per fee range
+
+```
+USAGE
+  $ arpl mempool
+
+DESCRIPTION
+  Show mempool size and transactions per fee range
+```
+
+_See code: [src/commands/mempool/index.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/mempool/index.ts)_
+
+## `arpl mempool:list`
+
+List the transactions in the mempool
+
+```
+USAGE
+  $ arpl mempool:list [--hashes] [--columns <value> | -x] [--filter <value>] [--no-header | [--csv |
+    --no-truncate]] [--output csv|json] [--sort <value>]
+
+FLAGS
+  -x, --extended         show extra columns
+      --columns=<value>  only show provided columns (comma-separated)
+      --csv              output is csv format [alias: --output=csv]
+      --filter=<value>   filter property by partial string matching, ex: name=foo
+      --hashes           Only list transaction hashes
+      --no-header        hide table header from output
+      --no-truncate      do not truncate output to fit screen
+      --output=<option>  output in a more machine friendly format
+                         <options: csv|json>
+      --sort=<value>     property to sort by (prepend '-' for descending)
+
+DESCRIPTION
+  List the transactions in the mempool
+```
+
+_See code: [src/commands/mempool/list.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/mempool/list.ts)_
+
+## `arpl peer:address-book`
+
+List the peers known to the node and their node types
+
+```
+USAGE
+  $ arpl peer:address-book [--columns <value> | -x] [--filter <value>] [--no-header | [--csv | --no-truncate]]
+    [--output csv|json] [--sort <value>]
+
+FLAGS
+  -x, --extended         show extra columns
+      --columns=<value>  only show provided columns (comma-separated)
+      --csv              output is csv format [alias: --output=csv]
+      --filter=<value>   filter property by partial string matching, ex: name=foo
+      --no-header        hide table header from output
+      --no-truncate      do not truncate output to fit screen
+      --output=<option>  output in a more machine friendly format
+                         <options: csv|json>
+      --sort=<value>     property to sort by (prepend '-' for descending)
+
+DESCRIPTION
+  List the peers known to the node and their node types
+```
+
+_See code: [src/commands/peer/address-book.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/peer/address-book.ts)_
+
 ## `arpl peer:id`
 
 Get the local peer ID of the node
@@ -311,6 +520,20 @@ DESCRIPTION
 ```
 
 _See code: [src/commands/peer/id.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/peer/id.ts)_
+
+## `arpl peer:list`
+
+List the peer IDs of the connected peers
+
+```
+USAGE
+  $ arpl peer:list
+
+DESCRIPTION
+  List the peer IDs of the connected peers
+```
+
+_See code: [src/commands/peer/list.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/peer/list.ts)_
 
 ## `arpl raw COMMAND [OPTIONS]`
 
@@ -342,6 +565,45 @@ EXAMPLES
 ```
 
 _See code: [@sisou/oclif-plugin-repl](https://github.com/sisou/oclif-plugin-repl/blob/v0.5.0/src/commands/repl.ts)_
+
+## `arpl slot:get BLOCK_NUMBER`
+
+Show the proposer slot of a block
+
+```
+USAGE
+  $ arpl slot:get BLOCK_NUMBER [--offset <value>]
+
+ARGUMENTS
+  BLOCK_NUMBER  Block number
+
+FLAGS
+  --offset=<value>  View number (offset) to get the slot for (default: the offset of the existing block)
+
+DESCRIPTION
+  Show the proposer slot of a block
+
+  Only available for the last two batches.
+```
+
+_See code: [src/commands/slot/get.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/slot/get.ts)_
+
+## `arpl slot:penalized`
+
+Show the slots that are disabled due to penalties in the current batch
+
+```
+USAGE
+  $ arpl slot:penalized [--previous]
+
+FLAGS
+  --previous  Show the penalized slots of the previous batch instead
+
+DESCRIPTION
+  Show the slots that are disabled due to penalties in the current batch
+```
+
+_See code: [src/commands/slot/penalized.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/slot/penalized.ts)_
 
 ## `arpl stake:add WALLET VALUE`
 
@@ -596,7 +858,7 @@ _See code: [src/commands/transaction/decode.ts](https://github.com/sisou/arpl/bl
 
 ## `arpl transaction:get HASH`
 
-Show transaction information
+Show transaction information, also for transactions still in the mempool
 
 ```
 USAGE
@@ -606,7 +868,7 @@ ARGUMENTS
   HASH  Transaction hash of the transaction to get
 
 DESCRIPTION
-  Show transaction information
+  Show transaction information, also for transactions still in the mempool
 
 ALIASES
   $ arpl tx:get
@@ -737,6 +999,23 @@ DESCRIPTION
 ```
 
 _See code: [src/commands/validator/delete.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/validator/delete.ts)_
+
+## `arpl validator:follow VALIDATOR_ADDRESS`
+
+Stream the state of a validator at every election block live
+
+```
+USAGE
+  $ arpl validator:follow VALIDATOR_ADDRESS
+
+ARGUMENTS
+  VALIDATOR_ADDRESS  Address of the validator to follow
+
+DESCRIPTION
+  Stream the state of a validator at every election block live
+```
+
+_See code: [src/commands/validator/follow.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/validator/follow.ts)_
 
 ## `arpl validator:get VALIDATOR_ADDRESS`
 
@@ -895,6 +1174,37 @@ DESCRIPTION
 ```
 
 _See code: [src/commands/validator/signal.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/validator/signal.ts)_
+
+## `arpl validator:stakers VALIDATOR_ADDRESS`
+
+List the stakers delegating to a validator (largest stake first)
+
+```
+USAGE
+  $ arpl validator:stakers VALIDATOR_ADDRESS [--columns <value> | -x] [--filter <value>] [--no-header | [--csv |
+    --no-truncate]] [--output csv|json] [--sort <value>]
+
+ARGUMENTS
+  VALIDATOR_ADDRESS  Address of the validator
+
+FLAGS
+  -x, --extended         show extra columns
+      --columns=<value>  only show provided columns (comma-separated)
+      --csv              output is csv format [alias: --output=csv]
+      --filter=<value>   filter property by partial string matching, ex: name=foo
+      --no-header        hide table header from output
+      --no-truncate      do not truncate output to fit screen
+      --output=<option>  output in a more machine friendly format
+                         <options: csv|json>
+      --sort=<value>     property to sort by (prepend '-' for descending)
+
+DESCRIPTION
+  List the stakers delegating to a validator (largest stake first)
+
+  This iterates over all stakers on the node, which is very expensive and can take a while.
+```
+
+_See code: [src/commands/validator/stakers.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/validator/stakers.ts)_
 
 ## `arpl validator:status`
 
