@@ -181,6 +181,11 @@ export type MacroBlock = {
 
 export type Block = MacroBlock | MicroBlock
 
+export type ReturnSignature = {
+  publicKey: string;
+  signature: string;
+}
+
 export type Staker = {
   address: Address;
   balance: Coin;
