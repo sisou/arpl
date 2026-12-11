@@ -22,6 +22,11 @@ export const nimArg = Args.custom<number>({
   parse: async input => Number.parseFloat(input) * 1e5,
 })
 
+/** Flag that takes a NIM amount and parses it into Luna */
+export const nimFlag = Flags.custom<number>({
+  parse: async input => Number.parseFloat(input) * 1e5,
+})
+
 /** The node rejects hex strings with a 0x prefix, which users might copy from elsewhere */
 export async function parseHex(input: string): Promise<string> {
   return input.replace(/^0x/iv, '')
