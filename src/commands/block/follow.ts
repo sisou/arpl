@@ -7,13 +7,13 @@ export default class BlockFollow extends RpcCommand {
   static description = 'Stream blocks live'
 
   async run() {
-    const {flags} = this.parse(BlockFollow)
+    const {flags} = await this.parse(BlockFollow)
 
-    const {data: policyConstants} = await this.call<PolicyConstants>(BlockFollow, 'getPolicyConstants')
+    const {data: policyConstants} = await this.call<PolicyConstants>('getPolicyConstants')
     const batchesPerEpoch = policyConstants.batchesPerEpoch
 
     // Throws when not in REPL
-    const {data: subscriptionId, metadata} = await this.call<number>(BlockFollow, 'subscribeForHeadBlock', [true])
+    const {data: subscriptionId, metadata} = await this.call<number>('subscribeForHeadBlock', [true])
     this.log('Subscribed to blocks')
     this.showMetadataIfRequested(metadata, flags);
 

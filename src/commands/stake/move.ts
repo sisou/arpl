@@ -1,4 +1,4 @@
-import {flags} from '@oclif/command'
+import {Args, Flags} from '@oclif/core'
 import {RpcCommand} from '../../lib/rpc-command'
 
 export default class StakeMove extends RpcCommand {
@@ -6,19 +6,19 @@ export default class StakeMove extends RpcCommand {
 
   static aliases = ['staker:update']
 
-  static args = [{
-    name: 'wallet',
-    description: 'Address of unlocked account that owns the stake',
-    required: true,
-  }, {
-    name: 'new_validator_address',
-    description: 'Address of the validator to move stake to',
-    required: true,
-  }]
+  static args = {
+    wallet: Args.string({
+      description: 'Address of unlocked account that owns the stake',
+      required: true,
+    }),
+    new_validator_address: Args.string({
+      description: 'Address of the validator to move stake to',
+      required: true,
+    }),
+  }
 
   static flags = {
-    ...RpcCommand.flags,
-    'no-reactivate': flags.boolean({
+    'no-reactivate': Flags.boolean({
       description: 'Do not reactivate all stake after changing delegation',
     }),
     ...RpcCommand.stakingSignallingFlags,
@@ -26,7 +26,7 @@ export default class StakeMove extends RpcCommand {
   }
 
   async run() {
-    const {args, flags} = this.parse(StakeMove)
+    const {args, flags} = await this.parse(StakeMove)
 
     let pay_fee_from_stake = true
     if (flags['fee-wallet']) {
@@ -36,7 +36,7 @@ export default class StakeMove extends RpcCommand {
     }
 
     const method = `${flags.dry ? 'create' : 'send'}UpdateStakerTransaction`
-    const {data: hash, metadata} = await this.call(StakeMove, method, [
+    const {data: hash, metadata} = await this.call(method, [
       pay_fee_from_stake ? null : flags['fee-wallet'],
       args.wallet,
       args.new_validator_address,

@@ -1,5 +1,5 @@
-import {flags} from '@oclif/command'
-import {RpcCommand} from '../../lib/rpc-command'
+import {Args, Flags} from '@oclif/core'
+import {nimArg, RpcCommand} from '../../lib/rpc-command'
 import {Staker} from '../../lib/server-types'
 
 export default class StakeRetire extends RpcCommand {
@@ -7,20 +7,19 @@ export default class StakeRetire extends RpcCommand {
 
   static aliases = ['staker:retire']
 
-  static args = [{
-    name: 'wallet',
-    description: 'Address of unlocked account that owns the stake',
-    required: true,
-  }, {
-    name: 'amount',
-    description: 'Amount of NIM that should be retired. Omit this argument and pass --all instead to retire all inactive stake.',
-    required: false,
-    parse: (input: string) => parseFloat(input) * 1e5,
-  }]
+  static args = {
+    wallet: Args.string({
+      description: 'Address of unlocked account that owns the stake',
+      required: true,
+    }),
+    amount: nimArg({
+      description: 'Amount of NIM that should be retired. Omit this argument and pass --all instead to retire all inactive stake.',
+      required: false,
+    }),
+  }
 
   static flags = {
-    ...RpcCommand.flags,
-    all: flags.boolean({
+    all: Flags.boolean({
       description: 'Retire all inactive stake',
     }),
     ...RpcCommand.stakingSignallingFlags,
@@ -28,7 +27,7 @@ export default class StakeRetire extends RpcCommand {
   }
 
   async run() {
-    const {args, flags} = this.parse(StakeRetire)
+    const {args, flags} = await this.parse(StakeRetire)
 
     let pay_fee_from_stake = true
     let staker: Staker | undefined
@@ -46,7 +45,7 @@ export default class StakeRetire extends RpcCommand {
     }
 
     const method = `${flags.dry ? 'create' : 'send'}RetireStakeTransaction`
-    const {data: hash, metadata} = await this.call(StakeRetire, method, [
+    const {data: hash, metadata} = await this.call(method, [
       pay_fee_from_stake ? null : flags['fee-wallet'],
       args.wallet,
       retire_amount,

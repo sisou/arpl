@@ -1,4 +1,4 @@
-import {Hook} from '@oclif/config'
+import {Hook} from '@oclif/core'
 import Rpc from '../../lib/rpc'
 
 import type Repl from '@sisou/oclif-plugin-repl/lib/commands/repl'

@@ -1,4 +1,4 @@
-import {flags} from '@oclif/command'
+import {Args, Flags} from '@oclif/core'
 // import cli from 'cli-ux'
 // import chalk from 'chalk'
 import {RpcCommand} from '../../lib/rpc-command'
@@ -8,25 +8,23 @@ import type {BlockchainState, Validator} from '../../lib/server-types'
 export default class ValidatorGet extends RpcCommand {
   static description = 'Show information for a validator'
 
-  static args = [{
-    name: 'validator_address',
-    description: 'Address of validator to show information for',
-    required: true,
-  }]
+  static args = {
+    validator_address: Args.string({
+      description: 'Address of validator to show information for',
+      required: true,
+    }),
+  }
 
   static flags = {
-    ...RpcCommand.flags,
-    plain: flags.boolean({
+    plain: Flags.boolean({
       description: 'Display plain command output',
     }),
   }
 
   async run() {
-    const {args, flags} = this.parse(ValidatorGet)
+    const {args, flags} = await this.parse(ValidatorGet)
 
-    const {data: validator, metadata} = await this.call<BlockchainState<Validator>>(
-      ValidatorGet,
-      'getValidatorByAddress',
+    const {data: validator, metadata} = await this.call<BlockchainState<Validator>>('getValidatorByAddress',
       [args.validator_address],
     )
 

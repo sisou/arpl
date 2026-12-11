@@ -1,41 +1,41 @@
-import {flags} from '@oclif/command'
+import {Args, Flags} from '@oclif/core'
 import {RpcCommand} from '../../lib/rpc-command'
 
 export default class ValidatorUpdate extends RpcCommand {
   static description = 'Update reward address or secret key of a validator'
 
-  static args = [{
-    name: 'wallet',
-    description: 'Address of unlocked account to send transaction from (fees are taken from this account)',
-    required: true,
-  }, {
-    name: 'validator_address',
-    description: 'Address of unlocked account that owns the validator',
-    required: true,
-  }]
+  static args = {
+    wallet: Args.string({
+      description: 'Address of unlocked account to send transaction from (fees are taken from this account)',
+      required: true,
+    }),
+    validator_address: Args.string({
+      description: 'Address of unlocked account that owns the validator',
+      required: true,
+    }),
+  }
 
   static flags = {
-    ...RpcCommand.flags,
-    'signing-secret-key': flags.string({
+    'signing-secret-key': Flags.string({
       description: 'New secret key used to sign Micro blocks and retire, reactivate & unpark transactions (default: no change)',
     }),
-    'reward-address': flags.string({
+    'reward-address': Flags.string({
       description: 'New reward address for the validator (default: no change)',
     }),
-    'voting-secret-key': flags.string({
+    'voting-secret-key': Flags.string({
       description: 'New BLS secret key used when signing votes (default: no change)',
     }),
-    'signal-data': flags.string({
+    'signal-data': Flags.string({
       description: 'New 32-byte signal data (default: no change)',
     }),
     ...RpcCommand.txFlags,
   }
 
   async run() {
-    const {args, flags} = this.parse(ValidatorUpdate)
+    const {args, flags} = await this.parse(ValidatorUpdate)
 
     const method = `${flags.dry ? 'create' : 'send'}UpdateValidatorTransaction`
-    const {data: hash, metadata} = await this.call(ValidatorUpdate, method, [
+    const {data: hash, metadata} = await this.call(method, [
       args.wallet,
       args.validator_address,
       flags['signing-secret-key'] || null,

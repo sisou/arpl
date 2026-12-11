@@ -1,7 +1,5 @@
-import {Client as WebsocketClient} from 'rpc-websockets'
-import fetch from 'node-fetch'
-import cli from 'cli-ux'
-import type {IWSRequestParams} from 'rpc-websockets/dist/lib/client'
+import {ux} from '@oclif/core'
+import {Client as WebsocketClient, type IWSRequestParams} from 'rpc-websockets'
 import type {RpcResponse} from './server-types'
 
 type WebsocketOptions = {
@@ -24,12 +22,12 @@ export class Socket extends WebsocketClient {
   public async call(method: string, params?: IWSRequestParams, timeout?: number, ws_opts?: WebsocketOptions):
     Promise<RpcResponse<unknown>> {
     // Show loading spinner if no result after 1s
-    const loaderTimeout = setTimeout(() => cli.action.start('Loading'), 1000)
+    const loaderTimeout = setTimeout(() => ux.action.start('Loading'), 1000)
 
     return super
     .call(method, params || [], timeout, ws_opts)
     .then(result => {
-      cli.action.stop()
+      ux.action.stop()
       return asRpcResponse(result)
     })
     .catch(error => {

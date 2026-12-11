@@ -1,3 +1,4 @@
+import {Args} from '@oclif/core'
 import {RpcCommand} from '../../lib/rpc-command'
 import {formatBalance} from '../../lib/formatting'
 import {Account} from '../../lib/server-types'
@@ -5,20 +6,20 @@ import {Account} from '../../lib/server-types'
 export default class AccountGet extends RpcCommand {
   static description = 'Show account information'
 
-  static args = [{
-    name: 'address',
-    description: 'Address of the account to display',
-    required: true,
-  }]
+  static args = {
+    address: Args.string({
+      description: 'Address of the account to display',
+      required: true,
+    }),
+  }
 
   static flags = {
-    ...RpcCommand.flags,
   }
 
   async run() {
-    const {args, flags} = this.parse(AccountGet)
+    const {args, flags} = await this.parse(AccountGet)
 
-    const {data: account, metadata} = await this.call<Account>(AccountGet, 'getAccountByAddress', [args.address])
+    const {data: account, metadata} = await this.call<Account>('getAccountByAddress', [args.address])
 
     this.log(`Type: ${account.type}`)
     this.log(`Balance: ${formatBalance(account.balance)}`)

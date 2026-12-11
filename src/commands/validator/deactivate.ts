@@ -1,32 +1,33 @@
+import {Args} from '@oclif/core'
 import {RpcCommand} from '../../lib/rpc-command'
 
 export default class ValidatorDeactivate extends RpcCommand {
   static description = 'Deactivate an active validator'
 
-  static args = [{
-    name: 'wallet',
-    description: 'Address of unlocked account to send transaction from (fees are taken from this account)',
-    required: true,
-  }, {
-    name: 'validator_address',
-    description: 'Address of the validator',
-    required: true,
-  }, {
-    name: 'signing_secret_key',
-    description: 'Secret key used to sign the deactivate transaction',
-    required: true,
-  }]
+  static args = {
+    wallet: Args.string({
+      description: 'Address of unlocked account to send transaction from (fees are taken from this account)',
+      required: true,
+    }),
+    validator_address: Args.string({
+      description: 'Address of the validator',
+      required: true,
+    }),
+    signing_secret_key: Args.string({
+      description: 'Secret key used to sign the deactivate transaction',
+      required: true,
+    }),
+  }
 
   static flags = {
-    ...RpcCommand.flags,
     ...RpcCommand.txFlags,
   }
 
   async run() {
-    const {args, flags} = this.parse(ValidatorDeactivate)
+    const {args, flags} = await this.parse(ValidatorDeactivate)
 
     const method = `${flags.dry ? 'create' : 'send'}DeactivateValidatorTransaction`
-    const {data: hash, metadata} = await this.call(ValidatorDeactivate, method, [
+    const {data: hash, metadata} = await this.call(method, [
       args.wallet,
       args.validator_address,
       args.signing_secret_key,

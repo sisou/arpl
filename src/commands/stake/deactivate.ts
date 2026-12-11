@@ -1,5 +1,5 @@
-import {flags} from '@oclif/command'
-import {RpcCommand} from '../../lib/rpc-command'
+import {Args, Flags} from '@oclif/core'
+import {nimArg, RpcCommand} from '../../lib/rpc-command'
 import {Staker} from '../../lib/server-types'
 
 export default class StakeDeactivate extends RpcCommand {
@@ -7,20 +7,19 @@ export default class StakeDeactivate extends RpcCommand {
 
   static aliases = ['staker:deactivate']
 
-  static args = [{
-    name: 'wallet',
-    description: 'Address of unlocked account that owns the stake',
-    required: true,
-  }, {
-    name: 'amount',
-    description: 'Amount of NIM that should be deactivated. Omit this argument and pass --all instead to deactivate all active stake.',
-    required: false,
-    parse: (input: string) => parseFloat(input) * 1e5,
-  }]
+  static args = {
+    wallet: Args.string({
+      description: 'Address of unlocked account that owns the stake',
+      required: true,
+    }),
+    amount: nimArg({
+      description: 'Amount of NIM that should be deactivated. Omit this argument and pass --all instead to deactivate all active stake.',
+      required: false,
+    }),
+  }
 
   static flags = {
-    ...RpcCommand.flags,
-    all: flags.boolean({
+    all: Flags.boolean({
       description: 'Deactivate all active stake',
     }),
     ...RpcCommand.stakingSignallingFlags,
@@ -28,7 +27,7 @@ export default class StakeDeactivate extends RpcCommand {
   }
 
   async run() {
-    const {args, flags} = this.parse(StakeDeactivate)
+    const {args, flags} = await this.parse(StakeDeactivate)
 
     let pay_fee_from_stake = true
     let staker: Staker | undefined
@@ -42,12 +41,13 @@ export default class StakeDeactivate extends RpcCommand {
     if (flags.all) {
       new_active_balance = 0
     } else {
+      if (args.amount === undefined) this.error('Pass an amount to deactivate, or --all to deactivate all active stake')
       staker = staker || (await this.$rpc.call('getStakerByAddress', [args.wallet])).data as Staker
       new_active_balance = staker.balance - args.amount
     }
 
     const method = `${flags.dry ? 'create' : 'send'}SetActiveStakeTransaction`
-    const {data: hash, metadata} = await this.call(StakeDeactivate, method, [
+    const {data: hash, metadata} = await this.call(method, [
       pay_fee_from_stake ? null : flags['fee-wallet'],
       args.wallet,
       new_active_balance,

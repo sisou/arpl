@@ -1,4 +1,4 @@
-import {Hook} from '@oclif/config'
+import {Hook} from '@oclif/core'
 import minimist from 'minimist'
 
 import Rpc from '../../lib/rpc'
@@ -24,7 +24,7 @@ const hook: Hook<'init'> = async function (opts) {
 
   if (opts.id !== 'repl') {
     // Set up single-call RPC
-    Rpc.init(url, 'request', auth)
+    await Rpc.init(url, 'request', auth)
     return
   }
 
@@ -32,7 +32,7 @@ const hook: Hook<'init'> = async function (opts) {
     await Rpc.init(url, 'socket', auth)
     this.log('Connected to RPC-Websocket:', url.href)
   } catch (error) {
-    this.error(`Could not connect to RPC-Websocket at ${url.href}: ${error.message}`)
+    this.error(`Could not connect to RPC-Websocket at ${url.href}: ${(error as Error).message}`)
   }
 }
 

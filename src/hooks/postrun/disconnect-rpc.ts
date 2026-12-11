@@ -1,4 +1,4 @@
-import {Hook} from '@oclif/config'
+import {Hook} from '@oclif/core'
 
 import Rpc from '../../lib/rpc'
 import type {Socket} from '../../lib/rpc'

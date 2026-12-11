@@ -1,26 +1,26 @@
-import {flags} from '@oclif/command'
+import {Args, Flags} from '@oclif/core'
 import {RpcCommand} from '../../lib/rpc-command'
 
 export default class BlockGet extends RpcCommand {
   static description = 'Show block information'
 
-  static args = [{
-    name: 'number_or_hash',
-    description: 'Block number or hash of the block to get',
-    required: false,
-    default: 'latest',
-  }]
+  static args = {
+    number_or_hash: Args.string({
+      description: 'Block number or hash of the block to get',
+      required: false,
+      default: 'latest',
+    }),
+  }
 
   static flags = {
-    ...RpcCommand.flags,
-    full: flags.boolean({
+    full: Flags.boolean({
       description: 'Include block body (transactions, etc.)',
       default: false,
     }),
   }
 
   async run() {
-    const {args, flags} = this.parse(BlockGet)
+    const {args, flags} = await this.parse(BlockGet)
 
     let method: string
     let params: any[]
@@ -37,7 +37,7 @@ export default class BlockGet extends RpcCommand {
       ]
     }
 
-    const {data: block, metadata} = await this.call(BlockGet, method, params)
+    const {data: block, metadata} = await this.call(method, params)
 
     console.dir(block, {depth: Infinity, maxArrayLength: Infinity}) // eslint-disable-line no-console
     this.showMetadataIfRequested(metadata, flags)

@@ -1,4 +1,4 @@
-import {flags} from '@oclif/command'
+import {Args, Flags} from '@oclif/core'
 // import chalk from 'chalk'
 import {RpcCommand} from '../../lib/rpc-command'
 // import {formatBalance} from '../../lib/formatting'
@@ -9,25 +9,23 @@ export default class StakeGet extends RpcCommand {
 
   static aliases = ['staker:get']
 
-  static args = [{
-    name: 'staker_address',
-    description: 'Address of staker to show information for',
-    required: true,
-  }]
+  static args = {
+    staker_address: Args.string({
+      description: 'Address of staker to show information for',
+      required: true,
+    }),
+  }
 
   static flags = {
-    ...RpcCommand.flags,
-    plain: flags.boolean({
+    plain: Flags.boolean({
       description: 'Display plain command output',
     }),
   }
 
   async run() {
-    const {args, flags} = this.parse(StakeGet)
+    const {args, flags} = await this.parse(StakeGet)
 
-    const {data: staker, metadata} = await this.call<BlockchainState<Staker>>(
-      StakeGet,
-      'getStakerByAddress',
+    const {data: staker, metadata} = await this.call<BlockchainState<Staker>>('getStakerByAddress',
       [args.staker_address],
     )
 

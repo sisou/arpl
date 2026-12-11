@@ -1,39 +1,38 @@
-import {flags} from '@oclif/command'
-import {RpcCommand} from '../../lib/rpc-command'
+import {Args, Flags} from '@oclif/core'
+import {nimArg, RpcCommand} from '../../lib/rpc-command'
 
 export default class TransactionSend extends RpcCommand {
   static description = 'Send a transaction'
 
   static aliases = ['tx:send']
 
-  static args = [{
-    name: 'wallet',
-    description: 'Address of unlocked account to send transaction from',
-    required: true,
-  }, {
-    name: 'recipient',
-    description: 'Address of recipient',
-    required: true,
-  }, {
-    name: 'value',
-    description: 'NIM amount to send',
-    required: true,
-    parse: (input: string) => parseFloat(input) * 1e5,
-  }]
+  static args = {
+    wallet: Args.string({
+      description: 'Address of unlocked account to send transaction from',
+      required: true,
+    }),
+    recipient: Args.string({
+      description: 'Address of recipient',
+      required: true,
+    }),
+    value: nimArg({
+      description: 'NIM amount to send',
+      required: true,
+    }),
+  }
 
   static flags = {
-    ...RpcCommand.flags,
-    data: flags.string({
+    data: Flags.string({
       description: 'HEX-encoded data',
     }),
     ...RpcCommand.txFlags,
   }
 
   async run() {
-    const {args, flags} = this.parse(TransactionSend)
+    const {args, flags} = await this.parse(TransactionSend)
 
     const method = `${flags.dry ? 'create' : 'send'}BasicTransaction${flags.data ? 'WithData' : ''}`
-    const {data: hash, metadata} = await this.call(TransactionSend, method, [
+    const {data: hash, metadata} = await this.call(method, [
       args.wallet,
       args.recipient,
       ...(flags.data ? [flags.data] : []),

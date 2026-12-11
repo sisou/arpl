@@ -1,20 +1,22 @@
+import {Args} from '@oclif/core'
 import {RpcCommand} from '../lib/rpc-command'
 
 export default class Raw extends RpcCommand {
   static description = 'Run a raw Nimiq JSON-RPC command'
 
-  static args = [{
-    name: 'command',
-    required: true,
-  }, {
-    name: 'options',
-  }]
+  static args = {
+    command: Args.string({
+      required: true,
+    }),
+    options: Args.string({
+    }),
+  }
 
   // Disable argument validation
   static strict = false
 
   async run() {
-    const {flags} = this.parse(Raw)
+    const {flags} = await this.parse(Raw)
 
     const [id, ...argv] = this.argv.filter((arg, i, arr) => {
       const isFlag = arg.startsWith('-')
@@ -43,14 +45,14 @@ export default class Raw extends RpcCommand {
           return JSON.parse(arg)
         } catch (error) {
           // Ignore
-          console.warn(`Could not parse argument ${arg} as JSON: ${error.message}`) // eslint-disable-line no-console
+          console.warn(`Could not parse argument ${arg} as JSON: ${(error as Error).message}`) // eslint-disable-line no-console
         }
       }
 
       return arg
     })
 
-    const {data, metadata} = await this.call<unknown>(Raw, id, params)
+    const {data, metadata} = await this.call<unknown>(id, params)
 
     console.dir(data, {depth: Infinity, maxArrayLength: Infinity}) // eslint-disable-line no-console
     this.showMetadataIfRequested(metadata, flags)

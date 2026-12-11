@@ -2,14 +2,20 @@
   "compilerOptions": {
     "declaration": true,
     "importHelpers": true,
-    "module": "commonjs",
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
     "outDir": "lib",
     "rootDir": "src",
     "strict": true,
-    "target": "es2017",
+    "target": "es2023",
     "esModuleInterop": true,
+    "types": ["node"],
+    // rpc-websockets' package.json "exports" has no "types" condition, so its types are not found under nodenext
+    "paths": {
+      "rpc-websockets": ["./node_modules/rpc-websockets/dist/index.d.ts"]
+    }
   },
   "include": [
-    "src/**/*",
-  ],
+    "src/**/*"
+  ]
 }

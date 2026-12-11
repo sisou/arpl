@@ -1,4 +1,4 @@
-import {flags} from '@oclif/command'
+import {Flags} from '@oclif/core'
 // import cli from 'cli-ux'
 // import chalk from 'chalk'
 import {RpcCommand} from '../../lib/rpc-command'
@@ -9,16 +9,15 @@ export default class StakeList extends RpcCommand {
   static description = 'List validators and their stakes'
 
   static flags = {
-    ...RpcCommand.flags,
-    plain: flags.boolean({
+    plain: Flags.boolean({
       description: 'Display plain command output',
     }),
   }
 
   async run() {
-    const {flags} = this.parse(StakeList)
+    const {flags} = await this.parse(StakeList)
 
-    const {data: stakes, metadata} = await this.call<Validator[]>(StakeList, 'getActiveValidators')
+    const {data: stakes, metadata} = await this.call<Validator[]>('getActiveValidators')
 
     // if (flags.plain) {
     console.dir(stakes, {depth: Infinity, maxArrayLength: Infinity}) // eslint-disable-line no-console

@@ -1,35 +1,32 @@
-import {flags} from '@oclif/command'
+import {Flags} from '@oclif/core'
 import {RpcCommand} from '../../lib/rpc-command'
 
 export default class AccountCreate extends RpcCommand {
   static description = 'Create a new account in the node'
 
   static flags = {
-    ...RpcCommand.flags,
-    password: flags.string({
+    password: Flags.string({
       description: 'Password to encrypt the key',
       default: '',
     }),
-    unlock: flags.boolean({
+    unlock: Flags.boolean({
       description: 'Unlock the account after creation',
     }),
   }
 
   async run() {
-    const {flags} = this.parse(AccountCreate)
+    const {flags} = await this.parse(AccountCreate)
 
     const {data: account, metadata: creationMetadata} = await this.call<{
       address: string;
       publicKey: string;
       privateKey: string;
-    }>(AccountCreate, 'createAccount', [flags.password || null])
+    }>('createAccount', [flags.password || null])
 
     let unlockMetadata
     if (flags.unlock) {
       this.log('Account created, unlocking...');
-      ({metadata: unlockMetadata} = await this.call(
-        AccountCreate,
-        'unlockAccount',
+      ({metadata: unlockMetadata} = await this.call('unlockAccount',
         [account.address, flags.password || null, /* duration */ null],
       ))
     }

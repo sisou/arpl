@@ -1,3 +1,4 @@
+import {Args} from '@oclif/core'
 import {RpcCommand} from '../../lib/rpc-command'
 import {Transaction} from '../../lib/server-types'
 
@@ -6,18 +7,17 @@ export default class TransactionGet extends RpcCommand {
 
   static aliases = ['tx:get']
 
-  static args = [{
-    name: 'hash',
-    description: 'Transaction hash of the transaction to get',
-    required: true,
-  }]
+  static args = {
+    hash: Args.string({
+      description: 'Transaction hash of the transaction to get',
+      required: true,
+    }),
+  }
 
   async run() {
-    const {args, flags} = this.parse(TransactionGet)
+    const {args, flags} = await this.parse(TransactionGet)
 
-    const {data: transaction, metadata} = await this.call<Transaction>(
-      TransactionGet,
-      'getTransactionByHash',
+    const {data: transaction, metadata} = await this.call<Transaction>('getTransactionByHash',
       [args.hash],
     )
 

@@ -1,29 +1,27 @@
-import {flags} from '@oclif/command'
+import {Args, Flags} from '@oclif/core'
 import {RpcCommand} from '../../lib/rpc-command'
 
 export default class AccountUnlock extends RpcCommand {
   static description = 'Unlock an account'
 
-  static args = [{
-    name: 'address',
-    description: 'Address of the account to unlock',
-    required: true,
-  }]
+  static args = {
+    address: Args.string({
+      description: 'Address of the account to unlock',
+      required: true,
+    }),
+  }
 
   static flags = {
-    ...RpcCommand.flags,
-    password: flags.string({
+    password: Flags.string({
       description: 'Password to decrypt the key',
       default: '',
     }),
   }
 
   async run() {
-    const {args, flags} = this.parse(AccountUnlock)
+    const {args, flags} = await this.parse(AccountUnlock)
 
-    const {metadata} = await this.call(
-      AccountUnlock,
-      'unlockAccount',
+    const {metadata} = await this.call('unlockAccount',
       [args.address, flags.password || null, /* duration */ null],
     )
 
