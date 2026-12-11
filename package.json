@@ -1,7 +1,7 @@
 {
   "name": "@sisou/albatross-remote",
   "description": "Straight-forward remote management for Nimiq Albatross nodes",
-  "version": "0.25.0",
+  "version": "1.0.0",
   "author": "Sören @sisou",
   "bin": {
     "arpl": "./bin/run.js"

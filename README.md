@@ -24,7 +24,7 @@ $ npm install -g @sisou/albatross-remote
 $ arpl COMMAND
 running command...
 $ arpl (--version|-v)
-@sisou/albatross-remote/0.25.0 linux-x64 node-v26.15.0
+@sisou/albatross-remote/1.0.0 linux-x64 node-v26.15.0
 $ arpl --help [COMMAND]
 USAGE
   $ arpl COMMAND
@@ -153,7 +153,7 @@ DESCRIPTION
   Create a new account in the node
 ```
 
-_See code: [src/commands/account/create.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/account/create.ts)_
+_See code: [src/commands/account/create.ts](https://github.com/sisou/arpl/blob/v1.0.0/src/commands/account/create.ts)_
 
 ## `arpl account:dangerously-get-all`
 
@@ -182,7 +182,7 @@ DESCRIPTION
   Use account:list for the accounts stored in the node.
 ```
 
-_See code: [src/commands/account/dangerously-get-all.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/account/dangerously-get-all.ts)_
+_See code: [src/commands/account/dangerously-get-all.ts](https://github.com/sisou/arpl/blob/v1.0.0/src/commands/account/dangerously-get-all.ts)_
 
 ## `arpl account:follow ADDRESS`
 
@@ -199,7 +199,7 @@ DESCRIPTION
   Stream account events live
 ```
 
-_See code: [src/commands/account/follow.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/account/follow.ts)_
+_See code: [src/commands/account/follow.ts](https://github.com/sisou/arpl/blob/v1.0.0/src/commands/account/follow.ts)_
 
 ## `arpl account:get ADDRESS`
 
@@ -216,7 +216,7 @@ DESCRIPTION
   Show account information
 ```
 
-_See code: [src/commands/account/get.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/account/get.ts)_
+_See code: [src/commands/account/get.ts](https://github.com/sisou/arpl/blob/v1.0.0/src/commands/account/get.ts)_
 
 ## `arpl account:import PRIVATEKEY`
 
@@ -237,7 +237,7 @@ DESCRIPTION
   Import an account by its private key
 ```
 
-_See code: [src/commands/account/import.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/account/import.ts)_
+_See code: [src/commands/account/import.ts](https://github.com/sisou/arpl/blob/v1.0.0/src/commands/account/import.ts)_
 
 ## `arpl account:list`
 
@@ -251,7 +251,7 @@ DESCRIPTION
   List accounts available in node
 ```
 
-_See code: [src/commands/account/list.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/account/list.ts)_
+_See code: [src/commands/account/list.ts](https://github.com/sisou/arpl/blob/v1.0.0/src/commands/account/list.ts)_
 
 ## `arpl account:lock ADDRESS`
 
@@ -268,7 +268,7 @@ DESCRIPTION
   Lock an account
 ```
 
-_See code: [src/commands/account/lock.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/account/lock.ts)_
+_See code: [src/commands/account/lock.ts](https://github.com/sisou/arpl/blob/v1.0.0/src/commands/account/lock.ts)_
 
 ## `arpl account:remove ADDRESS`
 
@@ -290,7 +290,7 @@ DESCRIPTION
   This cannot be undone: the account can then only be recovered with its private key.
 ```
 
-_See code: [src/commands/account/remove.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/account/remove.ts)_
+_See code: [src/commands/account/remove.ts](https://github.com/sisou/arpl/blob/v1.0.0/src/commands/account/remove.ts)_
 
 ## `arpl account:sign ADDRESS MESSAGE`
 
@@ -312,7 +312,7 @@ DESCRIPTION
   Sign a message with an account stored in the node
 ```
 
-_See code: [src/commands/account/sign.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/account/sign.ts)_
+_See code: [src/commands/account/sign.ts](https://github.com/sisou/arpl/blob/v1.0.0/src/commands/account/sign.ts)_
 
 ## `arpl account:transactions ADDRESS`
 
@@ -346,7 +346,7 @@ ALIASES
   $ arpl account:txs
 ```
 
-_See code: [src/commands/account/transactions.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/account/transactions.ts)_
+_See code: [src/commands/account/transactions.ts](https://github.com/sisou/arpl/blob/v1.0.0/src/commands/account/transactions.ts)_
 
 ## `arpl account:unlock ADDRESS`
 
@@ -366,7 +366,7 @@ DESCRIPTION
   Unlock an account
 ```
 
-_See code: [src/commands/account/unlock.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/account/unlock.ts)_
+_See code: [src/commands/account/unlock.ts](https://github.com/sisou/arpl/blob/v1.0.0/src/commands/account/unlock.ts)_
 
 ## `arpl account:verify MESSAGE PUBLIC_KEY SIGNATURE`
 
@@ -388,7 +388,7 @@ DESCRIPTION
   Verify a message signature
 ```
 
-_See code: [src/commands/account/verify.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/account/verify.ts)_
+_See code: [src/commands/account/verify.ts](https://github.com/sisou/arpl/blob/v1.0.0/src/commands/account/verify.ts)_
 
 ## `arpl block:follow`
 
@@ -402,7 +402,7 @@ DESCRIPTION
   Stream blocks live
 ```
 
-_See code: [src/commands/block/follow.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/block/follow.ts)_
+_See code: [src/commands/block/follow.ts](https://github.com/sisou/arpl/blob/v1.0.0/src/commands/block/follow.ts)_
 
 ## `arpl block:get [NUMBER_OR_HASH]`
 
@@ -422,7 +422,7 @@ DESCRIPTION
   Show block information
 ```
 
-_See code: [src/commands/block/get.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/block/get.ts)_
+_See code: [src/commands/block/get.ts](https://github.com/sisou/arpl/blob/v1.0.0/src/commands/block/get.ts)_
 
 ## `arpl block:inherents NUMBER`
 
@@ -452,7 +452,7 @@ DESCRIPTION
   List the inherents (rewards, penalties and jailings) of a block or batch
 ```
 
-_See code: [src/commands/block/inherents.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/block/inherents.ts)_
+_See code: [src/commands/block/inherents.ts](https://github.com/sisou/arpl/blob/v1.0.0/src/commands/block/inherents.ts)_
 
 ## `arpl block:transactions NUMBER`
 
@@ -485,7 +485,7 @@ ALIASES
   $ arpl block:txs
 ```
 
-_See code: [src/commands/block/transactions.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/block/transactions.ts)_
+_See code: [src/commands/block/transactions.ts](https://github.com/sisou/arpl/blob/v1.0.0/src/commands/block/transactions.ts)_
 
 ## `arpl help [COMMAND]`
 
@@ -536,7 +536,7 @@ DESCRIPTION
   Create a hashed time-locked contract (HTLC)
 ```
 
-_See code: [src/commands/htlc/create.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/htlc/create.ts)_
+_See code: [src/commands/htlc/create.ts](https://github.com/sisou/arpl/blob/v1.0.0/src/commands/htlc/create.ts)_
 
 ## `arpl htlc:redeem WALLET CONTRACT_ADDRESS PRE_IMAGE`
 
@@ -565,7 +565,7 @@ DESCRIPTION
   The hash root and hash count are read from the contract. The fee is paid from the contract.
 ```
 
-_See code: [src/commands/htlc/redeem.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/htlc/redeem.ts)_
+_See code: [src/commands/htlc/redeem.ts](https://github.com/sisou/arpl/blob/v1.0.0/src/commands/htlc/redeem.ts)_
 
 ## `arpl htlc:redeem-early CONTRACT_ADDRESS RECIPIENT SENDER_SIGNATURE RECIPIENT_SIGNATURE`
 
@@ -594,7 +594,7 @@ DESCRIPTION
   Recipient, value, fee and validity start must be the same as when signing with htlc:sign-early.
 ```
 
-_See code: [src/commands/htlc/redeem-early.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/htlc/redeem-early.ts)_
+_See code: [src/commands/htlc/redeem-early.ts](https://github.com/sisou/arpl/blob/v1.0.0/src/commands/htlc/redeem-early.ts)_
 
 ## `arpl htlc:refund WALLET CONTRACT_ADDRESS`
 
@@ -622,7 +622,7 @@ DESCRIPTION
   The fee is paid from the contract.
 ```
 
-_See code: [src/commands/htlc/refund.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/htlc/refund.ts)_
+_See code: [src/commands/htlc/refund.ts](https://github.com/sisou/arpl/blob/v1.0.0/src/commands/htlc/refund.ts)_
 
 ## `arpl htlc:sign-early WALLET CONTRACT_ADDRESS RECIPIENT`
 
@@ -650,7 +650,7 @@ DESCRIPTION
   With both signatures, anyone can resolve the HTLC before its timeout with htlc:redeem-early.
 ```
 
-_See code: [src/commands/htlc/sign-early.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/htlc/sign-early.ts)_
+_See code: [src/commands/htlc/sign-early.ts](https://github.com/sisou/arpl/blob/v1.0.0/src/commands/htlc/sign-early.ts)_
 
 ## `arpl mempool`
 
@@ -664,7 +664,7 @@ DESCRIPTION
   Show mempool size and transactions per fee range
 ```
 
-_See code: [src/commands/mempool/index.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/mempool/index.ts)_
+_See code: [src/commands/mempool/index.ts](https://github.com/sisou/arpl/blob/v1.0.0/src/commands/mempool/index.ts)_
 
 ## `arpl mempool:list`
 
@@ -691,7 +691,7 @@ DESCRIPTION
   List the transactions in the mempool
 ```
 
-_See code: [src/commands/mempool/list.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/mempool/list.ts)_
+_See code: [src/commands/mempool/list.ts](https://github.com/sisou/arpl/blob/v1.0.0/src/commands/mempool/list.ts)_
 
 ## `arpl peer:address-book`
 
@@ -717,7 +717,7 @@ DESCRIPTION
   List the peers known to the node and their node types
 ```
 
-_See code: [src/commands/peer/address-book.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/peer/address-book.ts)_
+_See code: [src/commands/peer/address-book.ts](https://github.com/sisou/arpl/blob/v1.0.0/src/commands/peer/address-book.ts)_
 
 ## `arpl peer:id`
 
@@ -731,7 +731,7 @@ DESCRIPTION
   Get the local peer ID of the node
 ```
 
-_See code: [src/commands/peer/id.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/peer/id.ts)_
+_See code: [src/commands/peer/id.ts](https://github.com/sisou/arpl/blob/v1.0.0/src/commands/peer/id.ts)_
 
 ## `arpl peer:list`
 
@@ -745,7 +745,7 @@ DESCRIPTION
   List the peer IDs of the connected peers
 ```
 
-_See code: [src/commands/peer/list.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/peer/list.ts)_
+_See code: [src/commands/peer/list.ts](https://github.com/sisou/arpl/blob/v1.0.0/src/commands/peer/list.ts)_
 
 ## `arpl policy:batch BATCH`
 
@@ -762,7 +762,7 @@ DESCRIPTION
   Show the first and last (macro) block of a batch
 ```
 
-_See code: [src/commands/policy/batch.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/policy/batch.ts)_
+_See code: [src/commands/policy/batch.ts](https://github.com/sisou/arpl/blob/v1.0.0/src/commands/policy/batch.ts)_
 
 ## `arpl policy:block BLOCK_NUMBER`
 
@@ -779,7 +779,7 @@ DESCRIPTION
   Show the batch, epoch and surrounding macro blocks of a block number
 ```
 
-_See code: [src/commands/policy/block.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/policy/block.ts)_
+_See code: [src/commands/policy/block.ts](https://github.com/sisou/arpl/blob/v1.0.0/src/commands/policy/block.ts)_
 
 ## `arpl policy:constants`
 
@@ -793,7 +793,7 @@ DESCRIPTION
   Show the policy constants of the network
 ```
 
-_See code: [src/commands/policy/constants.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/policy/constants.ts)_
+_See code: [src/commands/policy/constants.ts](https://github.com/sisou/arpl/blob/v1.0.0/src/commands/policy/constants.ts)_
 
 ## `arpl policy:epoch EPOCH`
 
@@ -810,7 +810,7 @@ DESCRIPTION
   Show the first and last (election) block of an epoch
 ```
 
-_See code: [src/commands/policy/epoch.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/policy/epoch.ts)_
+_See code: [src/commands/policy/epoch.ts](https://github.com/sisou/arpl/blob/v1.0.0/src/commands/policy/epoch.ts)_
 
 ## `arpl policy:supply`
 
@@ -832,7 +832,7 @@ DESCRIPTION
   On other networks, the genesis supply must be given and the genesis time defaults to the genesis block's timestamp.
 ```
 
-_See code: [src/commands/policy/supply.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/policy/supply.ts)_
+_See code: [src/commands/policy/supply.ts](https://github.com/sisou/arpl/blob/v1.0.0/src/commands/policy/supply.ts)_
 
 ## `arpl raw COMMAND [OPTIONS]`
 
@@ -846,7 +846,7 @@ DESCRIPTION
   Run a raw Nimiq JSON-RPC command
 ```
 
-_See code: [src/commands/raw.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/raw.ts)_
+_See code: [src/commands/raw.ts](https://github.com/sisou/arpl/blob/v1.0.0/src/commands/raw.ts)_
 
 ## `arpl repl`
 
@@ -885,7 +885,7 @@ DESCRIPTION
   Only available for the last two batches.
 ```
 
-_See code: [src/commands/slot/get.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/slot/get.ts)_
+_See code: [src/commands/slot/get.ts](https://github.com/sisou/arpl/blob/v1.0.0/src/commands/slot/get.ts)_
 
 ## `arpl slot:penalized`
 
@@ -902,7 +902,7 @@ DESCRIPTION
   Show the slots that are disabled due to penalties in the current batch
 ```
 
-_See code: [src/commands/slot/penalized.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/slot/penalized.ts)_
+_See code: [src/commands/slot/penalized.ts](https://github.com/sisou/arpl/blob/v1.0.0/src/commands/slot/penalized.ts)_
 
 ## `arpl stake:add WALLET VALUE`
 
@@ -926,7 +926,7 @@ DESCRIPTION
   Add stake to a staker
 ```
 
-_See code: [src/commands/stake/add.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/stake/add.ts)_
+_See code: [src/commands/stake/add.ts](https://github.com/sisou/arpl/blob/v1.0.0/src/commands/stake/add.ts)_
 
 ## `arpl stake:deactivate WALLET [AMOUNT]`
 
@@ -953,7 +953,7 @@ DESCRIPTION
   Deactivate stake, for moving to another validator or retiring
 ```
 
-_See code: [src/commands/stake/deactivate.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/stake/deactivate.ts)_
+_See code: [src/commands/stake/deactivate.ts](https://github.com/sisou/arpl/blob/v1.0.0/src/commands/stake/deactivate.ts)_
 
 ## `arpl stake:get STAKER_ADDRESS`
 
@@ -970,7 +970,7 @@ DESCRIPTION
   Show information for a staker
 ```
 
-_See code: [src/commands/stake/get.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/stake/get.ts)_
+_See code: [src/commands/stake/get.ts](https://github.com/sisou/arpl/blob/v1.0.0/src/commands/stake/get.ts)_
 
 ## `arpl stake:list`
 
@@ -996,7 +996,7 @@ DESCRIPTION
   List the active validators and their stake (largest stake first)
 ```
 
-_See code: [src/commands/stake/list.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/stake/list.ts)_
+_See code: [src/commands/stake/list.ts](https://github.com/sisou/arpl/blob/v1.0.0/src/commands/stake/list.ts)_
 
 ## `arpl stake:move WALLET NEW_VALIDATOR_ADDRESS`
 
@@ -1022,7 +1022,7 @@ DESCRIPTION
   Move stake to another validator (update)
 ```
 
-_See code: [src/commands/stake/move.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/stake/move.ts)_
+_See code: [src/commands/stake/move.ts](https://github.com/sisou/arpl/blob/v1.0.0/src/commands/stake/move.ts)_
 
 ## `arpl stake:remove WALLET [AMOUNT]`
 
@@ -1052,7 +1052,7 @@ ALIASES
   $ arpl stake:unstake
 ```
 
-_See code: [src/commands/stake/remove.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/stake/remove.ts)_
+_See code: [src/commands/stake/remove.ts](https://github.com/sisou/arpl/blob/v1.0.0/src/commands/stake/remove.ts)_
 
 ## `arpl stake:retire WALLET [AMOUNT]`
 
@@ -1079,7 +1079,7 @@ DESCRIPTION
   Retire stake, for removing/unstaking
 ```
 
-_See code: [src/commands/stake/retire.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/stake/retire.ts)_
+_See code: [src/commands/stake/retire.ts](https://github.com/sisou/arpl/blob/v1.0.0/src/commands/stake/retire.ts)_
 
 ## `arpl stake:start WALLET VALIDATOR_ADDRESS VALUE`
 
@@ -1105,7 +1105,7 @@ DESCRIPTION
   Start staking with a validator (new staker)
 ```
 
-_See code: [src/commands/stake/start.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/stake/start.ts)_
+_See code: [src/commands/stake/start.ts](https://github.com/sisou/arpl/blob/v1.0.0/src/commands/stake/start.ts)_
 
 ## `arpl status`
 
@@ -1119,7 +1119,7 @@ DESCRIPTION
   Show the current status of the node
 ```
 
-_See code: [src/commands/status.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/status.ts)_
+_See code: [src/commands/status.ts](https://github.com/sisou/arpl/blob/v1.0.0/src/commands/status.ts)_
 
 ## `arpl transaction:decode TRANSACTION`
 
@@ -1139,7 +1139,7 @@ ALIASES
   $ arpl tx:decode
 ```
 
-_See code: [src/commands/transaction/decode.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/transaction/decode.ts)_
+_See code: [src/commands/transaction/decode.ts](https://github.com/sisou/arpl/blob/v1.0.0/src/commands/transaction/decode.ts)_
 
 ## `arpl transaction:get HASH`
 
@@ -1159,7 +1159,7 @@ ALIASES
   $ arpl tx:get
 ```
 
-_See code: [src/commands/transaction/get.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/transaction/get.ts)_
+_See code: [src/commands/transaction/get.ts](https://github.com/sisou/arpl/blob/v1.0.0/src/commands/transaction/get.ts)_
 
 ## `arpl transaction:push TRANSACTION`
 
@@ -1185,7 +1185,7 @@ ALIASES
   $ arpl tx:push
 ```
 
-_See code: [src/commands/transaction/push.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/transaction/push.ts)_
+_See code: [src/commands/transaction/push.ts](https://github.com/sisou/arpl/blob/v1.0.0/src/commands/transaction/push.ts)_
 
 ## `arpl transaction:send WALLET RECIPIENT VALUE`
 
@@ -1213,7 +1213,7 @@ ALIASES
   $ arpl tx:send
 ```
 
-_See code: [src/commands/transaction/send.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/transaction/send.ts)_
+_See code: [src/commands/transaction/send.ts](https://github.com/sisou/arpl/blob/v1.0.0/src/commands/transaction/send.ts)_
 
 ## `arpl validator:auto-reactivate SETTING`
 
@@ -1232,7 +1232,7 @@ DESCRIPTION
   The setting is not saved: after a restart, the node's config file applies again.
 ```
 
-_See code: [src/commands/validator/auto-reactivate.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/validator/auto-reactivate.ts)_
+_See code: [src/commands/validator/auto-reactivate.ts](https://github.com/sisou/arpl/blob/v1.0.0/src/commands/validator/auto-reactivate.ts)_
 
 ## `arpl validator:dangerously-get-all`
 
@@ -1261,7 +1261,7 @@ DESCRIPTION
   Use stake:list for only the currently active validators.
 ```
 
-_See code: [src/commands/validator/dangerously-get-all.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/validator/dangerously-get-all.ts)_
+_See code: [src/commands/validator/dangerously-get-all.ts](https://github.com/sisou/arpl/blob/v1.0.0/src/commands/validator/dangerously-get-all.ts)_
 
 ## `arpl validator:dangerously-get-stakers VALIDATOR_ADDRESS`
 
@@ -1292,7 +1292,7 @@ DESCRIPTION
   This iterates over all stakers on the node, which is very expensive and can take a while.
 ```
 
-_See code: [src/commands/validator/dangerously-get-stakers.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/validator/dangerously-get-stakers.ts)_
+_See code: [src/commands/validator/dangerously-get-stakers.ts](https://github.com/sisou/arpl/blob/v1.0.0/src/commands/validator/dangerously-get-stakers.ts)_
 
 ## `arpl validator:deactivate WALLET VALIDATOR_ADDRESS SIGNING_SECRET_KEY`
 
@@ -1317,7 +1317,7 @@ DESCRIPTION
   Deactivate an active validator
 ```
 
-_See code: [src/commands/validator/deactivate.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/validator/deactivate.ts)_
+_See code: [src/commands/validator/deactivate.ts](https://github.com/sisou/arpl/blob/v1.0.0/src/commands/validator/deactivate.ts)_
 
 ## `arpl validator:delete WALLET`
 
@@ -1346,7 +1346,7 @@ DESCRIPTION
   Failed staking transactions reduce the deposit: use --deposit if it differs from both.
 ```
 
-_See code: [src/commands/validator/delete.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/validator/delete.ts)_
+_See code: [src/commands/validator/delete.ts](https://github.com/sisou/arpl/blob/v1.0.0/src/commands/validator/delete.ts)_
 
 ## `arpl validator:follow VALIDATOR_ADDRESS`
 
@@ -1363,7 +1363,7 @@ DESCRIPTION
   Stream the state of a validator at every election block live
 ```
 
-_See code: [src/commands/validator/follow.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/validator/follow.ts)_
+_See code: [src/commands/validator/follow.ts](https://github.com/sisou/arpl/blob/v1.0.0/src/commands/validator/follow.ts)_
 
 ## `arpl validator:get VALIDATOR_ADDRESS`
 
@@ -1380,7 +1380,7 @@ DESCRIPTION
   Show information for a validator
 ```
 
-_See code: [src/commands/validator/get.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/validator/get.ts)_
+_See code: [src/commands/validator/get.ts](https://github.com/sisou/arpl/blob/v1.0.0/src/commands/validator/get.ts)_
 
 ## `arpl validator:new WALLET SIGNING_SECRET_KEY VOTING_SECRET_KEY`
 
@@ -1410,7 +1410,7 @@ DESCRIPTION
   Register a new validator (requires 10k NIM deposit)
 ```
 
-_See code: [src/commands/validator/new.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/validator/new.ts)_
+_See code: [src/commands/validator/new.ts](https://github.com/sisou/arpl/blob/v1.0.0/src/commands/validator/new.ts)_
 
 ## `arpl validator:reactivate WALLET VALIDATOR_ADDRESS SIGNING_SECRET_KEY`
 
@@ -1435,7 +1435,7 @@ DESCRIPTION
   Reactivate an inactive validator
 ```
 
-_See code: [src/commands/validator/reactivate.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/validator/reactivate.ts)_
+_See code: [src/commands/validator/reactivate.ts](https://github.com/sisou/arpl/blob/v1.0.0/src/commands/validator/reactivate.ts)_
 
 ## `arpl validator:retire WALLET VALIDATOR_ADDRESS`
 
@@ -1458,7 +1458,7 @@ DESCRIPTION
   Retire an active or deactivated validator
 ```
 
-_See code: [src/commands/validator/retire.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/validator/retire.ts)_
+_See code: [src/commands/validator/retire.ts](https://github.com/sisou/arpl/blob/v1.0.0/src/commands/validator/retire.ts)_
 
 ## `arpl validator:set-signal-data WALLET VALIDATOR_ADDRESS SIGNING_SECRET_KEY [SIGNAL_DATA]`
 
@@ -1489,7 +1489,7 @@ DESCRIPTION
   Requires a protocol version with warm key signaling (v2).
 ```
 
-_See code: [src/commands/validator/set-signal-data.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/validator/set-signal-data.ts)_
+_See code: [src/commands/validator/set-signal-data.ts](https://github.com/sisou/arpl/blob/v1.0.0/src/commands/validator/set-signal-data.ts)_
 
 ## `arpl validator:signal WALLET VALIDATOR_ADDRESS SIGNING_SECRET_KEY VERSION`
 
@@ -1518,7 +1518,7 @@ DESCRIPTION
   Requires a protocol version with warm key signaling (v2).
 ```
 
-_See code: [src/commands/validator/signal.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/validator/signal.ts)_
+_See code: [src/commands/validator/signal.ts](https://github.com/sisou/arpl/blob/v1.0.0/src/commands/validator/signal.ts)_
 
 ## `arpl validator:status`
 
@@ -1532,7 +1532,7 @@ DESCRIPTION
   Show the status of the validator run by the node
 ```
 
-_See code: [src/commands/validator/status.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/validator/status.ts)_
+_See code: [src/commands/validator/status.ts](https://github.com/sisou/arpl/blob/v1.0.0/src/commands/validator/status.ts)_
 
 ## `arpl validator:update WALLET VALIDATOR_ADDRESS`
 
@@ -1562,7 +1562,7 @@ DESCRIPTION
   Update reward address or secret key of a validator
 ```
 
-_See code: [src/commands/validator/update.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/validator/update.ts)_
+_See code: [src/commands/validator/update.ts](https://github.com/sisou/arpl/blob/v1.0.0/src/commands/validator/update.ts)_
 
 ## `arpl version`
 
@@ -1612,7 +1612,7 @@ DESCRIPTION
   The funds are released in equal parts, the first one at start + time step.
 ```
 
-_See code: [src/commands/vesting/create.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/vesting/create.ts)_
+_See code: [src/commands/vesting/create.ts](https://github.com/sisou/arpl/blob/v1.0.0/src/commands/vesting/create.ts)_
 
 ## `arpl vesting:redeem WALLET CONTRACT_ADDRESS`
 
@@ -1640,5 +1640,5 @@ DESCRIPTION
   The fee is paid from the contract.
 ```
 
-_See code: [src/commands/vesting/redeem.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/vesting/redeem.ts)_
+_See code: [src/commands/vesting/redeem.ts](https://github.com/sisou/arpl/blob/v1.0.0/src/commands/vesting/redeem.ts)_
 <!-- commandsstop -->
