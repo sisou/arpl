@@ -57,6 +57,9 @@
       "peer": {
         "description": "Fetch information about your peers"
       },
+      "slot": {
+        "description": "Fetch validator slot information"
+      },
       "stake": {
         "description": "Manage your stake(s)"
       },

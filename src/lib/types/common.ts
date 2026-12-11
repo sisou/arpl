@@ -206,6 +206,12 @@ export type ReturnSignature = {
   signature: string;
 }
 
+export type Slot = {
+  publicKey: string;
+  slotNumber: number;
+  validator: Address;
+}
+
 export type Staker = {
   address: Address;
   balance: Coin;
