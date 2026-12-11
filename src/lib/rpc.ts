@@ -1,4 +1,5 @@
 import {ux} from '@oclif/core'
+import {Buffer} from 'node:buffer'
 import {type IWSRequestParams, Client as WebsocketClient} from 'rpc-websockets'
 
 import type {RpcResponse} from './server-types'
@@ -8,6 +9,28 @@ type WebsocketOptions = {
   compress?: boolean;
   fin?: boolean;
   mask?: boolean;
+}
+
+export type ConnectionOptions = {
+  auth?: string;
+  host?: string;
+  port?: number | string;
+  url?: string;
+}
+
+/** The URL of the RPC server from the connection options, defaulting to the local node */
+export function connectionUrl(options: ConnectionOptions, socket: boolean): URL {
+  if (options.url) return new URL(options.url)
+  const host = `${options.host || 'localhost'}:${options.port || 8648}`
+  return new URL(socket ? `ws://${host}/ws` : `http://${host}`)
+}
+
+/** The Authorization header for the given or environment credentials */
+export function authHeader(auth?: string): string | undefined {
+  const credentials = auth || (process.env.RPC_USERNAME && process.env.RPC_PASSWORD
+    ? `${process.env.RPC_USERNAME}:${process.env.RPC_PASSWORD}`
+    : undefined)
+  return credentials ? `Basic ${Buffer.from(credentials).toString('base64')}` : undefined
 }
 
 function errorDataToString(data: unknown): string {
@@ -65,7 +88,7 @@ export class Request {
     private readonly auth?: string,
   ) {}
 
-  public async call(method: string, params?: IWSRequestParams, _timeout?: number): Promise<RpcResponse<unknown>> {
+  public async call(method: string, params?: IWSRequestParams, timeout?: number): Promise<RpcResponse<unknown>> {
     return fetch(this.url, {
       body: JSON.stringify({
         id: this.count++,
@@ -78,8 +101,13 @@ export class Request {
         ...(this.auth && {Authorization: this.auth}),
       },
       method: 'POST',
+      ...(timeout && {signal: AbortSignal.timeout(timeout)}),
     })
     .catch((error: unknown) => {
+      if ((error as Error).name === 'TimeoutError') {
+        throw new Error(`Request timed out after ${timeout} ms, use --timeout to wait longer`)
+      }
+
       // Make connection errors readable instead of a generic "fetch failed"
       const {cause} = error as {cause?: {code?: string; errors?: Array<{message: string}>; message?: string}}
       const reason = cause?.message || cause?.errors?.map(({message}) => message).join(', ') || (error as Error).message
@@ -149,5 +177,9 @@ export default class Rpc {
         reject(error)
       })
     })
+  }
+
+  public static isConnected(): boolean {
+    return this.connection !== undefined
   }
 }

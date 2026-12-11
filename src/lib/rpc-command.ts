@@ -5,7 +5,12 @@ import ansis from 'ansis'
 
 import type {RpcResponse, Staker} from './server-types'
 
-import Rpc from './rpc'
+import Rpc, {
+  authHeader,
+  connectionUrl,
+  type Request,
+  type Socket,
+} from './rpc'
 
 /**
  * String argument. Unlike oclif's default, it is never read from piped stdin,
@@ -122,7 +127,7 @@ export abstract class RpcCommand extends Command {
     }),
   }
 
-  protected $rpc = Rpc.getClient()
+  protected $rpc!: Request | Socket
 
   private timeout?: number
 
@@ -146,6 +151,10 @@ export abstract class RpcCommand extends Command {
     await super.init()
     const {flags, raw} = await this.parse(this.ctor as typeof RpcCommand)
     this.timeout = flags.timeout
+
+    // In the REPL, all commands use its websocket and ignore the connection flags
+    if (!Rpc.isConnected()) await Rpc.init(connectionUrl(flags, false), 'request', authHeader(flags.auth))
+    this.$rpc = Rpc.getClient()
 
     // oclif's `dependsOn` is also satisfied by a flag's default value, but --fee-wallet requires an explicit --fee
     const givenFlags = new Set(raw.flatMap(token => token.type === 'flag' ? [token.flag] : []))
