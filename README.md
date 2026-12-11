@@ -893,6 +893,9 @@ FLAGS
 DESCRIPTION
   Send a serialized transaction to the network
 
+  The node's mempool checks the transaction first, so invalid transactions are rejected right away.
+  Nodes without a mempool only broadcast it.
+
 ALIASES
   $ arpl tx:push
 ```
