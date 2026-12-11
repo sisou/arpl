@@ -10,15 +10,6 @@ type WebsocketOptions = {
   mask?: boolean;
 }
 
-function asRpcResponse<R>(response: R | RpcResponse<R>): RpcResponse<R> {
-  if (response && typeof response === 'object' && 'data' in response && 'metadata' in response) return response
-  // convert legacy responses of old albatross clients before nimiq/core-rs-albatross#1023 into the new response format
-  return {
-    data: response as R,
-    metadata: null,
-  }
-}
-
 function errorDataToString(data: unknown): string {
   return typeof data === 'string' ? data : JSON.stringify(data)
 }
@@ -35,7 +26,7 @@ export class Socket extends WebsocketClient {
     .call(method, params || [], timeout, ws_opts)
     .then(result => {
       ux.action.stop()
-      return asRpcResponse(result)
+      return result as RpcResponse<unknown>
     })
     .catch((error: unknown) => {
       const {data, message} = error as {data?: unknown; message?: string}
@@ -59,9 +50,9 @@ export class Socket extends WebsocketClient {
         throw new Error(`Unexpected format of subscription message ${JSON.stringify(message)}`)
       }
 
-      const {result, subscription} = message as {result: R | RpcResponse<R>; subscription: number}
+      const {result, subscription} = message as {result: RpcResponse<R>; subscription: number}
       if (subscription !== subscriptionId) return
-      listener(asRpcResponse(result))
+      listener(result)
     }, context)
   }
 }
@@ -103,10 +94,10 @@ export class Request {
         throw new Error(`Response status code not OK: ${response.status} ${response.statusText}`)
       }
 
-      return response.json() as Promise<{error?: {data?: unknown; message: string}; result?: unknown}>
+      return response.json() as Promise<{error?: {data?: unknown; message: string}; result?: RpcResponse<unknown>}>
     })
     .then(data => {
-      if (data.result) return asRpcResponse(data.result)
+      if (data.result) return data.result
       if (data.error) throw new Error(`${data.error.message}: ${errorDataToString(data.error.data)}`)
       throw new Error(`Unexpected format of data ${JSON.stringify(data)}`)
     })
