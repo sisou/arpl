@@ -4,8 +4,6 @@ import {nimArg, RpcCommand, stringArg} from '../../lib/rpc-command'
 import {type Staker} from '../../lib/server-types'
 
 export default class StakeDeactivate extends RpcCommand {
-  static aliases = ['staker:deactivate']
-
   static args = {
     wallet: stringArg({
       description: 'Address of unlocked account that owns the stake',

@@ -7,8 +7,6 @@ import type {BlockchainState, Staker} from '../../lib/server-types'
 import {RpcCommand, stringArg} from '../../lib/rpc-command'
 
 export default class StakeGet extends RpcCommand {
-  static aliases = ['staker:get']
-
   static args = {
     staker_address: stringArg({
       description: 'Address of staker to show information for',

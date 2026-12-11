@@ -3,8 +3,6 @@ import {Flags} from '@oclif/core'
 import {RpcCommand, stringArg} from '../../lib/rpc-command'
 
 export default class StakeMove extends RpcCommand {
-  static aliases = ['staker:update']
-
   static args = {
     wallet: stringArg({
       description: 'Address of unlocked account that owns the stake',

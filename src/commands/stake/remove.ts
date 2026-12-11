@@ -3,7 +3,7 @@ import {Flags} from '@oclif/core'
 import {nimArg, RpcCommand, stringArg} from '../../lib/rpc-command'
 
 export default class StakeRemove extends RpcCommand {
-  static aliases = ['staker:remove', 'stake:unstake', 'staker:unstake']
+  static aliases = ['stake:unstake']
 
   static args = {
     wallet: stringArg({
