@@ -1,13 +1,17 @@
 import {Flags} from '@oclif/core'
+import {inspect} from 'node:util'
 
-/** Replacement for the table helper of the deprecated cli-ux package */
+/**
+ * Replacement for the table helper of the deprecated cli-ux package,
+ * producing the same output (cell values are strings, also in JSON and CSV output)
+ */
 
 export type Column<T> = {
   /** Only show this column with --extended (or when selected with --columns) */
   extended?: boolean;
   /** Get the cell value from a row, defaults to the property with the column's key */
   get?: (row: T) => unknown;
-  /** Column header, defaults to the capitalized column key */
+  /** Column header, defaults to the capitalized column key (underscores replaced by spaces) */
   header?: string;
 }
 
@@ -26,7 +30,7 @@ export const tableFlags = {
     exclusive: ['columns'],
   }),
   filter: Flags.string({
-    description: 'filter property by partial string matching, ex: from=NQ07',
+    description: 'filter property by partial string matching, ex: name=foo',
   }),
   'no-header': Flags.boolean({
     description: 'hide table header from output',
@@ -59,19 +63,22 @@ export type TableFlags = {
 type Row = Record<string, unknown>
 
 function cellToString(value: unknown): string {
-  if (value === undefined || value === null) return ''
-  if (typeof value === 'string') return value
-  if (typeof value === 'number' || typeof value === 'boolean' || typeof value === 'bigint') return value.toString()
-  return JSON.stringify(value) ?? ''
+  return typeof value === 'string' ? value : inspect(value, {breakLength: Infinity})
 }
 
-function csvEscape(value: string): string {
-  return /[",\r\n]/v.test(value) ? `"${value.replaceAll('"', '""')}"` : value
+/** Like cli-ux: if any cell of a row needs escaping, all cells of that row are quoted */
+function csvRow(cells: string[]): string {
+  const needsEscaping = cells.some(cell => /[",\r\n]/v.test(cell))
+  return cells.map(cell => needsEscaping ? `"${cell.replaceAll('"', '""')}"` : cell).join(',')
 }
 
 function compare(a: unknown, b: unknown): number {
   if (typeof a === 'number' && typeof b === 'number') return a - b
   return cellToString(a).localeCompare(cellToString(b))
+}
+
+function capitalize(text: string): string {
+  return text.charAt(0).toUpperCase() + text.slice(1).toLowerCase()
 }
 
 export function printTable<T>(
@@ -81,7 +88,7 @@ export function printTable<T>(
   flags: TableFlags,
 ): void {
   const keys = Object.keys(columns)
-  const header = (key: string) => columns[key].header ?? (key.charAt(0).toUpperCase() + key.slice(1))
+  const header = (key: string) => columns[key].header ?? capitalize(key.replaceAll('_', ' '))
   const findKey = (name: string) => {
     const lowerName = name.trim().toLowerCase()
     return keys.find(key => key.toLowerCase() === lowerName || header(key).toLowerCase() === lowerName)
@@ -93,19 +100,21 @@ export function printTable<T>(
   })))
 
   if (flags.filter) {
-    const [name, ...rest] = flags.filter.split('=')
-    const key = findKey(name)
-    if (!key) throw new Error(`Unknown column ${name} in --filter`)
-    const search = rest.join('=').toLowerCase()
-    rows = rows.filter(row => cellToString(row[key]).toLowerCase().includes(search))
+    // `column=regex`, or `-column=regex` to exclude matching rows
+    const [name, regex] = flags.filter.split('=', 2)
+    const isNot = name.startsWith('-')
+    const key = findKey(isNot ? name.slice(1) : name)
+    if (!key || !regex) throw new Error('Filter flag has an invalid value')
+    const pattern = new RegExp(regex) // eslint-disable-line require-unicode-regexp -- user-provided, same as cli-ux
+    rows = rows.filter(row => pattern.test(cellToString(row[key])) !== isNot)
   }
 
   if (flags.sort) {
-    const sorters = flags.sort.split(',').map(name => {
+    // Unknown columns are ignored, like in cli-ux
+    const sorters = flags.sort.split(',').flatMap(name => {
       const descending = name.startsWith('-')
       const key = findKey(descending ? name.slice(1) : name)
-      if (!key) throw new Error(`Unknown column ${name} in --sort`)
-      return {descending, key}
+      return key ? [{descending, key}] : []
     })
     rows.sort((a, b) => {
       for (const {descending, key} of sorters) {
@@ -119,11 +128,8 @@ export function printTable<T>(
 
   let shownKeys = keys
   if (flags.columns) {
-    shownKeys = flags.columns.split(',').map(name => {
-      const key = findKey(name)
-      if (!key) throw new Error(`Unknown column ${name} in --columns`)
-      return key
-    })
+    // Unknown columns are ignored, like in cli-ux
+    shownKeys = [...new Set(flags.columns.split(',').flatMap(name => findKey(name) ?? []))]
   } else if (!flags.extended) {
     shownKeys = keys.filter(key => !columns[key].extended)
   }
@@ -131,13 +137,13 @@ export function printTable<T>(
   const output = flags.csv ? 'csv' : flags.output
 
   if (output === 'json') {
-    log(JSON.stringify(rows.map(row => Object.fromEntries(shownKeys.map(key => [key, row[key]]))), null, 2))
+    log(JSON.stringify(rows.map(row => Object.fromEntries(shownKeys.map(key => [key, cellToString(row[key])]))), null, 2))
     return
   }
 
   if (output === 'csv') {
-    if (!flags['no-header']) log(shownKeys.map(key => csvEscape(header(key))).join(','))
-    for (const row of rows) log(shownKeys.map(key => csvEscape(cellToString(row[key]))).join(','))
+    if (!flags['no-header']) log(shownKeys.map(key => header(key)).join(','))
+    for (const row of rows) log(csvRow(shownKeys.map(key => cellToString(row[key]))))
     return
   }
 

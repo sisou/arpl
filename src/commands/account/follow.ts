@@ -1,13 +1,11 @@
-import {Args} from '@oclif/core'
-
 import type {AppliedBlockLog, RevertedBlockLog} from '../../lib/server-types'
 
 import {type Socket} from '../../lib/rpc'
-import {RpcCommand} from '../../lib/rpc-command'
+import {RpcCommand, stringArg} from '../../lib/rpc-command'
 
 export default class AccountFollow extends RpcCommand {
   static args = {
-    address: Args.string({
+    address: stringArg({
       description: 'Address of the account to follow',
       required: true,
     }),

@@ -715,7 +715,7 @@
   resolved "https://registry.yarnpkg.com/@keyv/serialize/-/serialize-1.1.1.tgz#0c01dd3a3483882af7cf3878d4e71d505c81fc4a"
   integrity sha512-dXn3FZhPv0US+7dtJsIi2R+c7qWYiReoEh5zUntWCf4oSpMNib8FDhSoed6m3QyZdx5hK7iLFkYk3rNxwt8vTA==
 
-"@oclif/core@^5.0.0", "@oclif/core@^5.1.15", "@oclif/core@^5.1.17", "@oclif/core@^5.1.8", "@oclif/core@^5.1.9":
+"@oclif/core@^5.0.0", "@oclif/core@^5.1.13", "@oclif/core@^5.1.15", "@oclif/core@^5.1.17", "@oclif/core@^5.1.8", "@oclif/core@^5.1.9":
   version "5.1.17"
   resolved "https://registry.yarnpkg.com/@oclif/core/-/core-5.1.17.tgz#0adf294475ac7587d6ee26cd42215771abb731f4"
   integrity sha512-1uljF/F9RWNe1ZM+KKTUzIGmLmfhrfMFw39ZV6OFKKGRIil9HavTlbknhyOw63lGWxdwgEnlcVJlJqF/g9CJ0Q==
@@ -755,6 +755,15 @@
     "@oclif/core" "^5.1.9"
     ansis "^3.17.0"
     fast-levenshtein "^3.0.0"
+
+"@oclif/plugin-version@^3.0.13":
+  version "3.0.13"
+  resolved "https://registry.yarnpkg.com/@oclif/plugin-version/-/plugin-version-3.0.13.tgz#73d73479ea13037eae22027c9ade28fbb95e44f5"
+  integrity sha512-s9nNoOXpiw5RDubK5NkRCu2m91s13KMc+gs6WhoTG9EgNF1VwJhwKg1Bh28ghg2yZ3D83uttaWyFIWZRKbJSMA==
+  dependencies:
+    "@oclif/core" "^5.1.13"
+    ansis "^3.17.0"
+    which "^4"
 
 "@oclif/plugin-warn-if-update-available@^4.0.4":
   version "4.0.5"
@@ -2385,6 +2394,11 @@ isexe@^2.0.0:
   resolved "https://registry.yarnpkg.com/isexe/-/isexe-2.0.0.tgz#e8fbf374dc556ff8947a10dcb0572d633f2cfa10"
   integrity sha512-RHxMLp9lnKHGHRng9QFhRCMbYAcVpn69smSGcq3f36xjgVVWThj4qqLbTLlq7Ssj8B+fIQ1EuCEGI2lKsyQeIw==
 
+isexe@^3.1.1:
+  version "3.1.5"
+  resolved "https://registry.yarnpkg.com/isexe/-/isexe-3.1.5.tgz#42e368f68d5e10dadfee4fda7b550bc2d8892dc9"
+  integrity sha512-6B3tLtFqtQS4ekarvLVMZ+X+VlvQekbe4taUkf/rhVO3d/h0M2rfARm/pXLcPEsjjMsFgrFgSrhQIxcSVrBz8w==
+
 jake@^10.8.5:
   version "10.9.4"
   resolved "https://registry.yarnpkg.com/jake/-/jake-10.9.4.tgz#d626da108c63d5cfb00ab5c25fadc7e0084af8e6"
@@ -3796,6 +3810,13 @@ which@^2.0.1:
   integrity sha512-BLI3Tl1TW3Pvl70l3yq3Y64i+awpwXqsGBYWkkqMtnbXgrMD+yj7rhW0kuEDxzJaYXGjEW5ogapKNMEKNMjibA==
   dependencies:
     isexe "^2.0.0"
+
+which@^4:
+  version "4.0.0"
+  resolved "https://registry.yarnpkg.com/which/-/which-4.0.0.tgz#cd60b5e74503a3fbcfbf6cd6b4138a8bae644c1a"
+  integrity sha512-GlaYyEb07DPxYCKhKzplCWBJtvxZcZMrL+4UkrTSJHHPyZU4mYYTv3qaOe77H7EODLSSopAUFAc6W8U4yqvscg==
+  dependencies:
+    isexe "^3.1.1"
 
 widest-line@^3.1.0:
   version "3.1.0"

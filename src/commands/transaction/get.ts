@@ -1,13 +1,11 @@
-import {Args} from '@oclif/core'
-
-import {RpcCommand} from '../../lib/rpc-command'
+import {RpcCommand, stringArg} from '../../lib/rpc-command'
 import {type Transaction} from '../../lib/server-types'
 
 export default class TransactionGet extends RpcCommand {
   static aliases = ['tx:get']
 
   static args = {
-    hash: Args.string({
+    hash: stringArg({
       description: 'Transaction hash of the transaction to get',
       required: true,
     }),

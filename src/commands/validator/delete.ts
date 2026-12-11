@@ -1,10 +1,10 @@
-import {Args, Flags} from '@oclif/core'
+import {Flags} from '@oclif/core'
 
-import {RpcCommand} from '../../lib/rpc-command'
+import {RpcCommand, stringArg} from '../../lib/rpc-command'
 
 export default class ValidatorDelete extends RpcCommand {
   static args = {
-    wallet: Args.string({
+    wallet: stringArg({
       description: 'Address of unlocked account that owns the validator',
       required: true,
     }),

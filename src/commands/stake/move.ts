@@ -1,16 +1,16 @@
-import {Args, Flags} from '@oclif/core'
+import {Flags} from '@oclif/core'
 
-import {RpcCommand} from '../../lib/rpc-command'
+import {RpcCommand, stringArg} from '../../lib/rpc-command'
 
 export default class StakeMove extends RpcCommand {
   static aliases = ['staker:update']
 
   static args = {
-    wallet: Args.string({
+    wallet: stringArg({
       description: 'Address of unlocked account that owns the stake',
       required: true,
     }),
-    new_validator_address: Args.string({
+    new_validator_address: stringArg({
       description: 'Address of the validator to move stake to',
       required: true,
     }),

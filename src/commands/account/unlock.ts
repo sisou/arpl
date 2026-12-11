@@ -1,10 +1,10 @@
-import {Args, Flags} from '@oclif/core'
+import {Flags} from '@oclif/core'
 
-import {RpcCommand} from '../../lib/rpc-command'
+import {RpcCommand, stringArg} from '../../lib/rpc-command'
 
 export default class AccountUnlock extends RpcCommand {
   static args = {
-    address: Args.string({
+    address: stringArg({
       description: 'Address of the account to unlock',
       required: true,
     }),

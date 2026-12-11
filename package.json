@@ -10,6 +10,7 @@
   "dependencies": {
     "@oclif/core": "^5.1.17",
     "@oclif/plugin-help": "^7.0.12",
+    "@oclif/plugin-version": "^3.0.13",
     "@sisou/oclif-plugin-repl": "^0.5.0",
     "ansis": "^4.5.0",
     "minimist": "^1.2.8",
@@ -65,6 +66,7 @@
     },
     "plugins": [
       "@oclif/plugin-help",
+      "@oclif/plugin-version",
       "@sisou/oclif-plugin-repl"
     ],
     "hooks": {
@@ -77,7 +79,10 @@
       "prerun": [
         "./lib/hooks/prerun/update-prompt"
       ]
-    }
+    },
+    "additionalVersionFlags": [
+      "-v"
+    ]
   },
   "repository": "sisou/arpl",
   "scripts": {

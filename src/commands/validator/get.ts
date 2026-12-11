@@ -1,15 +1,15 @@
-import {Args, Flags} from '@oclif/core'
+import {Flags} from '@oclif/core'
 
 // import {formatBalance} from '../../lib/formatting'
 import type {BlockchainState, Validator} from '../../lib/server-types'
 
 // import cli from 'cli-ux'
 // import chalk from 'chalk'
-import {RpcCommand} from '../../lib/rpc-command'
+import {RpcCommand, stringArg} from '../../lib/rpc-command'
 
 export default class ValidatorGet extends RpcCommand {
   static args = {
-    validator_address: Args.string({
+    validator_address: stringArg({
       description: 'Address of validator to show information for',
       required: true,
     }),

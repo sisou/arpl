@@ -1,18 +1,16 @@
-import {Args} from '@oclif/core'
-
-import {RpcCommand} from '../../lib/rpc-command'
+import {RpcCommand, stringArg} from '../../lib/rpc-command'
 
 export default class ValidatorDeactivate extends RpcCommand {
   static args = {
-    wallet: Args.string({
+    wallet: stringArg({
       description: 'Address of unlocked account to send transaction from (fees are taken from this account)',
       required: true,
     }),
-    validator_address: Args.string({
+    validator_address: stringArg({
       description: 'Address of the validator',
       required: true,
     }),
-    signing_secret_key: Args.string({
+    signing_secret_key: stringArg({
       description: 'Secret key used to sign the deactivate transaction',
       required: true,
     }),

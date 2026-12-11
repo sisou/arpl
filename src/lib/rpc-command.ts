@@ -7,8 +7,18 @@ import type {RpcResponse, Staker} from './server-types'
 
 import Rpc from './rpc'
 
+/**
+ * String argument. Unlike oclif's default, it is never read from piped stdin,
+ * so the CLI behaves the same in pipes and loops (`while read ...; do arpl ...; done`).
+ */
+export const stringArg = Args.custom({
+  ignoreStdin: true,
+  parse: async input => input,
+})
+
 /** Argument that takes a NIM amount and parses it into Luna */
 export const nimArg = Args.custom<number>({
+  ignoreStdin: true,
   parse: async input => Number.parseFloat(input) * 1e5,
 })
 
@@ -87,8 +97,14 @@ export abstract class RpcCommand extends Command {
 
   public async init(): Promise<void> {
     await super.init()
-    const {flags} = await this.parse(this.ctor as typeof RpcCommand)
+    const {flags, raw} = await this.parse(this.ctor as typeof RpcCommand)
     this.timeout = flags.timeout
+
+    // oclif's `dependsOn` is also satisfied by a flag's default value, but --fee-wallet requires an explicit --fee
+    const givenFlags = new Set(raw.flatMap(token => token.type === 'flag' ? [token.flag] : []))
+    if (givenFlags.has('fee-wallet') && !givenFlags.has('fee')) {
+      this.error('--fee= must also be provided when using --fee-wallet=')
+    }
   }
 
   protected showMetadataIfRequested(metadata: unknown, flags: {metadata: boolean}, description?: string): void {

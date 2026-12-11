@@ -88,6 +88,12 @@ export class Request {
       },
       method: 'POST',
     })
+    .catch((error: unknown) => {
+      // Make connection errors readable instead of a generic "fetch failed"
+      const {cause} = error as {cause?: {code?: string; errors?: Array<{message: string}>; message?: string}}
+      const reason = cause?.message || cause?.errors?.map(({message}) => message).join(', ') || (error as Error).message
+      throw Object.assign(new Error(`request to ${this.url} failed, reason: ${reason}`), {code: cause?.code})
+    })
     .then(async response => {
       if (!response.ok) {
         if (response.status === 401) { // Unauthorized

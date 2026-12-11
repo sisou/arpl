@@ -1,14 +1,14 @@
-import {Args, Flags} from '@oclif/core'
+import {Flags} from '@oclif/core'
 
-import {RpcCommand} from '../../lib/rpc-command'
+import {RpcCommand, stringArg} from '../../lib/rpc-command'
 
 export default class ValidatorUpdate extends RpcCommand {
   static args = {
-    wallet: Args.string({
+    wallet: stringArg({
       description: 'Address of unlocked account to send transaction from (fees are taken from this account)',
       required: true,
     }),
-    validator_address: Args.string({
+    validator_address: stringArg({
       description: 'Address of unlocked account that owns the validator',
       required: true,
     }),

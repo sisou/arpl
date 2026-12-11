@@ -1,12 +1,12 @@
-import {Args, Flags} from '@oclif/core'
+import {Flags} from '@oclif/core'
 
-import {nimArg, RpcCommand} from '../../lib/rpc-command'
+import {nimArg, RpcCommand, stringArg} from '../../lib/rpc-command'
 
 export default class StakeRemove extends RpcCommand {
   static aliases = ['staker:remove', 'stake:unstake', 'staker:unstake']
 
   static args = {
-    wallet: Args.string({
+    wallet: stringArg({
       description: 'Address of unlocked account that owns the stake',
       required: true,
     }),

@@ -1,12 +1,10 @@
-import {Args} from '@oclif/core'
-
 import {formatBalance} from '../../lib/formatting'
-import {RpcCommand} from '../../lib/rpc-command'
+import {RpcCommand, stringArg} from '../../lib/rpc-command'
 import {type Account, AccountType} from '../../lib/server-types'
 
 export default class AccountGet extends RpcCommand {
   static args = {
-    address: Args.string({
+    address: stringArg({
       description: 'Address of the account to display',
       required: true,
     }),

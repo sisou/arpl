@@ -1,10 +1,10 @@
-import {Args, Flags} from '@oclif/core'
+import {Flags} from '@oclif/core'
 
-import {RpcCommand} from '../../lib/rpc-command'
+import {RpcCommand, stringArg} from '../../lib/rpc-command'
 
 export default class BlockGet extends RpcCommand {
   static args = {
-    number_or_hash: Args.string({
+    number_or_hash: stringArg({
       description: 'Block number or hash of the block to get',
       required: false,
       default: 'latest',

@@ -1,10 +1,10 @@
-import {Args, Flags} from '@oclif/core'
+import {Flags} from '@oclif/core'
 
-import {RpcCommand} from '../../lib/rpc-command'
+import {RpcCommand, stringArg} from '../../lib/rpc-command'
 
 export default class AccountImport extends RpcCommand {
   static args = {
-    privatekey: Args.string({
+    privatekey: stringArg({
       description: 'Private key in HEX or Base64 format',
       required: true,
     }),

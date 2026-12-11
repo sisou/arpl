@@ -1,18 +1,18 @@
-import {Args, Flags} from '@oclif/core'
+import {Flags} from '@oclif/core'
 
-import {RpcCommand} from '../../lib/rpc-command'
+import {RpcCommand, stringArg} from '../../lib/rpc-command'
 
 export default class ValidatorNew extends RpcCommand {
   static args = {
-    wallet: Args.string({
+    wallet: stringArg({
       description: 'Address of unlocked account to send transaction from (deposit and fees are taken from this account)',
       required: true,
     }),
-    signing_secret_key: Args.string({
+    signing_secret_key: stringArg({
       description: 'Secret key used to sign Micro blocks and retire, reactivate & unpark transactions (default: sending address)',
       required: true,
     }),
-    voting_secret_key: Args.string({
+    voting_secret_key: stringArg({
       description: 'BLS secret key used when signing votes (for Macro blocks and view changes)',
       required: true,
     }),

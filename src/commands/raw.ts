@@ -1,13 +1,11 @@
-import {Args} from '@oclif/core'
-
-import {RpcCommand} from '../lib/rpc-command'
+import {RpcCommand, stringArg} from '../lib/rpc-command'
 
 export default class Raw extends RpcCommand {
   static args = {
-    command: Args.string({
+    command: stringArg({
       required: true,
     }),
-    options: Args.string({}),
+    options: stringArg({}),
   }
 
   static description = 'Run a raw Nimiq JSON-RPC command'

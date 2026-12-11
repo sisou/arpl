@@ -1,6 +1,6 @@
-import {Args, Flags} from '@oclif/core'
+import {Flags} from '@oclif/core'
 
-import {RpcCommand} from '../../lib/rpc-command'
+import {RpcCommand, stringArg} from '../../lib/rpc-command'
 import {type Transaction} from '../../lib/server-types'
 import {printTable, tableFlags} from '../../lib/table'
 
@@ -8,7 +8,7 @@ export default class AccountTransactions extends RpcCommand {
   static aliases = ['account:txs']
 
   static args = {
-    address: Args.string({
+    address: stringArg({
       description: 'Address to display transactions for',
       required: true,
     }),

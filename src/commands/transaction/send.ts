@@ -1,16 +1,16 @@
-import {Args, Flags} from '@oclif/core'
+import {Flags} from '@oclif/core'
 
-import {nimArg, RpcCommand} from '../../lib/rpc-command'
+import {nimArg, RpcCommand, stringArg} from '../../lib/rpc-command'
 
 export default class TransactionSend extends RpcCommand {
   static aliases = ['tx:send']
 
   static args = {
-    wallet: Args.string({
+    wallet: stringArg({
       description: 'Address of unlocked account to send transaction from',
       required: true,
     }),
-    recipient: Args.string({
+    recipient: stringArg({
       description: 'Address of recipient',
       required: true,
     }),
