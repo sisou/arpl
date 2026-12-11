@@ -19,7 +19,7 @@ export default class SlotPenalized extends RpcCommand {
     const method = flags.previous ? 'getPreviousPenalizedSlots' : 'getCurrentPenalizedSlots'
     const {data: penalized, metadata} = await this.call<PenalizedSlots>(method)
 
-    this.log(`Block: ${penalized.blockNumber}`)
+    this.log(`As of block: ${penalized.blockNumber}`)
     this.log(`Disabled slots: ${penalized.disabled.length > 0 ? penalized.disabled.join(', ') : 'none'}`)
     this.showMetadataIfRequested(metadata, flags)
   }

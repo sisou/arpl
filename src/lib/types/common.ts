@@ -44,6 +44,7 @@ export type MempoolInfo = {
 }
 
 export type PenalizedSlots = {
+  /** The node's head block when the slots were fetched */
   blockNumber: number;
   /** Slot numbers */
   disabled: number[];
