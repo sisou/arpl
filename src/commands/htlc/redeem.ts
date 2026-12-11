@@ -19,9 +19,16 @@ export default class HtlcRedeem extends HtlcCommand {
       required: true,
     }),
     pre_image: Args.string({
-      description: 'Secret pre-image of the hash root, hex-encoded',
+      description: 'Secret pre-image of the hash root, hex-encoded (32 or 64 bytes)',
       ignoreStdin: true,
-      parse: parseHex,
+      async parse(input) {
+        const preImage = await parseHex(input)
+        if (!/^(?:[\da-f]{64}|[\da-f]{128})$/iv.test(preImage)) {
+          throw new Error('The pre-image must be 32 or 64 bytes, hex-encoded (64 or 128 characters)')
+        }
+
+        return preImage
+      },
       required: true,
     }),
   }
