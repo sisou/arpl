@@ -1,5 +1,6 @@
+import type {ExecutedTransaction, RpcResponse, Transaction} from '../../lib/server-types'
+
 import {RpcCommand, stringArg} from '../../lib/rpc-command'
-import {type Transaction} from '../../lib/server-types'
 
 export default class TransactionGet extends RpcCommand {
   static aliases = ['tx:get']
@@ -16,9 +17,9 @@ export default class TransactionGet extends RpcCommand {
   async run() {
     const {args, flags} = await this.parse(TransactionGet)
 
-    let response
+    let response: RpcResponse<ExecutedTransaction | Transaction>
     try {
-      response = await this.call<Transaction>('getTransactionByHash', [args.hash])
+      response = await this.call<ExecutedTransaction>('getTransactionByHash', [args.hash])
     } catch (error) {
       // Not (yet) included in a block: look for it in the mempool
       response = await this.call<Transaction>('getTransactionFromMempool', [args.hash]).catch(() => {

@@ -112,19 +112,37 @@ export type StakingAccount = {
 export type Account = BasicAccount | HtlcAccount | StakingAccount | VestingAccount
 
 export type Transaction = {
-  blockNumber: number;
-  confirmations: number;
-  data: string;
-  executionResult: boolean;
+  /** Only set for transactions included in a block */
+  blockNumber?: number;
+  /** Only set for transactions included in a block, if the node knows its head */
+  confirmations?: number;
   fee: Coin;
   flags: number;
   from: Address;
+  fromType: number;
   hash: string;
+  networkId: number;
   proof: string;
-  timestamp: number;
+  /** Hex-encoded, the message of basic transactions */
+  recipientData: string;
+  relatedAddresses: Address[];
+  /** Hex-encoded */
+  senderData: string;
+  size: number;
+  /** Only set for transactions included in a block */
+  timestamp?: number;
   to: Address;
+  toType: number;
   validityStartHeight: number;
   value: Coin;
+}
+
+/** A transaction included in a block */
+export type ExecutedTransaction = Transaction & {
+  blockNumber: number;
+  /** Whether the transaction succeeded: failed transactions only pay the fee */
+  executionResult: boolean;
+  timestamp: number;
 }
 
 export enum BlockType {
@@ -163,7 +181,7 @@ export type MicroBlock = {
   size: number;
   stateHash: string;
   timestamp: number;
-  transactions?: Transaction[];
+  transactions?: ExecutedTransaction[];
   type: BlockType.MICRO;
   version: number;
 }
@@ -200,7 +218,7 @@ export type MacroBlock = {
   }>;
   stateHash: string;
   timestamp: number;
-  transactions?: Transaction[];
+  transactions?: ExecutedTransaction[];
   type: BlockType.MACRO;
   version: number;
 }

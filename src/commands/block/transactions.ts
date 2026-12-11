@@ -1,7 +1,7 @@
 import {Args, Flags} from '@oclif/core'
 
 import {RpcCommand} from '../../lib/rpc-command'
-import {type Transaction} from '../../lib/server-types'
+import {type ExecutedTransaction} from '../../lib/server-types'
 import {printTable, tableFlags} from '../../lib/table'
 
 export default class BlockTransactions extends RpcCommand {
@@ -29,7 +29,7 @@ export default class BlockTransactions extends RpcCommand {
     const {args, flags} = await this.parse(BlockTransactions)
 
     const method = flags.batch ? 'getTransactionsByBatchNumber' : 'getTransactionsByBlockNumber'
-    const {data: transactions, metadata} = await this.call<Transaction[]>(method, [args.number])
+    const {data: transactions, metadata} = await this.call<ExecutedTransaction[]>(method, [args.number])
 
     printTable(line => {
       this.log(line)

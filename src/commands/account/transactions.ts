@@ -1,7 +1,7 @@
 import {Flags} from '@oclif/core'
 
 import {RpcCommand, stringArg} from '../../lib/rpc-command'
-import {type Transaction} from '../../lib/server-types'
+import {type ExecutedTransaction} from '../../lib/server-types'
 import {printTable, tableFlags} from '../../lib/table'
 
 export default class AccountTransactions extends RpcCommand {
@@ -34,7 +34,7 @@ export default class AccountTransactions extends RpcCommand {
   async run() {
     const {args, flags} = await this.parse(AccountTransactions)
 
-    const {data: transactions, metadata} = await this.call<Transaction[]>(
+    const {data: transactions, metadata} = await this.call<ExecutedTransaction[]>(
       'getTransactionsByAddress',
       [
         args.address,
@@ -79,6 +79,7 @@ export default class AccountTransactions extends RpcCommand {
       },
       data: {
         extended: true,
+        get: tx => tx.recipientData,
         // TODO: Try to decode data into UTF8 message
       },
     }, {...flags})
