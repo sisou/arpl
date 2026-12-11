@@ -16,6 +16,26 @@ export type ConsensusSyncStatus = {
   syncedValidityWindow: boolean;
 }
 
+export type RewardInherent = {
+  blockNumber: number;
+  blockTime: number;
+  hash: string;
+  target: Address;
+  type: 'reward';
+  validatorAddress: Address;
+  value: Coin;
+}
+
+export type PunishmentInherent = {
+  blockNumber: number;
+  blockTime: number;
+  offenseEventBlock: number;
+  type: 'jail' | 'penalize';
+  validatorAddress: Address;
+}
+
+export type Inherent = PunishmentInherent | RewardInherent
+
 /** Number of transactions per fee range, keyed by the range's lower bound in Luna/byte (e.g. `_10`) */
 export type MempoolInfo = {
   [bucket: `_${number}`]: number | undefined;
