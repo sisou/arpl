@@ -16,15 +16,30 @@ export const stringArg = Args.custom({
   parse: async input => input,
 })
 
+/**
+ * Parses a NIM amount (up to 5 decimals) into Luna. Parsed from the decimal digits instead of multiplying a float,
+ * which would give fractional Luna (1.1 * 1e5 = 110000.00000000001) that the node rejects.
+ */
+export async function parseNim(input: string): Promise<number> {
+  const match = /^(\d*)(?:\.(\d{0,5}))?$/v.exec(input.trim())
+  if (!match || (!match[1] && !match[2])) {
+    throw new Error(`Not a NIM amount (a number with at most 5 decimals): ${input}`)
+  }
+
+  const luna = (Number(match[1] || '0') * 1e5) + Number((match[2] ?? '').padEnd(5, '0'))
+  if (!Number.isSafeInteger(luna)) throw new Error(`NIM amount too large: ${input}`)
+  return luna
+}
+
 /** Argument that takes a NIM amount and parses it into Luna */
 export const nimArg = Args.custom<number>({
   ignoreStdin: true,
-  parse: async input => Number.parseFloat(input) * 1e5,
+  parse: parseNim,
 })
 
 /** Flag that takes a NIM amount and parses it into Luna */
 export const nimFlag = Flags.custom<number>({
-  parse: async input => Number.parseFloat(input) * 1e5,
+  parse: parseNim,
 })
 
 /** The node rejects hex strings with a 0x prefix, which users might copy from elsewhere */
