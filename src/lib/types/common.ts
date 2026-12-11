@@ -92,11 +92,19 @@ export type VestingAccount = {
   vestingTotalAmount: Coin;
 }
 
+export type HashAlgorithm = 'blake2b' | 'sha256' | 'sha512'
+
+export type HashRoot = {
+  algorithm: HashAlgorithm;
+  /** Hex-encoded */
+  hash: string;
+}
+
 export type HtlcAccount = {
   address: Address;
   balance: Coin;
   hashCount: number;
-  hashRoot: Record<string, unknown>;
+  hashRoot: HashRoot;
   recipient: Address;
   sender: Address;
   timeout: number;

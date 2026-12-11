@@ -51,6 +51,9 @@
       "block": {
         "description": "Fetch blocks and follow the chain live"
       },
+      "htlc": {
+        "description": "Create and redeem hashed time-locked contracts (HTLCs)"
+      },
       "mempool": {
         "description": "Inspect the node's mempool"
       },
