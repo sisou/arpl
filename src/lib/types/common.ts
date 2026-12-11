@@ -8,6 +8,14 @@ export type RpcResponse<R> = {
   metadata?: null | Record<string, unknown>;
 }
 
+export type ConsensusSyncStatus = {
+  currentBlock: number;
+  isEstablished: boolean;
+  remainingBlocks: number;
+  stateSyncProgress: number;
+  syncedValidityWindow: boolean;
+}
+
 export type PolicyConstants = {
   batchesPerEpoch: number;
   blockSeparationTime: number;
