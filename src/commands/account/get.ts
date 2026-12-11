@@ -1,11 +1,10 @@
 import {Args} from '@oclif/core'
-import {RpcCommand} from '../../lib/rpc-command'
+
 import {formatBalance} from '../../lib/formatting'
-import {Account} from '../../lib/server-types'
+import {RpcCommand} from '../../lib/rpc-command'
+import {type Account, AccountType} from '../../lib/server-types'
 
 export default class AccountGet extends RpcCommand {
-  static description = 'Show account information'
-
   static args = {
     address: Args.string({
       description: 'Address of the account to display',
@@ -13,8 +12,9 @@ export default class AccountGet extends RpcCommand {
     }),
   }
 
-  static flags = {
-  }
+  static description = 'Show account information'
+
+  static flags = {}
 
   async run() {
     const {args, flags} = await this.parse(AccountGet)
@@ -23,9 +23,10 @@ export default class AccountGet extends RpcCommand {
 
     this.log(`Type: ${account.type}`)
     this.log(`Balance: ${formatBalance(account.balance)}`)
-    if (account.type !== 'basic') {
-      console.dir(account, {depth: Infinity, maxArrayLength: Infinity}) // eslint-disable-line no-console
+    if (account.type !== AccountType.BASIC) {
+      console.dir(account, {depth: Infinity, maxArrayLength: Infinity})
     }
+
     this.showMetadataIfRequested(metadata, flags)
   }
 }

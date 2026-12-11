@@ -61,12 +61,13 @@ type Row = Record<string, unknown>
 
 function cellToString(value: unknown): string {
   if (value === undefined || value === null) return ''
-  if (typeof value === 'object') return JSON.stringify(value)
-  return String(value)
+  if (typeof value === 'string') return value
+  if (typeof value === 'number' || typeof value === 'boolean' || typeof value === 'bigint') return value.toString()
+  return JSON.stringify(value) ?? ''
 }
 
 function csvEscape(value: string): string {
-  return /[",\r\n]/.test(value) ? `"${value.replaceAll('"', '""')}"` : value
+  return /[",\r\n]/v.test(value) ? `"${value.replaceAll('"', '""')}"` : value
 }
 
 function compare(a: unknown, b: unknown): number {
@@ -81,7 +82,7 @@ export function printTable<T>(
   flags: TableFlags,
 ): void {
   const keys = Object.keys(columns)
-  const header = (key: string) => columns[key].header ?? key.charAt(0).toUpperCase() + key.slice(1)
+  const header = (key: string) => columns[key].header ?? (key.charAt(0).toUpperCase() + key.slice(1))
   const findKey = (name: string) => {
     const lowerName = name.trim().toLowerCase()
     return keys.find(key => key.toLowerCase() === lowerName || header(key).toLowerCase() === lowerName)

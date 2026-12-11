@@ -1,9 +1,8 @@
 import {Args, Flags} from '@oclif/core'
+
 import {RpcCommand} from '../../lib/rpc-command'
 
 export default class AccountImport extends RpcCommand {
-  static description = 'Import an account by its private key'
-
   static args = {
     privatekey: Args.string({
       description: 'Private key in HEX or Base64 format',
@@ -11,10 +10,12 @@ export default class AccountImport extends RpcCommand {
     }),
   }
 
+  static description = 'Import an account by its private key'
+
   static flags = {
     password: Flags.string({
-      description: 'Password to encrypt the key',
       default: '',
+      description: 'Password to encrypt the key',
     }),
     unlock: Flags.boolean({
       description: 'Unlock the account after import',
@@ -24,7 +25,7 @@ export default class AccountImport extends RpcCommand {
   async run() {
     const {args, flags} = await this.parse(AccountImport)
 
-    const {data: address, metadata: importMetadata} = await this.call('importRawKey',
+    const {data: address, metadata: importMetadata} = await this.call<string>('importRawKey',
       [args.privatekey, flags.password || null],
     )
 

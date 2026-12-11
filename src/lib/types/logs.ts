@@ -1,131 +1,131 @@
-import {Address, Coin} from './common'
+import {type Address, type Coin} from './common'
 
 export type PayoutInherentLog = {
-    type: 'payout-reward';
-    to: Address;
-    value: Coin;
+  to: Address;
+  type: 'payout-reward';
+  value: Coin;
 }
 
 export type ParkInherentLog = {
-    type: 'park';
-    validatorAddress: Address;
-    eventBlock: number;
+  eventBlock: number;
+  type: 'park';
+  validatorAddress: Address;
 }
 
 export type SlashInherentLog = {
-    type: 'slash';
-    validatorAddress: Address;
-    eventBlock: number;
-    slot: number;
-    newlyDisabled: boolean;
+  eventBlock: number;
+  newlyDisabled: boolean;
+  slot: number;
+  type: 'slash';
+  validatorAddress: Address;
 }
 
 export type RevertContractInherentLog = {
-    type: 'revert-contract';
-    contractAddress: Address;
+  contractAddress: Address;
+  type: 'revert-contract';
 }
 
-export type InherentLog = PayoutInherentLog | ParkInherentLog | SlashInherentLog | RevertContractInherentLog
+export type InherentLog = ParkInherentLog | PayoutInherentLog | RevertContractInherentLog | SlashInherentLog
 
 export type PayFeeLog = {
-    type: 'pay-fee';
-    from: string;
-    fee: number;
+  fee: number;
+  from: string;
+  type: 'pay-fee';
 }
 
 export type TransferLog = {
-    type: 'transfer';
-    from: Address;
-    to: Address;
-    amount: Coin;
+  amount: Coin;
+  from: Address;
+  to: Address;
+  type: 'transfer';
 }
 
 export type CreateValidatorLog = {
-    type: 'create-validator';
-    validatorAddress: Address;
-    rewardAddress: Address;
+  rewardAddress: Address;
+  type: 'create-validator';
+  validatorAddress: Address;
 }
 
 export type UpdateValidatorLog = {
-    type: 'update-validator';
-    validatorAddress: Address;
-    oldRewardAddress: Address;
-    newRewardAddress: Address | null;
+  newRewardAddress: Address | null;
+  oldRewardAddress: Address;
+  type: 'update-validator';
+  validatorAddress: Address;
 }
 
 export type DeactivateValidatorLog = {
-    type: 'deactivate-validator';
-    validatorAddress: Address;
+  type: 'deactivate-validator';
+  validatorAddress: Address;
 }
 
 export type ReactivateValidatorLog = {
-    type: 'reactivate-validator';
-    validatorAddress: Address;
+  type: 'reactivate-validator';
+  validatorAddress: Address;
 }
 
 export type UnparkValidatorLog = {
-    type: 'unpark-validator';
-    validatorAddress: Address;
+  type: 'unpark-validator';
+  validatorAddress: Address;
 }
 
 export type RetireValidatorLog = {
-    type: 'retire-validator';
-    validatorAddress: Address;
+  type: 'retire-validator';
+  validatorAddress: Address;
 }
 
 export type DeleteValidatorLog = {
-    type: 'delete-validator';
-    validatorAddress: Address;
-    rewardAddress: Address;
+  rewardAddress: Address;
+  type: 'delete-validator';
+  validatorAddress: Address;
 }
 
 export type CreateStakerLog = {
-    type: 'create-staker';
-    stakerAddress: Address;
-    validatorAddress: Address | null;
-    value: Coin;
+  stakerAddress: Address;
+  type: 'create-staker';
+  validatorAddress: Address | null;
+  value: Coin;
 }
 
 export type StakeLog = {
-    type: 'stake';
-    stakerAddress: Address;
-    validatorAddress: Address | null;
-    value: Coin;
+  stakerAddress: Address;
+  type: 'stake';
+  validatorAddress: Address | null;
+  value: Coin;
 }
 
 export type UpdateStakerLog = {
-    type: 'update-staker';
-    stakerAddress: Address;
-    oldValidatorAddress: Address | null;
-    newValidatorAddress: Address | null;
+  newValidatorAddress: Address | null;
+  oldValidatorAddress: Address | null;
+  stakerAddress: Address;
+  type: 'update-staker';
 }
 
 export type UnstakeLog = {
-    type: 'unstake';
-    stakerAddress: Address;
-    validatorAddress: Address | null;
-    value: Coin;
+  stakerAddress: Address;
+  type: 'unstake';
+  validatorAddress: Address | null;
+  value: Coin;
 }
 
-export type Log = PayFeeLog | TransferLog | CreateValidatorLog | UpdateValidatorLog | DeactivateValidatorLog | RetireValidatorLog | ReactivateValidatorLog | UnparkValidatorLog | DeleteValidatorLog | CreateStakerLog | StakeLog | UpdateStakerLog | UnstakeLog
+export type Log = CreateStakerLog | CreateValidatorLog | DeactivateValidatorLog | DeleteValidatorLog | PayFeeLog | ReactivateValidatorLog | RetireValidatorLog | StakeLog | TransferLog | UnparkValidatorLog | UnstakeLog | UpdateStakerLog | UpdateValidatorLog
 
 export type TransactionLog = {
-    hash: string;
-    logs: Log[];
+  hash: string;
+  logs: Log[];
 }
 
 type BlockLog = {
-    inherents: InherentLog[];
-    blockHash: string;
-    blockNumber: number;
-    transactions: TransactionLog[];
+  blockHash: string;
+  blockNumber: number;
+  inherents: InherentLog[];
+  transactions: TransactionLog[];
 }
 
 export type AppliedBlockLog = BlockLog & {
-    type: 'applied-block';
-    timestamp: number;
+  timestamp: number;
+  type: 'applied-block';
 }
 
 export type RevertedBlockLog = BlockLog & {
-    type: 'reverted-block';
+  type: 'reverted-block';
 }

@@ -1,11 +1,10 @@
 import {Args, Flags} from '@oclif/core'
+
 import {RpcCommand} from '../../lib/rpc-command'
+import {type Transaction} from '../../lib/server-types'
 import {printTable, tableFlags} from '../../lib/table'
-import {Transaction} from '../../lib/server-types'
 
 export default class AccountTransactions extends RpcCommand {
-  static description = 'List transactions for an address (newest first)'
-
   static aliases = ['account:txs']
 
   static args = {
@@ -15,10 +14,12 @@ export default class AccountTransactions extends RpcCommand {
     }),
   }
 
+  static description = 'List transactions for an address (newest first)'
+
   static flags = {
     max: Flags.integer({
       description: 'Max number of transactions to return',
-      parse: async input => {
+      async parse(input) {
         const max = parseInt(input, 10)
         if (max < 1 || max > (2 ** 16) - 1) throw new Error('--max must be between 1 and 65535 (u16)')
         return max
@@ -42,14 +43,16 @@ export default class AccountTransactions extends RpcCommand {
       ],
     )
 
-    printTable(line => this.log(line), transactions, {
+    printTable(line => {
+      this.log(line)
+    }, transactions, {
       blockNumber: {
         header: 'Block',
         extended: true,
       },
       timestamp: {
         header: 'Date',
-        get: tx => {
+        get(tx) {
           const date = new Date(tx.timestamp)
           if (flags.output) return date.toJSON()
           return date.toLocaleString()
@@ -62,7 +65,7 @@ export default class AccountTransactions extends RpcCommand {
       from: {},
       to: {},
       value: {
-        get: tx => {
+        get(tx) {
           const nim = tx.value / 1e5 * (tx.from === args.address ? -1 : 1)
           if (flags.output) return nim
           return `${nim} NIM`

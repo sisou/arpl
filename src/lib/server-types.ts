@@ -1,2 +1,2 @@
 export * from './types/common'
-export * from './types/logs'
+export type * from './types/logs'

@@ -1,10 +1,9 @@
 import {Args, Flags} from '@oclif/core'
+
 import {nimArg, RpcCommand} from '../../lib/rpc-command'
-import {Staker} from '../../lib/server-types'
+import {type Staker} from '../../lib/server-types'
 
 export default class StakeDeactivate extends RpcCommand {
-  static description = 'Deactivate stake, for moving to another validator or retiring'
-
   static aliases = ['staker:deactivate']
 
   static args = {
@@ -17,6 +16,8 @@ export default class StakeDeactivate extends RpcCommand {
       required: false,
     }),
   }
+
+  static description = 'Deactivate stake, for moving to another validator or retiring'
 
   static flags = {
     all: Flags.boolean({
@@ -37,17 +38,17 @@ export default class StakeDeactivate extends RpcCommand {
       staker = await this.canPayFeeFromStake(args.wallet, flags)
     }
 
-    let new_active_balance = Infinity
+    let new_active_balance: number
     if (flags.all) {
       new_active_balance = 0
     } else {
       if (args.amount === undefined) this.error('Pass an amount to deactivate, or --all to deactivate all active stake')
-      staker = staker || (await this.$rpc.call('getStakerByAddress', [args.wallet])).data as Staker
+      staker ||= (await this.$rpc.call('getStakerByAddress', [args.wallet])).data as Staker
       new_active_balance = staker.balance - args.amount
     }
 
     const method = `${flags.dry ? 'create' : 'send'}SetActiveStakeTransaction`
-    const {data: hash, metadata} = await this.call(method, [
+    const {data: hash, metadata} = await this.call<string>(method, [
       pay_fee_from_stake ? null : flags['fee-wallet'],
       args.wallet,
       new_active_balance,

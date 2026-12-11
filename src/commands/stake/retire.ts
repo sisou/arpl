@@ -1,10 +1,9 @@
 import {Args, Flags} from '@oclif/core'
+
 import {nimArg, RpcCommand} from '../../lib/rpc-command'
-import {Staker} from '../../lib/server-types'
+import {type Staker} from '../../lib/server-types'
 
 export default class StakeRetire extends RpcCommand {
-  static description = 'Retire stake, for removing/unstaking'
-
   static aliases = ['staker:retire']
 
   static args = {
@@ -17,6 +16,8 @@ export default class StakeRetire extends RpcCommand {
       required: false,
     }),
   }
+
+  static description = 'Retire stake, for removing/unstaking'
 
   static flags = {
     all: Flags.boolean({
@@ -40,12 +41,12 @@ export default class StakeRetire extends RpcCommand {
     let retire_amount = args.amount || 0
 
     if (flags.all) {
-      staker = staker || (await this.$rpc.call('getStakerByAddress', [args.wallet])).data as Staker
+      staker ||= (await this.$rpc.call('getStakerByAddress', [args.wallet])).data as Staker
       retire_amount = staker.inactiveBalance
     }
 
     const method = `${flags.dry ? 'create' : 'send'}RetireStakeTransaction`
-    const {data: hash, metadata} = await this.call(method, [
+    const {data: hash, metadata} = await this.call<string>(method, [
       pay_fee_from_stake ? null : flags['fee-wallet'],
       args.wallet,
       retire_amount,

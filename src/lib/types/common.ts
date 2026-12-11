@@ -4,179 +4,179 @@ export type Coin = number
 export const STAKING_CONTRACT_ADDRESS = 'NQ38 STAK 1NG0 0000 0000 C0NT RACT 0000 0000'
 
 export type RpcResponse<R> = {
-    data: R;
-    metadata?: Record<string, unknown> | null;
+  data: R;
+  metadata?: null | Record<string, unknown>;
 }
 
 export type PolicyConstants = {
-    stakingContractAddress: string;
-    coinbaseAddress: string;
-    transactionValidityWindow: number;
-    maxSizeMicroBody: number;
-    version: number;
-    slots: number;
-    blocksPerBatch: number;
-    batchesPerEpoch: number;
-    blocksPerEpoch: number;
-    validatorDeposit: number;
-    totalSupply: number;
+  batchesPerEpoch: number;
+  blocksPerBatch: number;
+  blocksPerEpoch: number;
+  coinbaseAddress: string;
+  maxSizeMicroBody: number;
+  slots: number;
+  stakingContractAddress: string;
+  totalSupply: number;
+  transactionValidityWindow: number;
+  validatorDeposit: number;
+  version: number;
 }
 
 export enum AccountType {
-    BASIC = 'basic',
-    VESTING = 'vesting',
-    HTLC = 'htlc',
+  BASIC = 'basic',
+  HTLC = 'htlc',
+  VESTING = 'vesting',
 }
 
 export type BasicAccount = {
-    type: AccountType.BASIC;
-    address: Address;
-    balance: Coin;
+  address: Address;
+  balance: Coin;
+  type: AccountType.BASIC;
 }
 
 export type VestingAccount = {
-    type: AccountType.VESTING;
-    address: Address;
-    balance: Coin;
-    owner: Address;
-    vestingStart: number;
-    vestingStepBlocks: number;
-    vestingStepAmount: Coin;
-    vestingTotalAmount: Coin;
+  address: Address;
+  balance: Coin;
+  owner: Address;
+  type: AccountType.VESTING;
+  vestingStart: number;
+  vestingStepAmount: Coin;
+  vestingStepBlocks: number;
+  vestingTotalAmount: Coin;
 }
 
 export type HtlcAccount = {
-    type: AccountType.HTLC;
-    address: Address;
-    balance: Coin;
-    sender: Address;
-    recipient: Address;
-    hashRoot: string;
-    hashCount: number;
-    timeout: number;
-    totalAmount: Coin;
+  address: Address;
+  balance: Coin;
+  hashCount: number;
+  hashRoot: string;
+  recipient: Address;
+  sender: Address;
+  timeout: number;
+  totalAmount: Coin;
+  type: AccountType.HTLC;
 }
 
-export type Account = BasicAccount | VestingAccount | HtlcAccount
+export type Account = BasicAccount | HtlcAccount | VestingAccount
 
 export type Transaction = {
-    hash: string;
-    blockNumber: number;
-    timestamp: number;
-    confirmations: number;
-    from: Address;
-    to: Address;
-    value: Coin;
-    fee: Coin;
-    data: string;
-    flags: number;
-    validityStartHeight: number;
-    proof: string;
-    executionResult: boolean;
+  blockNumber: number;
+  confirmations: number;
+  data: string;
+  executionResult: boolean;
+  fee: Coin;
+  flags: number;
+  from: Address;
+  hash: string;
+  proof: string;
+  timestamp: number;
+  to: Address;
+  validityStartHeight: number;
+  value: Coin;
 }
 
 export enum BlockType {
-    MICRO = 'micro',
-    MACRO = 'macro',
+  MACRO = 'macro',
+  MICRO = 'micro',
 }
 
 export type MicroBlock = {
-    type: BlockType.MICRO;
-    hash: string;
-    size: number;
-    batch: number;
-    epoch: number;
-    version: number;
-    number: number;
-    timestamp: number;
-    parentHash: string;
-    seed: {
-        signature: number[];
+  batch: number;
+  bodyHash: string;
+  epoch: number;
+  extraData: string;
+  forkProofs?: unknown[];
+  hash: string;
+  historyHash: string;
+  justification?: {
+    micro: string;
+  } | {
+    skip: {
+      sig: {
+        signature: string;
+        signers: number[];
+      };
     };
-    extraData: string;
-    stateHash: string;
-    bodyHash: string;
-    historyHash: string;
-    transactions?: Transaction[];
-    producer: {
-        slotNumber: number;
-        validator: Address;
-        publicKey: string;
-    };
-    forkProofs?: any[];
-    justification?: {
-        micro: string;
-    } | {
-        skip: {
-            sig: {
-                signature: string;
-                signers: number[];
-            };
-        };
-    };
+  };
+  number: number;
+  parentHash: string;
+  producer: {
+    publicKey: string;
+    slotNumber: number;
+    validator: Address;
+  };
+  seed: {
+    signature: number[];
+  };
+  size: number;
+  stateHash: string;
+  timestamp: number;
+  transactions?: Transaction[];
+  type: BlockType.MICRO;
+  version: number;
 }
 
 export type MacroBlock = {
-    type: BlockType.MACRO;
-    hash: string;
-    size: number;
-    batch: number;
-    epoch: number;
-    version: number;
-    number: number;
-    timestamp: number;
-    parentHash: string;
-    seed: {
-        signature: number[];
+  batch: number;
+  bodyHash: string;
+  disabledSet?: unknown[];
+  epoch: number;
+  extraData: string;
+  hash: string;
+  historyHash: string;
+  isElectionBlock: boolean;
+  justification?: {
+    round: number;
+    sig: {
+      signature: string;
+      signers: number[];
     };
-    extraData: string;
-    stateHash: string;
-    bodyHash: string;
-    historyHash: string;
-    transactions?: Transaction[];
-    isElectionBlock: boolean;
-    parentElectionHash: string;
-    lostRewardSet?: any[];
-    disabledSet?: any[];
-    slots?: {
-        firstSlotNumber: number;
-        numSlots: number;
-        publicKey: string;
-        validator: Address;
-    }[];
-    justification?: {
-        round: number;
-        sig: {
-            signature: string;
-            signers: number[];
-        };
-    };
+  };
+  lostRewardSet?: unknown[];
+  number: number;
+  parentElectionHash: string;
+  parentHash: string;
+  seed: {
+    signature: number[];
+  };
+  size: number;
+  slots?: Array<{
+    firstSlotNumber: number;
+    numSlots: number;
+    publicKey: string;
+    validator: Address;
+  }>;
+  stateHash: string;
+  timestamp: number;
+  transactions?: Transaction[];
+  type: BlockType.MACRO;
+  version: number;
 }
 
-export type Block = MicroBlock | MacroBlock
+export type Block = MacroBlock | MicroBlock
 
 export type Staker = {
-    address: Address;
-    balance: Coin;
-    delegation?: Address;
-    inactiveBalance: Coin;
-    inactiveFrom: number | null;
-    retiredBalance: Coin;
+  address: Address;
+  balance: Coin;
+  delegation?: Address;
+  inactiveBalance: Coin;
+  inactiveFrom: null | number;
+  retiredBalance: Coin;
 }
 
 export type Validator = {
-    address: Address;
-    signingKey: string;
-    votingKey: string;
-    rewardAddress: Address;
-    signalData?: string;
-    balance: Coin;
-    numStakers: number;
-    inactivityFlag?: number;
-    stakers?: Staker[];
+  address: Address;
+  balance: Coin;
+  inactivityFlag?: number;
+  numStakers: number;
+  rewardAddress: Address;
+  signalData?: string;
+  signingKey: string;
+  stakers?: Staker[];
+  votingKey: string;
 }
 
 export type BlockchainState<T> = T & {
-    blockNumber: number;
-    blockHash: string;
+  blockHash: string;
+  blockNumber: number;
 }

@@ -1,16 +1,16 @@
 import {Args} from '@oclif/core'
+
 import {RpcCommand} from '../lib/rpc-command'
 
 export default class Raw extends RpcCommand {
-  static description = 'Run a raw Nimiq JSON-RPC command'
-
   static args = {
     command: Args.string({
       required: true,
     }),
-    options: Args.string({
-    }),
+    options: Args.string({}),
   }
+
+  static description = 'Run a raw Nimiq JSON-RPC command'
 
   // Disable argument validation
   static strict = false
@@ -28,12 +28,12 @@ export default class Raw extends RpcCommand {
       let parseNumber = true
 
       // Do not parse validity start height
-      if ((id.startsWith('create') || id.startsWith('send')) &&
-        id.endsWith('Transaction') &&
-        index === argv.length - 1
+      if ((id.startsWith('create') || id.startsWith('send'))
+        && id.endsWith('Transaction')
+        && index === argv.length - 1
       ) parseNumber = false
 
-      if (parseNumber && parseFloat(arg).toString() === arg) return parseFloat(arg)
+      if (parseNumber && Number.parseFloat(arg).toString() === arg) return Number.parseFloat(arg)
 
       if (arg === 'true') return true
       if (arg === 'false') return false
@@ -42,10 +42,10 @@ export default class Raw extends RpcCommand {
 
       if (arg.startsWith('{') && arg.endsWith('}')) {
         try {
-          return JSON.parse(arg)
+          return JSON.parse(arg) as unknown
         } catch (error) {
           // Ignore
-          console.warn(`Could not parse argument ${arg} as JSON: ${(error as Error).message}`) // eslint-disable-line no-console
+          console.warn(`Could not parse argument ${arg} as JSON: ${(error as Error).message}`)
         }
       }
 
@@ -54,7 +54,7 @@ export default class Raw extends RpcCommand {
 
     const {data, metadata} = await this.call<unknown>(id, params)
 
-    console.dir(data, {depth: Infinity, maxArrayLength: Infinity}) // eslint-disable-line no-console
+    console.dir(data, {depth: Infinity, maxArrayLength: Infinity})
     this.showMetadataIfRequested(metadata, flags)
   }
 }

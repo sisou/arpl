@@ -1,9 +1,8 @@
 import {Args, Flags} from '@oclif/core'
+
 import {nimArg, RpcCommand} from '../../lib/rpc-command'
 
 export default class TransactionSend extends RpcCommand {
-  static description = 'Send a transaction'
-
   static aliases = ['tx:send']
 
   static args = {
@@ -21,6 +20,8 @@ export default class TransactionSend extends RpcCommand {
     }),
   }
 
+  static description = 'Send a transaction'
+
   static flags = {
     data: Flags.string({
       description: 'HEX-encoded data',
@@ -32,7 +33,7 @@ export default class TransactionSend extends RpcCommand {
     const {args, flags} = await this.parse(TransactionSend)
 
     const method = `${flags.dry ? 'create' : 'send'}BasicTransaction${flags.data ? 'WithData' : ''}`
-    const {data: hash, metadata} = await this.call(method, [
+    const {data: hash, metadata} = await this.call<string>(method, [
       args.wallet,
       args.recipient,
       ...(flags.data ? [flags.data] : []),

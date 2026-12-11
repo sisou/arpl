@@ -1,12 +1,12 @@
 import {Args, Flags} from '@oclif/core'
-// import chalk from 'chalk'
-import {RpcCommand} from '../../lib/rpc-command'
+
 // import {formatBalance} from '../../lib/formatting'
 import type {BlockchainState, Staker} from '../../lib/server-types'
 
-export default class StakeGet extends RpcCommand {
-  static description = 'Show information for a staker'
+// import chalk from 'chalk'
+import {RpcCommand} from '../../lib/rpc-command'
 
+export default class StakeGet extends RpcCommand {
   static aliases = ['staker:get']
 
   static args = {
@@ -15,6 +15,8 @@ export default class StakeGet extends RpcCommand {
       required: true,
     }),
   }
+
+  static description = 'Show information for a staker'
 
   static flags = {
     plain: Flags.boolean({
@@ -30,7 +32,7 @@ export default class StakeGet extends RpcCommand {
     )
 
     // if (flags.plain) {
-    console.dir(staker, {depth: Infinity, maxArrayLength: Infinity}) // eslint-disable-line no-console
+    console.dir(staker, {depth: Infinity, maxArrayLength: Infinity})
     //   return
     // }
     this.showMetadataIfRequested(metadata, flags)

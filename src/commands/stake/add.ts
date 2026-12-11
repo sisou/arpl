@@ -1,9 +1,8 @@
 import {Args, Flags} from '@oclif/core'
+
 import {nimArg, RpcCommand} from '../../lib/rpc-command'
 
 export default class StakeAdd extends RpcCommand {
-  static description = 'Add stake to a staker'
-
   static aliases = ['staker:stake']
 
   static args = {
@@ -17,6 +16,8 @@ export default class StakeAdd extends RpcCommand {
     }),
   }
 
+  static description = 'Add stake to a staker'
+
   static flags = {
     address: Flags.string({
       description: 'Staker address to add stake to (default: sender address)',
@@ -28,7 +29,7 @@ export default class StakeAdd extends RpcCommand {
     const {args, flags} = await this.parse(StakeAdd)
 
     const method = `${flags.dry ? 'create' : 'send'}StakeTransaction`
-    const {data: hash, metadata} = await this.call(method, [
+    const {data: hash, metadata} = await this.call<string>(method, [
       args.wallet,
       flags.address || args.wallet,
       args.value,

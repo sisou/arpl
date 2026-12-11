@@ -1,9 +1,8 @@
 import {Args, Flags} from '@oclif/core'
+
 import {RpcCommand} from '../../lib/rpc-command'
 
 export default class ValidatorNew extends RpcCommand {
-  static description = 'Register a new validator (requires 10k NIM deposit)'
-
   static args = {
     wallet: Args.string({
       description: 'Address of unlocked account to send transaction from (deposit and fees are taken from this account)',
@@ -19,16 +18,18 @@ export default class ValidatorNew extends RpcCommand {
     }),
   }
 
+  static description = 'Register a new validator (requires 10k NIM deposit)'
+
   static flags = {
-    'validator-address': Flags.string({
-      description: 'Address of unlocked account that will own the validator (default: sending address)',
-    }),
     'reward-address': Flags.string({
       description: 'Reward address for the validator (default: sending address)',
     }),
     'signal-data': Flags.string({
-      description: '32-byte signal data (default: none)',
       default: '',
+      description: '32-byte signal data (default: none)',
+    }),
+    'validator-address': Flags.string({
+      description: 'Address of unlocked account that will own the validator (default: sending address)',
     }),
     ...RpcCommand.txFlags,
   }
@@ -37,7 +38,7 @@ export default class ValidatorNew extends RpcCommand {
     const {args, flags} = await this.parse(ValidatorNew)
 
     const method = `${flags.dry ? 'create' : 'send'}NewValidatorTransaction`
-    const {data: hash, metadata} = await this.call(method, [
+    const {data: hash, metadata} = await this.call<string>(method, [
       args.wallet,
       flags['validator-address'] || args.wallet,
       args.signing_secret_key,

@@ -1,10 +1,9 @@
 import {Args} from '@oclif/core'
+
 import {RpcCommand} from '../../lib/rpc-command'
-import {Transaction} from '../../lib/server-types'
+import {type Transaction} from '../../lib/server-types'
 
 export default class TransactionGet extends RpcCommand {
-  static description = 'Show transaction information'
-
   static aliases = ['tx:get']
 
   static args = {
@@ -14,6 +13,8 @@ export default class TransactionGet extends RpcCommand {
     }),
   }
 
+  static description = 'Show transaction information'
+
   async run() {
     const {args, flags} = await this.parse(TransactionGet)
 
@@ -21,7 +22,7 @@ export default class TransactionGet extends RpcCommand {
       [args.hash],
     )
 
-    console.dir(transaction, {depth: Infinity, maxArrayLength: Infinity}) // eslint-disable-line no-console
+    console.dir(transaction, {depth: Infinity, maxArrayLength: Infinity})
     this.showMetadataIfRequested(metadata, flags)
   }
 }

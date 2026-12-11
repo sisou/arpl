@@ -1,18 +1,19 @@
 import {Args} from '@oclif/core'
-import {RpcCommand} from '../../lib/rpc-command'
-import {Socket} from '../../lib/rpc'
 
 import type {AppliedBlockLog, RevertedBlockLog} from '../../lib/server-types'
 
-export default class AccountFollow extends RpcCommand {
-  static description = 'Stream account events live'
+import {type Socket} from '../../lib/rpc'
+import {RpcCommand} from '../../lib/rpc-command'
 
+export default class AccountFollow extends RpcCommand {
   static args = {
     address: Args.string({
       description: 'Address of the account to follow',
       required: true,
     }),
   }
+
+  static description = 'Stream account events live'
 
   async run() {
     const {args, flags} = await this.parse(AccountFollow)
@@ -27,9 +28,9 @@ export default class AccountFollow extends RpcCommand {
     (this.$rpc as Socket).onSubscription<AppliedBlockLog | RevertedBlockLog>(
       'subscribeForLogsByAddressesAndTypes',
       subscriptionId,
-      ({data: blockLog, metadata}) => {
-        console.dir(blockLog, {depth: Infinity}) // eslint-disable-line no-console
-        this.showMetadataIfRequested(metadata, flags, 'Account subscription')
+      ({data: blockLog, metadata: logMetadata}) => {
+        console.dir(blockLog, {depth: Infinity})
+        this.showMetadataIfRequested(logMetadata, flags, 'Account subscription')
       },
     )
   }

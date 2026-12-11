@@ -1,5 +1,6 @@
-import {RpcCommand} from '../lib/rpc-command'
 import ansis from 'ansis'
+
+import {RpcCommand} from '../lib/rpc-command'
 
 export default class Status extends RpcCommand {
   static description = 'Show the current status of the node'

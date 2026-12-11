@@ -1,9 +1,8 @@
 import {Args} from '@oclif/core'
+
 import {RpcCommand} from '../../lib/rpc-command'
 
 export default class AccountLock extends RpcCommand {
-  static description = 'Lock an account'
-
   static args = {
     address: Args.string({
       description: 'Address of the account to lock',
@@ -11,8 +10,9 @@ export default class AccountLock extends RpcCommand {
     }),
   }
 
-  static flags = {
-  }
+  static description = 'Lock an account'
+
+  static flags = {}
 
   async run() {
     const {args, flags} = await this.parse(AccountLock)

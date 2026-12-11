@@ -1,5 +1,6 @@
-import {Hook} from '@oclif/core'
+import {type Hook} from '@oclif/core'
 import minimist from 'minimist'
+import {Buffer} from 'node:buffer'
 
 import Rpc from '../../lib/rpc'
 
@@ -8,10 +9,19 @@ const btoa = (b: string) => Buffer.from(b).toString('base64')
 const hook: Hook<'init'> = async function (opts) {
   this.debug('INIT HOOK')
 
-  const args = minimist(opts.argv)
+  const args = minimist(opts.argv) as {
+    a?: string;
+    auth?: string;
+    h?: string;
+    host?: string;
+    p?: number | string;
+    port?: number | string;
+    u?: string;
+    url?: string;
+  }
   let url: URL
   if (args.url || args.u) {
-    url = new URL(args.url || args.u)
+    url = new URL((args.url || args.u)!)
   } else {
     const host = `${args.host || args.h || 'localhost'}:${args.port || args.p || 8648}`
     url = new URL(opts.id === 'repl' ? `ws://${host}/ws` : `http://${host}`)
@@ -20,7 +30,8 @@ const hook: Hook<'init'> = async function (opts) {
   if (!(args.auth || args.a) && process.env.RPC_USERNAME && process.env.RPC_PASSWORD) {
     args.auth = `${process.env.RPC_USERNAME}:${process.env.RPC_PASSWORD}`
   }
-  const auth = (args.auth || args.a) ? `Basic ${btoa(args.auth || args.a)}` : undefined
+
+  const auth = (args.auth || args.a) ? `Basic ${btoa((args.auth || args.a)!)}` : undefined
 
   if (opts.id !== 'repl') {
     // Set up single-call RPC

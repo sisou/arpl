@@ -1,9 +1,8 @@
 import {Args, Flags} from '@oclif/core'
+
 import {RpcCommand} from '../../lib/rpc-command'
 
 export default class StakeMove extends RpcCommand {
-  static description = 'Move stake to another validator (update)'
-
   static aliases = ['staker:update']
 
   static args = {
@@ -16,6 +15,8 @@ export default class StakeMove extends RpcCommand {
       required: true,
     }),
   }
+
+  static description = 'Move stake to another validator (update)'
 
   static flags = {
     'no-reactivate': Flags.boolean({
@@ -36,7 +37,7 @@ export default class StakeMove extends RpcCommand {
     }
 
     const method = `${flags.dry ? 'create' : 'send'}UpdateStakerTransaction`
-    const {data: hash, metadata} = await this.call(method, [
+    const {data: hash, metadata} = await this.call<string>(method, [
       pay_fee_from_stake ? null : flags['fee-wallet'],
       args.wallet,
       args.new_validator_address,

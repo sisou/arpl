@@ -1,9 +1,8 @@
 import {Args, Flags} from '@oclif/core'
+
 import {RpcCommand} from '../../lib/rpc-command'
 
 export default class AccountUnlock extends RpcCommand {
-  static description = 'Unlock an account'
-
   static args = {
     address: Args.string({
       description: 'Address of the account to unlock',
@@ -11,10 +10,12 @@ export default class AccountUnlock extends RpcCommand {
     }),
   }
 
+  static description = 'Unlock an account'
+
   static flags = {
     password: Flags.string({
-      description: 'Password to decrypt the key',
       default: '',
+      description: 'Password to decrypt the key',
     }),
   }
 

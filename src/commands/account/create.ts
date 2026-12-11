@@ -1,4 +1,5 @@
 import {Flags} from '@oclif/core'
+
 import {RpcCommand} from '../../lib/rpc-command'
 
 export default class AccountCreate extends RpcCommand {
@@ -6,8 +7,8 @@ export default class AccountCreate extends RpcCommand {
 
   static flags = {
     password: Flags.string({
-      description: 'Password to encrypt the key',
       default: '',
+      description: 'Password to encrypt the key',
     }),
     unlock: Flags.boolean({
       description: 'Unlock the account after creation',
@@ -19,8 +20,8 @@ export default class AccountCreate extends RpcCommand {
 
     const {data: account, metadata: creationMetadata} = await this.call<{
       address: string;
-      publicKey: string;
       privateKey: string;
+      publicKey: string;
     }>('createAccount', [flags.password || null])
 
     let unlockMetadata

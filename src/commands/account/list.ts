@@ -8,7 +8,7 @@ export default class AccountList extends RpcCommand {
     const {data: accounts, metadata} = await this.call('listAccounts')
 
     // TODO: Display accounts nicely
-    console.dir(accounts, {depth: Infinity, maxArrayLength: Infinity}) // eslint-disable-line no-console
+    console.dir(accounts, {depth: Infinity, maxArrayLength: Infinity})
     this.showMetadataIfRequested(metadata, flags)
   }
 }

@@ -1,19 +1,21 @@
 import {Args, Flags} from '@oclif/core'
-// import cli from 'cli-ux'
-// import chalk from 'chalk'
-import {RpcCommand} from '../../lib/rpc-command'
+
 // import {formatBalance} from '../../lib/formatting'
 import type {BlockchainState, Validator} from '../../lib/server-types'
 
-export default class ValidatorGet extends RpcCommand {
-  static description = 'Show information for a validator'
+// import cli from 'cli-ux'
+// import chalk from 'chalk'
+import {RpcCommand} from '../../lib/rpc-command'
 
+export default class ValidatorGet extends RpcCommand {
   static args = {
     validator_address: Args.string({
       description: 'Address of validator to show information for',
       required: true,
     }),
   }
+
+  static description = 'Show information for a validator'
 
   static flags = {
     plain: Flags.boolean({
@@ -29,7 +31,7 @@ export default class ValidatorGet extends RpcCommand {
     )
 
     // if (flags.plain) {
-    console.dir(validator, {depth: Infinity, maxArrayLength: Infinity}) // eslint-disable-line no-console
+    console.dir(validator, {depth: Infinity, maxArrayLength: Infinity})
     //   return
     // }
     this.showMetadataIfRequested(metadata, flags)

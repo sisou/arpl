@@ -1,9 +1,8 @@
 import {Args} from '@oclif/core'
+
 import {RpcCommand} from '../../lib/rpc-command'
 
 export default class ValidatorReactivate extends RpcCommand {
-  static description = 'Reactivate an inactive validator'
-
   static args = {
     wallet: Args.string({
       description: 'Address of unlocked account to send transaction from (fees are taken from this account)',
@@ -19,6 +18,8 @@ export default class ValidatorReactivate extends RpcCommand {
     }),
   }
 
+  static description = 'Reactivate an inactive validator'
+
   static flags = {
     ...RpcCommand.txFlags,
   }
@@ -27,7 +28,7 @@ export default class ValidatorReactivate extends RpcCommand {
     const {args, flags} = await this.parse(ValidatorReactivate)
 
     const method = `${flags.dry ? 'create' : 'send'}ReactivateValidatorTransaction`
-    const {data: hash, metadata} = await this.call(method, [
+    const {data: hash, metadata} = await this.call<string>(method, [
       args.wallet,
       args.validator_address,
       args.signing_secret_key,

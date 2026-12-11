@@ -1,7 +1,6 @@
-import {Hook} from '@oclif/core'
+import {type Hook} from '@oclif/core'
 
-import Rpc from '../../lib/rpc'
-import type {Socket} from '../../lib/rpc'
+import Rpc, {type Socket} from '../../lib/rpc'
 
 const hook: Hook<'postrun'> = async function (opts) {
   this.debug('POSTRUN HOOK')
