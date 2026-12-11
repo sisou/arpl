@@ -2,7 +2,6 @@
   "compilerOptions": {
     "declaration": true,
     "lib": ["es2024"],
-    "importHelpers": true,
     "module": "nodenext",
     "moduleResolution": "nodenext",
     "outDir": "lib",

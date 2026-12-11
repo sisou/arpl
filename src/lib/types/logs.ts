@@ -107,7 +107,20 @@ export type UnstakeLog = {
   value: Coin;
 }
 
-export type Log = CreateStakerLog | CreateValidatorLog | DeactivateValidatorLog | DeleteValidatorLog | PayFeeLog | ReactivateValidatorLog | RetireValidatorLog | StakeLog | TransferLog | UnparkValidatorLog | UnstakeLog | UpdateStakerLog | UpdateValidatorLog
+export type Log =
+  | CreateStakerLog
+  | CreateValidatorLog
+  | DeactivateValidatorLog
+  | DeleteValidatorLog
+  | PayFeeLog
+  | ReactivateValidatorLog
+  | RetireValidatorLog
+  | StakeLog
+  | TransferLog
+  | UnparkValidatorLog
+  | UnstakeLog
+  | UpdateStakerLog
+  | UpdateValidatorLog
 
 export type TransactionLog = {
   hash: string;
