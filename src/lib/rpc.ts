@@ -1,14 +1,19 @@
 import {ux} from '@oclif/core'
 import {Buffer} from 'node:buffer'
-import {type IWSRequestParams, Client as WebsocketClient} from 'rpc-websockets'
+import {EventEmitter} from 'node:events'
 
 import type {RpcResponse} from './server-types'
 
-type WebsocketOptions = {
-  binary?: boolean;
-  compress?: boolean;
-  fin?: boolean;
-  mask?: boolean;
+export type RpcParams = Record<string, unknown> | unknown[]
+
+type RpcError = {code?: number; data?: unknown; message: string}
+
+type RpcMessage = {
+  error?: RpcError;
+  id?: number;
+  method?: string;
+  params?: unknown;
+  result?: unknown;
 }
 
 export type ConnectionOptions = {
@@ -33,31 +38,112 @@ export function authHeader(auth?: string): string | undefined {
   return credentials ? `Basic ${Buffer.from(credentials).toString('base64')}` : undefined
 }
 
+/** Makes network errors readable instead of a generic "fetch failed" */
+function networkErrorReason(error: unknown): string {
+  const {cause} = error as {cause?: {code?: string; errors?: Array<{message: string}>; message?: string}}
+  return cause?.message || cause?.errors?.map(({message}) => message).join(', ') || cause?.code || (error as Error).message
+}
+
 function errorDataToString(data: unknown): string {
   return typeof data === 'string' ? data : JSON.stringify(data)
 }
 
-export class Socket extends WebsocketClient {
-  public async call(method: string, params?: IWSRequestParams, timeout?: number, ws_opts?: WebsocketOptions):
-  Promise<RpcResponse<unknown>> {
+function rpcError({data, message}: RpcError): Error {
+  return new Error(data === undefined || data === null ? message : `${message}: ${errorDataToString(data)}`)
+}
+
+function timeoutError(timeout: number): Error {
+  return new Error(`Request timed out after ${timeout} ms, use --timeout to wait longer`)
+}
+
+/**
+ * JSON-RPC client over a websocket, for the REPL. Notifications (subscription messages) are emitted as events
+ * named by their method. Reconnects when the connection is lost.
+ */
+// EventEmitter instead of EventTarget, as notifications are not DOM events
+// eslint-disable-next-line unicorn/prefer-event-target
+export class Socket extends EventEmitter {
+  private closed = false
+
+  private count = 0
+
+  private readonly pending = new Map<number, {reject: (error: Error) => void; resolve: (result: unknown) => void}>()
+
+  private ws?: WebSocket
+
+  constructor(
+    private readonly url: string,
+    private readonly auth?: string,
+  ) {
+    super()
+  }
+
+  public async call(method: string, params?: RpcParams, timeout?: number): Promise<RpcResponse<unknown>> {
+    const {ws} = this
+    if (ws?.readyState !== WebSocket.OPEN) throw new Error(`Not connected to ${this.url}, reconnecting...`)
+
     // Show loading spinner if no result after 1s
     const loaderTimeout = setTimeout(() => {
       ux.action.start('Loading')
     }, 1000)
 
-    return super
-    .call(method, params || [], timeout, ws_opts)
+    const id = this.count++
+    let timer: NodeJS.Timeout | undefined
+    return new Promise<unknown>((resolve, reject) => {
+      this.pending.set(id, {reject, resolve})
+      if (timeout) {
+        timer = setTimeout(() => {
+          this.pending.delete(id)
+          reject(timeoutError(timeout))
+        }, timeout)
+      }
+
+      ws.send(JSON.stringify({
+        id, jsonrpc: '2.0', method, params: params || [],
+      }))
+    })
     .then(result => {
       ux.action.stop()
       return result as RpcResponse<unknown>
     })
-    .catch((error: unknown) => {
-      const {data, message} = error as {data?: unknown; message?: string}
-      if (data) throw new Error(`${message}: ${errorDataToString(data)}`)
-      throw error
-    })
     .finally(() => {
       clearTimeout(loaderTimeout)
+      clearTimeout(timer)
+      if (ux.action.running) ux.action.stop('!')
+    })
+  }
+
+  public close(): void {
+    this.closed = true
+    this.ws?.close()
+  }
+
+  /** Opens the connection, resolving once it is open */
+  public async connect(): Promise<void> {
+    return new Promise((resolve, reject) => {
+      const ws = new WebSocket(this.url, {headers: this.auth ? {Authorization: this.auth} : {}})
+      let opened = false
+
+      ws.addEventListener('open', () => {
+        opened = true
+        this.ws = ws
+        resolve()
+      })
+
+      ws.addEventListener('error', () => {
+        if (!opened) reject(new Error('Connection failed'))
+      })
+
+      ws.addEventListener('message', ({data}) => {
+        this.handleMessage(String(data))
+      })
+
+      ws.addEventListener('close', () => {
+        if (!opened) return
+        for (const request of this.pending.values()) request.reject(new Error('Connection closed'))
+        this.pending.clear()
+        if (!this.closed) this.reconnect()
+      })
     })
   }
 
@@ -65,9 +151,8 @@ export class Socket extends WebsocketClient {
     event: string,
     subscriptionId: number,
     listener: (message: RpcResponse<R>) => void,
-    context?: unknown,
   ): this {
-    return super.on(event, (message: unknown) => {
+    return this.on(event, (message: unknown) => {
       if (typeof message !== 'object' || !message || typeof (message as {subscription?: unknown}).subscription !== 'number'
         || !('result' in message)) {
         throw new Error(`Unexpected format of subscription message ${JSON.stringify(message)}`)
@@ -76,7 +161,36 @@ export class Socket extends WebsocketClient {
       const {result, subscription} = message as {result: RpcResponse<R>; subscription: number}
       if (subscription !== subscriptionId) return
       listener(result)
-    }, context)
+    })
+  }
+
+  private handleMessage(raw: string): void {
+    let message: RpcMessage
+    try {
+      message = JSON.parse(raw) as RpcMessage
+    } catch {
+      return
+    }
+
+    if (message.id === undefined || message.id === null) {
+      if (message.method) this.emit(message.method, message.params)
+      return
+    }
+
+    const pending = this.pending.get(message.id)
+    if (!pending) return
+    this.pending.delete(message.id)
+    if (message.error) pending.reject(rpcError(message.error))
+    else pending.resolve(message.result)
+  }
+
+  private reconnect(): void {
+    setTimeout(() => {
+      if (this.closed) return
+      this.connect().catch(() => {
+        this.reconnect()
+      })
+    }, 1000)
   }
 }
 
@@ -88,7 +202,7 @@ export class Request {
     private readonly auth?: string,
   ) {}
 
-  public async call(method: string, params?: IWSRequestParams, timeout?: number): Promise<RpcResponse<unknown>> {
+  public async call(method: string, params?: RpcParams, timeout?: number): Promise<RpcResponse<unknown>> {
     return fetch(this.url, {
       body: JSON.stringify({
         id: this.count++,
@@ -105,19 +219,15 @@ export class Request {
     })
     .catch((error: unknown) => {
       if ((error as Error).name === 'TimeoutError') {
-        throw new Error(`Request timed out after ${timeout} ms, use --timeout to wait longer`)
+        throw timeoutError(timeout!)
       }
 
-      // Make connection errors readable instead of a generic "fetch failed"
-      const {cause} = error as {cause?: {code?: string; errors?: Array<{message: string}>; message?: string}}
-      const reason = cause?.message || cause?.errors?.map(({message}) => message).join(', ') || (error as Error).message
-      throw Object.assign(new Error(`request to ${this.url} failed, reason: ${reason}`), {code: cause?.code})
+      const {cause} = error as {cause?: {code?: string}}
+      throw Object.assign(new Error(`request to ${this.url} failed, reason: ${networkErrorReason(error)}`), {code: cause?.code})
     })
     .then(async response => {
       if (!response.ok) {
-        if (response.status === 401) { // Unauthorized
-          throw new Error('Server requires authorization. Use the --auth argument to set username and password.')
-        }
+        if (response.status === 401) throw new Error(AUTH_REQUIRED)
 
         throw new Error(`Response status code not OK: ${response.status} ${response.statusText}`)
       }
@@ -126,9 +236,30 @@ export class Request {
     })
     .then(data => {
       if (data.result) return data.result
-      if (data.error) throw new Error(`${data.error.message}: ${errorDataToString(data.error.data)}`)
+      if (data.error) throw rpcError(data.error)
       throw new Error(`Unexpected format of data ${JSON.stringify(data)}`)
     })
+  }
+}
+
+const AUTH_REQUIRED = 'Server requires authorization. Use the --auth argument to set username and password.'
+
+/**
+ * The built-in WebSocket does not say why a connection failed,
+ * so find out with a plain HTTP request to the same address
+ */
+async function websocketFailure(url: URL, auth?: string): Promise<Error> {
+  const httpUrl = new URL(url)
+  httpUrl.protocol = url.protocol === 'wss:' ? 'https:' : 'http:'
+  try {
+    const response = await fetch(httpUrl, {
+      headers: auth ? {Authorization: auth} : {},
+      signal: AbortSignal.timeout(5000),
+    })
+    if (response.status === 401) return new Error(AUTH_REQUIRED)
+    return new Error(`The server does not accept websocket connections at ${url.pathname} (HTTP status ${response.status})`)
+  } catch (error) {
+    return new Error(networkErrorReason(error))
   }
 }
 
@@ -157,26 +288,15 @@ export default class Rpc {
       return this.connection
     }
 
-    return new Promise((resolve, reject) => {
-      const connection = new Socket(url.href, {
-        max_reconnects: 0, // no limit
-        ...(auth && {headers: {Authorization: auth}}),
-      })
+    const connection = new Socket(url.href, auth)
+    try {
+      await connection.connect()
+    } catch {
+      throw await websocketFailure(url, auth)
+    }
 
-      connection.on('open', () => {
-        this.connection = connection
-        resolve(this.connection)
-      })
-
-      connection.on('error', (error: Error) => {
-        if (error.message.includes('401')) { // Unauthorized
-          reject(new Error('Server requires authorization. Use the --auth argument to set username and password.'))
-          return
-        }
-
-        reject(error)
-      })
-    })
+    this.connection = connection
+    return connection
   }
 
   public static isConnected(): boolean {

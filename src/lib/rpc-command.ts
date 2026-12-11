@@ -1,4 +1,3 @@
-import type {IWSRequestParams} from 'rpc-websockets'
 
 import {Args, Command, Flags} from '@oclif/core'
 import ansis from 'ansis'
@@ -9,6 +8,7 @@ import Rpc, {
   authHeader,
   connectionUrl,
   type Request,
+  type RpcParams,
   type Socket,
 } from './rpc'
 
@@ -131,7 +131,7 @@ export abstract class RpcCommand extends Command {
 
   private timeout?: number
 
-  protected async call<R>(method: string, params?: IWSRequestParams): Promise<RpcResponse<R>> {
+  protected async call<R>(method: string, params?: RpcParams): Promise<RpcResponse<R>> {
     return this.$rpc.call(method, params, this.timeout) as Promise<RpcResponse<R>>
   }
 
