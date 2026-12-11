@@ -10,8 +10,11 @@ Straight-forward remote management for Nimiq Albatross nodes
 
 <!-- toc -->
 * [Usage](#usage)
+* [Requirements](#requirements)
 * [Connection Options](#connection-options)
 * [Request Options](#request-options)
+* [REPL](#repl)
+* [Upgrading to 1.0](#upgrading-to-10)
 * [Commands](#commands)
 <!-- tocstop -->
 # Usage
@@ -29,20 +32,41 @@ USAGE
 ```
 <!-- usagestop -->
 
+# Requirements
+Node.js 22.4 or later.
+
 # Connection Options
 ```sh-session
   -u, --url   The URL of the RPC server, overwrites host and port
               options (default: [http|ws]://localhost:8648[/ws])
   -h, --host  Hostname of the RPC server (default: localhost)
   -p, --port  Port of the RPC server (default: 8648)
-
+  -a, --auth  <username:password> for RPC authorization (default: none)
 ```
+
+Instead of `--auth`, the credentials can be set with the `RPC_USERNAME` and `RPC_PASSWORD` environment variables.
+
+Connection options can be given before or after the command name: `arpl -p 8648 status` and `arpl status -p 8648` are the same.
 
 # Request Options
 ```sh-session
   -t, --timeout   Timeout for request in ms, set to 0 to disable (default: 5000)
   -m, --metadata  Show response metadata (default: false)
 ```
+
+# REPL
+`arpl repl` opens an interactive session over a single websocket connection (`ws://localhost:8648/ws` by default), in which commands are entered without the `arpl` prefix. The connection options are given when starting the REPL, e.g. `arpl repl -u wss://node.example.com/ws -a user:password`. The `*:follow` commands, which stream updates, only work in the REPL.
+
+Single commands connect over HTTP, so their URL is the node's address without `/ws`.
+
+# Upgrading to 1.0
+- The old `staker:*` aliases are removed, use the `stake:*` commands (`stake:unstake` remains as an alias of `stake:remove`).
+- `validator:stakers` is renamed to `validator:dangerously-get-stakers`, as the RPC method is very expensive for the node. The same goes for the new `account:dangerously-get-all` and `validator:dangerously-get-all`.
+- `stake:list` shows a table instead of the raw validator objects, and the `--plain` flag of `stake:list`, `stake:get` and `validator:get`, which did nothing, is removed.
+- NIM amounts with more than 5 decimals or that are not numbers are rejected instead of being sent as fractional Luna or `NaN`.
+- `--timeout` now also applies to single commands over HTTP.
+- Responses of pre-release Albatross nodes (before nimiq/core-rs-albatross#1023) are no longer supported.
+- Node.js 22.4 or later is required, and the package is now ESM.
 
 # Commands
 <!-- commands -->
@@ -900,9 +924,6 @@ FLAGS
 
 DESCRIPTION
   Add stake to a staker
-
-ALIASES
-  $ arpl staker:stake
 ```
 
 _See code: [src/commands/stake/add.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/stake/add.ts)_
@@ -930,9 +951,6 @@ FLAGS
 
 DESCRIPTION
   Deactivate stake, for moving to another validator or retiring
-
-ALIASES
-  $ arpl staker:deactivate
 ```
 
 _See code: [src/commands/stake/deactivate.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/stake/deactivate.ts)_
@@ -943,36 +961,39 @@ Show information for a staker
 
 ```
 USAGE
-  $ arpl stake:get STAKER_ADDRESS [--plain]
+  $ arpl stake:get STAKER_ADDRESS
 
 ARGUMENTS
   STAKER_ADDRESS  Address of staker to show information for
 
-FLAGS
-  --plain  Display plain command output
-
 DESCRIPTION
   Show information for a staker
-
-ALIASES
-  $ arpl staker:get
 ```
 
 _See code: [src/commands/stake/get.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/stake/get.ts)_
 
 ## `arpl stake:list`
 
-List validators and their stakes
+List the active validators and their stake (largest stake first)
 
 ```
 USAGE
-  $ arpl stake:list [--plain]
+  $ arpl stake:list [--columns <value> | -x] [--filter <value>] [--no-header | [--csv | --no-truncate]]
+    [--output csv|json] [--sort <value>]
 
 FLAGS
-  --plain  Display plain command output
+  -x, --extended         show extra columns
+      --columns=<value>  only show provided columns (comma-separated)
+      --csv              output is csv format [alias: --output=csv]
+      --filter=<value>   filter property by partial string matching, ex: name=foo
+      --no-header        hide table header from output
+      --no-truncate      do not truncate output to fit screen
+      --output=<option>  output in a more machine friendly format
+                         <options: csv|json>
+      --sort=<value>     property to sort by (prepend '-' for descending)
 
 DESCRIPTION
-  List validators and their stakes
+  List the active validators and their stake (largest stake first)
 ```
 
 _See code: [src/commands/stake/list.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/stake/list.ts)_
@@ -999,9 +1020,6 @@ FLAGS
 
 DESCRIPTION
   Move stake to another validator (update)
-
-ALIASES
-  $ arpl staker:update
 ```
 
 _See code: [src/commands/stake/move.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/stake/move.ts)_
@@ -1031,9 +1049,7 @@ DESCRIPTION
   Remove stake (unstake) back to your account
 
 ALIASES
-  $ arpl staker:remove
   $ arpl stake:unstake
-  $ arpl staker:unstake
 ```
 
 _See code: [src/commands/stake/remove.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/stake/remove.ts)_
@@ -1061,9 +1077,6 @@ FLAGS
 
 DESCRIPTION
   Retire stake, for removing/unstaking
-
-ALIASES
-  $ arpl staker:retire
 ```
 
 _See code: [src/commands/stake/retire.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/stake/retire.ts)_
@@ -1090,9 +1103,6 @@ FLAGS
 
 DESCRIPTION
   Start staking with a validator (new staker)
-
-ALIASES
-  $ arpl staker:new
 ```
 
 _See code: [src/commands/stake/start.ts](https://github.com/sisou/arpl/blob/v0.25.0/src/commands/stake/start.ts)_
@@ -1361,13 +1371,10 @@ Show information for a validator
 
 ```
 USAGE
-  $ arpl validator:get VALIDATOR_ADDRESS [--plain]
+  $ arpl validator:get VALIDATOR_ADDRESS
 
 ARGUMENTS
   VALIDATOR_ADDRESS  Address of validator to show information for
-
-FLAGS
-  --plain  Display plain command output
 
 DESCRIPTION
   Show information for a validator
