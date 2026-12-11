@@ -9,7 +9,7 @@ import Rpc, {
   connectionUrl,
   type Request,
   type RpcParams,
-  type Socket,
+  Socket,
 } from './rpc'
 
 /**
@@ -166,5 +166,11 @@ export abstract class RpcCommand extends Command {
   protected showMetadataIfRequested(metadata: unknown, flags: {metadata: boolean}, description?: string): void {
     if (!flags.metadata) return
     this.log(ansis.dim(`${description ? `${description} r` : 'R'}esponse metadata: %O`), metadata)
+  }
+
+  /** The REPL's websocket connection, for subscriptions, which single commands over HTTP cannot receive */
+  protected socket(): Socket {
+    if (this.$rpc instanceof Socket) return this.$rpc
+    this.error(`${this.id} streams updates, which only works in the REPL: start it with arpl repl`)
   }
 }

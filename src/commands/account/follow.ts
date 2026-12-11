@@ -1,6 +1,5 @@
 import type {AppliedBlockLog, RevertedBlockLog} from '../../lib/server-types'
 
-import {type Socket} from '../../lib/rpc'
 import {RpcCommand, stringArg} from '../../lib/rpc-command'
 
 export default class AccountFollow extends RpcCommand {
@@ -15,15 +14,15 @@ export default class AccountFollow extends RpcCommand {
 
   async run() {
     const {args, flags} = await this.parse(AccountFollow)
+    const socket = this.socket()
 
-    // Throws when not in REPL
     const {data: subscriptionId, metadata} = await this.call<number>('subscribeForLogsByAddressesAndTypes',
       [[args.address], []],
     )
     this.log('Subscribed to account events')
     this.showMetadataIfRequested(metadata, flags);
 
-    (this.$rpc as Socket).onSubscription<AppliedBlockLog | RevertedBlockLog>(
+    socket.onSubscription<AppliedBlockLog | RevertedBlockLog>(
       'subscribeForLogsByAddressesAndTypes',
       subscriptionId,
       ({data: blockLog, metadata: logMetadata}) => {

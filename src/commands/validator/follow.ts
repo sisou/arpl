@@ -1,7 +1,6 @@
 import type {BlockchainState, Validator} from '../../lib/server-types'
 
 import {formatBalance, formatValidatorState} from '../../lib/formatting'
-import {type Socket} from '../../lib/rpc'
 import {RpcCommand, stringArg} from '../../lib/rpc-command'
 
 export default class ValidatorFollow extends RpcCommand {
@@ -16,15 +15,15 @@ export default class ValidatorFollow extends RpcCommand {
 
   async run() {
     const {args, flags} = await this.parse(ValidatorFollow)
+    const socket = this.socket()
 
-    // Throws when not in REPL
     const {data: subscriptionId, metadata} = await this.call<number>('subscribeForValidatorElectionByAddress',
       [args.validator_address],
     )
     this.log('Subscribed to validator elections')
     this.showMetadataIfRequested(metadata, flags);
 
-    (this.$rpc as Socket).onSubscription<Validator>(
+    socket.onSubscription<Validator>(
       'subscribeForValidatorElectionByAddress',
       subscriptionId,
       ({data: validator, metadata: electionMetadata}) => {
