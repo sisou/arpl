@@ -2,7 +2,7 @@ import ansis from 'ansis'
 
 import type {Validator} from '../../lib/server-types'
 
-import {formatBalance} from '../../lib/formatting'
+import {formatBalance, formatValidatorState} from '../../lib/formatting'
 import {RpcCommand} from '../../lib/rpc-command'
 
 export default class ValidatorStatus extends RpcCommand {
@@ -41,7 +41,7 @@ export default class ValidatorStatus extends RpcCommand {
       return
     }
 
-    this.log(`State: ${this.formatState(validator, blockNumber)}`)
+    this.log(`State: ${formatValidatorState(validator, blockNumber)}`)
     if (validator.jailedFrom !== undefined && validator.jailedFrom !== null) {
       const {data: releaseBlock} = await this.call<number>('getBlockAfterJail', [validator.jailedFrom])
       if (blockNumber < releaseBlock) {
@@ -51,13 +51,5 @@ export default class ValidatorStatus extends RpcCommand {
 
     this.log(`Balance: ${formatBalance(validator.balance)}`)
     this.log(`Stakers: ${validator.numStakers}`)
-  }
-
-  private formatState(validator: Validator, blockNumber: number): string {
-    if (validator.retired) return ansis.red('retired')
-    if (validator.inactivityFlag === undefined || validator.inactivityFlag === null) return ansis.green('active')
-    return blockNumber < validator.inactivityFlag
-      ? ansis.yellow(`deactivating (inactive from #${validator.inactivityFlag})`)
-      : ansis.yellow(`inactive (since #${validator.inactivityFlag})`)
   }
 }
