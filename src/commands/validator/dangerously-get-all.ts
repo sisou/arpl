@@ -4,7 +4,7 @@ import {validatorState} from '../../lib/formatting'
 import {RpcCommand} from '../../lib/rpc-command'
 import {printTable, tableFlags} from '../../lib/table'
 
-export default class ValidatorList extends RpcCommand {
+export default class ValidatorDangerouslyGetAll extends RpcCommand {
   static description = `List all validators in the staking contract (largest stake first)
 
 This iterates over all validators on the node, which is very expensive and can take a while.
@@ -15,7 +15,7 @@ Use stake:list for only the currently active validators.`
   }
 
   async run() {
-    const {flags} = await this.parse(ValidatorList)
+    const {flags} = await this.parse(ValidatorDangerouslyGetAll)
 
     // Wait at least a minute for this expensive call (the timeout only applies in the REPL)
     const [{data: validators, metadata}, {data: blockNumber}] = await Promise.all([

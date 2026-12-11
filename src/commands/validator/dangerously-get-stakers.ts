@@ -3,7 +3,7 @@ import type {RpcResponse, Staker} from '../../lib/server-types'
 import {RpcCommand, stringArg} from '../../lib/rpc-command'
 import {printTable, tableFlags} from '../../lib/table'
 
-export default class ValidatorStakers extends RpcCommand {
+export default class ValidatorDangerouslyGetStakers extends RpcCommand {
   static args = {
     validator_address: stringArg({
       description: 'Address of the validator',
@@ -20,7 +20,7 @@ This iterates over all stakers on the node, which is very expensive and can take
   }
 
   async run() {
-    const {args, flags} = await this.parse(ValidatorStakers)
+    const {args, flags} = await this.parse(ValidatorDangerouslyGetStakers)
 
     // Wait at least a minute for this expensive call (the timeout only applies in the REPL)
     const {data: stakers, metadata} = await this.$rpc.call('getStakersByValidatorAddress',

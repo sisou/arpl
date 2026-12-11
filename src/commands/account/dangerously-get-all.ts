@@ -3,7 +3,7 @@ import type {Account, RpcResponse} from '../../lib/server-types'
 import {RpcCommand} from '../../lib/rpc-command'
 import {printTable, tableFlags} from '../../lib/table'
 
-export default class AccountAll extends RpcCommand {
+export default class AccountDangerouslyGetAll extends RpcCommand {
   static description = `List all accounts on the chain (largest balance first)
 
 This iterates over all accounts on the node, which is extremely expensive and can take a long time.
@@ -14,7 +14,7 @@ Use account:list for the accounts stored in the node.`
   }
 
   async run() {
-    const {flags} = await this.parse(AccountAll)
+    const {flags} = await this.parse(AccountDangerouslyGetAll)
 
     // Wait at least five minutes for this very expensive call (the timeout only applies in the REPL)
     const {data: accounts, metadata} = await this.$rpc.call('getAccounts', [], Math.max(flags.timeout, 300_000)) as
